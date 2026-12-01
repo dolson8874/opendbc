@@ -3,7 +3,7 @@ import unittest
 from opendbc.can import CANPacker
 from opendbc.car import structs
 from opendbc.car.landrover.interface import CarInterface
-from opendbc.car.landrover.values import CAR, CarControllerParams
+from opendbc.car.landrover.values import CAR, CarControllerParams, LandroverFlags
 
 
 class TestMasterCompatibility(unittest.TestCase):
@@ -23,6 +23,27 @@ class TestMasterCompatibility(unittest.TestCase):
     self.assertEqual(CarControllerParams.ANGLE_LIMITS.MAX_ANGLE_RATE, 5)
     self.assertAlmostEqual(CarControllerParams.ANGLE_LIMITS.MAX_LATERAL_ACCEL, 3.5886)
     self.assertAlmostEqual(CarControllerParams.ANGLE_LIMITS.MAX_LATERAL_JERK, 3.5886)
+
+  def test_rr2017_gas_override_requires_active_mads_and_valid_can(self):
+    car = CAR.RANGEROVER_VOGUE_2017
+    for lat_active, mads_active, can_valid, expect_torque in (
+      (True, True, True, True), (False, True, True, False),
+      (True, False, True, False), (True, True, False, False),
+    ):
+      with self.subTest(lat_active=lat_active, mads_active=mads_active, can_valid=can_valid):
+        cp = CarInterface.get_non_essential_params(car)
+        cp.safetyConfigs[0].safetyParam |= LandroverFlags.RR2017_MADS.value
+        ci = CarInterface(cp, CarInterface.get_non_essential_params_sp(cp, car))
+        ci.CS.out = structs.CarState(canValid=can_valid, gasPressed=True).as_reader()
+        cc = structs.CarControl(latActive=lat_active)
+        cc.actuators.torque = 0.5
+        cc_sp = structs.CarControlSP()
+        cc_sp.mads.available = cc_sp.mads.enabled = cc_sp.mads.active = mads_active
+        actuators, sends = ci.apply(cc.as_reader(), cc_sp, 0)
+        frame = next(msg for msg in sends if msg.address == 0x28F)
+        torque = 1024 - (int.from_bytes(frame.dat[3:5], 'big') & 0x7FF)
+        self.assertEqual(torque, actuators.torqueOutputCan)
+        self.assertEqual(torque > 0, expect_torque)
 
   def test_packed_brake_and_blindspot_signals_survive_schema_migration(self):
     ci = self.get_interface()

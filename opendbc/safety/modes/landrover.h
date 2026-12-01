@@ -164,12 +164,9 @@ static void landrover_rr_rx_hook(const CANPacket_t *msg) {
         controls_allowed = false;
       }
     }
-    if (brake_pressed || gas_pressed) {
+    // In the stock ACC MADS profile, a gas override is independent of lateral engagement.
+    if (brake_pressed || (!landrover_rr_mads && gas_pressed)) {
       controls_allowed = false;
-    }
-    if (landrover_rr_mads && gas_pressed) {
-      controls_allowed = false;
-      landrover_rr_disarm_mads();
     }
   } else if (msg->bus == 2U && msg->addr == 0x28FU) {
     landrover_rr_camera_rx(msg);
@@ -237,15 +234,15 @@ static bool landrover_rr_tx_hook(const CANPacket_t *msg) {
     fresh &= check->status.msg_seen && check->status.valid_checksum && check->status.valid_quality_flag &&
              (check->status.wrong_counters < MAX_WRONG_COUNTERS) && (safety_get_ts_elapsed(now, check->status.last_timestamp) <= deadline);
   }
-  if (!fresh || gas_pressed) {
+  if (!fresh) {
     controls_allowed = false;
     landrover_rr_disarm_mads();
   }
-  if (brake_pressed) {
+  if (brake_pressed || (!landrover_rr_mads && gas_pressed)) {
     controls_allowed = false;
   }
   const bool lateral_allowed = landrover_rr_mads ?
-                               (fresh && vehicle_moving && heartbeat_engaged_mads && !gas_pressed &&
+                               (fresh && vehicle_moving && heartbeat_engaged_mads &&
                                 m_mads_state.system_enabled && controls_allowed_lateral) :
                                controls_allowed;
   if (torque == 0) {

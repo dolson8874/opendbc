@@ -19,11 +19,11 @@ def rr(request):
   packer = CANPacker("landrover_rangerover_2017")
   counter = 0
 
-  def rx(*, acc=False, brake=False, pedal=0, driver=0, cam=True, gap=None, cancel=False):
+  def rx(*, acc=False, brake=False, pedal=0, driver=0, speed=40, cam=True, gap=None, cancel=False):
     nonlocal counter
     signals = (
       ("EPS_04", {"STEER_TORQUE04": driver}),
-      ("SPEED_02", {"SPEED02": 40}),
+      ("SPEED_02", {"SPEED02": speed}),
       ("ACCELATOR_DRIVER", {"ACCELATOR_DRIVER": pedal}),
       ("CRUISE_CONTROL", {"CRUISE_ON": acc, "DRIVER_BRAKE": brake}),
     )
@@ -209,22 +209,44 @@ def test_mads_first_cancel_when_acc_off_just_arrived_does_not_disarm(rr):
 
 
 @pytest.mark.parametrize("rr", [True], indirect=True)
-def test_mads_gap_four_allows_engagement_and_lost_camera_or_gas_disarms(rr):
+def test_mads_gas_override_preserves_engagement_but_lost_camera_disarms(rr):
   rx, _ = rr
   rx(gap=2)
   rx(gap=2)  # Require a progressing camera counter before starting ACC.
   rx(acc=True, gap=2)
   assert tx(10)
-  rx(gap=2, pedal=1)
-  assert not tx(10)
-  rx(gap=2)
-  assert not tx(10)
-  rx(acc=True, gap=2)
+  rx(acc=True, gap=2, pedal=1)
+  assert not libsafety.get_longitudinal_allowed()
+  assert libsafety.get_controls_allowed()
   assert tx(10)
+  rx(gap=2, pedal=1)
+  assert not libsafety.get_controls_allowed()
+  assert tx(10)  # Lateral-only MADS with stock ACC off.
   libsafety.set_timer(210_001)
   assert not tx(10)
   rx(acc=True, gap=2)
   assert not tx(10)
+
+
+@pytest.mark.parametrize("rr", [True], indirect=True)
+def test_mads_new_acc_edge_while_accelerator_held(rr):
+  rx, _ = rr
+  libsafety.receive_rr2017_mads_heartbeat(False)
+  rx(pedal=20)
+  rx(pedal=20)
+  assert not tx(10)
+  rx(acc=True, pedal=20)
+  assert libsafety.get_controls_allowed()
+  assert not tx(10)  # Host has not acknowledged the new engagement.
+  libsafety.receive_rr2017_mads_heartbeat(True)
+  assert tx(10)
+  rx(acc=True, pedal=20, speed=0)
+  assert not tx(10)
+  assert tx(0)
+  rx(acc=True, pedal=20)
+  assert tx(10)
+  rx(acc=True)
+  assert tx(10)
 
 
 @pytest.mark.parametrize("rr", [True], indirect=True)

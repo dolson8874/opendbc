@@ -108,7 +108,7 @@ class CarController(CarControllerBase, MadsCarController):
 
     lat_active = CC.latActive
     if rr and any(config.safetyParam & LandroverFlags.RR2017_MADS for config in self.CP.safetyConfigs):
-      lat_active = CC.latActive and CC_SP.mads.active and CS.out.canValid and not CS.out.gasPressed
+      lat_active = CC.latActive and CC_SP.mads.active and CS.out.canValid
     elif rr:
       # Stock ACC enables RR lateral control. Brake and accelerator require a new ACC edge.
       stock_active = CS.out.cruiseState.enabled
