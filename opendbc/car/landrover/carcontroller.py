@@ -4,9 +4,12 @@ from opendbc.car import Bus
 from opendbc.car.lateral import apply_steer_angle_limits_vm, apply_driver_steer_torque_limits
 from opendbc.car.interfaces import CarControllerBase
 from opendbc.car.landrover.landrovercan import create_lkas_command_defender, create_hud_command_defender, create_rr_lkas_command, create_lkas_hud
-from opendbc.car.landrover.values import CarControllerParams, LandroverFlags, STATIC_MSGS
+from opendbc.car.landrover.values import CarControllerParams, LandroverFlags, STATIC_MSGS, rr2017_gas_disengages
 from opendbc.car.vehicle_model import VehicleModel
 from opendbc.sunnypilot.car.landrover.mads import MadsCarController
+
+
+RR_TX_ECHO_TIMEOUT_NS = 80_000_000  # Two 25 Hz steering periods.
 
 
 def process_hud_alert_rr(enabled, active, leftBs, rightBs, hud_control, counter):
@@ -86,10 +89,27 @@ class CarController(CarControllerBase, MadsCarController):
     self.lrflag = 0
     self.main_on_last = False
     self.rr_acc_was_active = False
+    self.rr_gas_was_pressed = False
     self.rr_lat_allowed = False
+    self.rr_last_tx_data = None
+    self.rr_last_tx_ns = 0
+    self.rr_tx_accepted = False
 
     # Vehicle model used for lateral limiting
     self.VM = VehicleModel(CP)
+
+  def update_rr_tx_feedback(self, can_packets):
+    # pandad tags successful bus-0 TX with 128 and safety rejections with 192.
+    # Match the complete command (including its counter), never the stock camera frame.
+    if self.rr_last_tx_data is not None:
+      for stamp, frames in can_packets:
+        if not 0 <= stamp - self.rr_last_tx_ns < RR_TX_ECHO_TIMEOUT_NS:
+          continue
+        for address, data, bus in frames:
+          if address == 0x28F and bus in (128, 192) and data == self.rr_last_tx_data:
+            self.rr_tx_accepted = bus == 128
+            self.rr_last_tx_data = None
+            return
 
   def update(self, CC, CC_SP, CS, now_nanos):
     MadsCarController.update(self, CC, CC_SP, CS)
@@ -110,9 +130,11 @@ class CarController(CarControllerBase, MadsCarController):
     if rr and any(config.safetyParam & LandroverFlags.RR2017_MADS for config in self.CP.safetyConfigs):
       lat_active = CC.latActive and CC_SP.mads.active and CS.out.canValid
     elif rr:
-      # Stock ACC enables RR lateral control. Brake and accelerator require a new ACC edge.
+      # Stock lateral control must follow ACC. The active Panda profile determines the gas policy.
       stock_active = CS.out.cruiseState.enabled
-      if not stock_active or CS.out.brakePressed or CS.out.gasPressed or not CS.out.canValid:
+      gas_blocks = rr2017_gas_disengages(self.CP.safetyConfigs, CS.out.gasPressed, self.rr_gas_was_pressed)
+      self.rr_gas_was_pressed = CS.out.gasPressed
+      if not stock_active or CS.out.brakePressed or gas_blocks or not CS.out.canValid:
         self.rr_lat_allowed = False
       elif not self.rr_acc_was_active:
         self.rr_lat_allowed = True
@@ -136,7 +158,15 @@ class CarController(CarControllerBase, MadsCarController):
           can_sends.append(CanData(addr, payload, bus))
 
       if self.frame % self.params.STEER_STEP == 0:
-        can_sends.append(create_rr_lkas_command(self.lkascnt, apply_torque))
+        # No new ramp step until Panda returns the previous command. An absent
+        # or rejected echo requires a confirmed neutral before restarting at zero.
+        if not self.rr_tx_accepted or not 0 <= now_nanos - self.rr_last_tx_ns < RR_TX_ECHO_TIMEOUT_NS:
+          apply_torque = self.apply_torque_last = 0
+        command = create_rr_lkas_command(self.lkascnt, apply_torque)
+        can_sends.append(command)
+        self.rr_last_tx_data = command.dat
+        self.rr_last_tx_ns = now_nanos
+        self.rr_tx_accepted = False
         self.lkascnt += 1
 
       # LaneInfo

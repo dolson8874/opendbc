@@ -77,8 +77,17 @@ class CanBus:
 class LandroverFlags(IntFlag):
   FLEXRAY_HARNESS = 1
   CRUISE_HUD_BENCH = 2
+  RR2017_STOCK_DISENGAGE_ON_GAS = 1 << 12
+  RR2017_STOCK_GAS_OVERRIDE = 1 << 13
   RR2017_MADS = 1 << 14
   RANGE_ROVER_2017 = 1 << 15
+
+
+def rr2017_gas_disengages(safety_configs, pressed: bool, previously_pressed: bool) -> bool:
+  # Old stock-only firmware blocks a held pedal. The new strict profile disarms on its rising edge.
+  legacy = LandroverFlags.RANGE_ROVER_2017
+  strict = legacy | LandroverFlags.RR2017_STOCK_DISENGAGE_ON_GAS
+  return pressed and any(sc.safetyParam == legacy or (sc.safetyParam == strict and not previously_pressed) for sc in safety_configs)
 
 
 class Footnote(Enum):

@@ -331,3 +331,75 @@ def test_mads_lost_heartbeat_disarms_with_fresh_can(rr):
   rx(gap=0)
   rx(acc=True, gap=0)
   assert tx(10)
+
+
+def test_stock_gas_override_needs_acc_and_live_main_heartbeat(rr):
+  rx, _ = rr
+  flags = LandroverFlags.RANGE_ROVER_2017 | LandroverFlags.RR2017_STOCK_GAS_OVERRIDE
+  assert libsafety.set_safety_hooks(CarParams.SafetyModel.landrover, int(flags)) == 0
+  libsafety.init_tests()
+  rx(pedal=25)
+  rx(pedal=25)
+  rx(acc=True, pedal=25)
+  assert libsafety.get_controls_allowed()
+  assert not libsafety.get_rr2017_steering_ready()
+  assert not tx(10)
+  libsafety.receive_rr2017_mads_heartbeat(True)  # Same RR hook, main heartbeat for this profile.
+  assert libsafety.get_rr2017_steering_ready()
+  assert tx(10)
+  assert not libsafety.get_longitudinal_allowed()
+  rx(acc=True, pedal=25, speed=0)
+  assert not tx(10)
+  assert tx(0)
+  libsafety.receive_rr2017_mads_heartbeat(False)
+  libsafety.receive_rr2017_mads_heartbeat(True)
+  rx(acc=True)
+  assert not tx(10)
+  rx()
+  rx(acc=True)
+  assert tx(10)
+  rx(brake=True)
+  assert not tx(10)
+  rx()
+  rx(acc=True)
+  assert tx(10)
+  libsafety.set_timer(500_000)
+  assert not libsafety.get_rr2017_steering_ready()
+  rx(acc=True)
+  assert not tx(10)
+
+
+@pytest.mark.parametrize("rr", [True], indirect=True)
+def test_mads_health_waits_for_heartbeat(rr):
+  rx, _ = rr
+  libsafety.receive_rr2017_mads_heartbeat(False)
+  rx()
+  rx()
+  rx(acc=True)
+  assert libsafety.get_controls_allowed_lateral()
+  assert not libsafety.get_rr2017_steering_ready()
+  libsafety.receive_rr2017_mads_heartbeat(True)
+  assert libsafety.get_rr2017_steering_ready()
+  libsafety.set_timer(500_000)
+  assert not libsafety.get_rr2017_steering_ready()
+
+
+def test_stock_disengage_on_new_gas_press_but_allow_acc_edge_with_held_gas(rr):
+  rx, _ = rr
+  flags = LandroverFlags.RANGE_ROVER_2017 | LandroverFlags.RR2017_STOCK_DISENGAGE_ON_GAS
+  assert libsafety.set_safety_hooks(CarParams.SafetyModel.landrover, int(flags)) == 0
+  libsafety.init_tests()
+  rx(pedal=25)
+  rx(pedal=25)
+  rx(acc=True, pedal=25)
+  assert not tx(10)
+  libsafety.receive_rr2017_mads_heartbeat(True)
+  assert tx(10)
+  rx(acc=True)
+  rx(acc=True, pedal=25)
+  assert not tx(10)
+  rx(acc=True)
+  assert not tx(10)
+  rx()
+  rx(acc=True)
+  assert tx(10)

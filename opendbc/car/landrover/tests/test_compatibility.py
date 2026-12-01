@@ -39,11 +39,50 @@ class TestMasterCompatibility(unittest.TestCase):
         cc.actuators.torque = 0.5
         cc_sp = structs.CarControlSP()
         cc_sp.mads.available = cc_sp.mads.enabled = cc_sp.mads.active = mads_active
-        actuators, sends = ci.apply(cc.as_reader(), cc_sp, 0)
+        _, first = ci.apply(cc.as_reader(), cc_sp, 0)
+        neutral = next(msg for msg in first if msg.address == 0x28F)
+        ci.update([(1_000_000, [(neutral.address, neutral.dat, 128)])])
+        ci.CS.out = structs.CarState(canValid=can_valid, gasPressed=True).as_reader()
+        for tick in range(1, 5):
+          actuators, sends = ci.apply(cc.as_reader(), cc_sp, tick * 10_000_000)
         frame = next(msg for msg in sends if msg.address == 0x28F)
         torque = 1024 - (int.from_bytes(frame.dat[3:5], 'big') & 0x7FF)
         self.assertEqual(torque, actuators.torqueOutputCan)
         self.assertEqual(torque > 0, expect_torque)
+
+  def test_rr2017_rejected_missing_and_delayed_tx_feedback(self):
+    car = CAR.RANGEROVER_VOGUE_2017
+    cp = CarInterface.get_non_essential_params(car)
+    cp.safetyConfigs[0].safetyParam |= LandroverFlags.RR2017_MADS.value
+    ci = CarInterface(cp, CarInterface.get_non_essential_params_sp(cp, car))
+    cc = structs.CarControl(latActive=True)
+    cc.actuators.torque = 0.8
+    sp = structs.CarControlSP()
+    sp.mads.enabled = sp.mads.active = sp.mads.available = True
+
+    previous = None
+    for frame, feedback, expected_nonzero in (
+      (0, None, False), (4, 128, True), (8, 192, False), (12, None, False),
+      (16, 2, False), (20, 128, True), (24, None, False), (28, 128, True), (32, "old", False),
+    ):
+      if feedback is not None:
+        stamp = (frame - 3) * 10_000_000
+        payload = previous.dat if feedback != "old" else previous.dat[:3] + bytes([previous.dat[3] ^ 8]) + previous.dat[4:]
+        ci.update([(stamp, [(previous.address, payload, 128 if feedback == "old" else feedback)])])
+      ci.CS.out = structs.CarState(canValid=True).as_reader()
+      for tick in range(max(frame - 3, 0), frame + 1):
+        _, sends = ci.apply(cc.as_reader(), sp, tick * 10_000_000)
+      previous = next(msg for msg in sends if msg.address == 0x28F)
+      torque = 1024 - (int.from_bytes(previous.dat[3:5], 'big') & 0x7FF)
+      self.assertEqual(torque > 0, expected_nonzero)
+      self.assertLessEqual(torque, 12)
+
+    # A late echo must not start a ramp after a gap in card processing.
+    ci.update([(400_000_000, [(previous.address, previous.dat, 128)])])
+    for tick in range(4):
+      _, sends = ci.apply(cc.as_reader(), sp, 410_000_000 + tick * 10_000_000)
+    neutral = next(msg for msg in sends if msg.address == 0x28F)
+    self.assertEqual(int.from_bytes(neutral.dat[3:5], 'big') & 0x7FF, 1024)
 
   def test_packed_brake_and_blindspot_signals_survive_schema_migration(self):
     ci = self.get_interface()

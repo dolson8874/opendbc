@@ -19,6 +19,8 @@ class CarInterface(CarInterfaceBase):
     if use_cruise_hud:
       now_ns = can_packets[-1][0] if 'REPLAY' in os.environ and can_packets else time.monotonic_ns()
       self.CS.update_cruise_hud(can_packets, now_ns)
+    if self.CP.flags & LandroverFlags.RANGE_ROVER_2017:
+      self.CC.update_rr_tx_feedback(can_packets)
     state, state_sp = super().update(can_packets)
     if use_cruise_hud:
       # The generic parser checks message presence. HUD transport checks CRC, counter and freshness.

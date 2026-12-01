@@ -15,6 +15,9 @@ static bool landrover_cruise_hud_bench = false;
 enum { LANDROVER_HUD_UNKNOWN, LANDROVER_HUD_OFF, LANDROVER_HUD_ON };
 static bool landrover_rr2017 = false;
 static bool landrover_rr_mads = false;
+static bool landrover_rr_stock_heartbeat = false;
+static bool landrover_rr_disengage_on_gas = false;
+static bool landrover_rr_host_engaged = false;
 static bool landrover_rr_acc_off_seen = false;
 static bool landrover_rr_heartbeat_seen = false;
 static uint32_t landrover_rr_heartbeat_ts = 0U;
@@ -55,9 +58,10 @@ static void landrover_rr_disarm_mads(void) {
 }
 
 static void landrover_rr_expire_heartbeat(uint32_t now) {
-  if (landrover_rr_mads && landrover_rr_heartbeat_seen &&
+  if (landrover_rr_heartbeat_seen &&
       (safety_get_ts_elapsed(now, landrover_rr_heartbeat_ts) >= LANDROVER_RR_HEARTBEAT_TIMEOUT_US)) {
     landrover_rr_heartbeat_seen = false;
+    landrover_rr_host_engaged = false;
     heartbeat_engaged_mads = false;
     controls_allowed = false;
     landrover_rr_disarm_mads();
@@ -67,14 +71,31 @@ static void landrover_rr_expire_heartbeat(uint32_t now) {
 static inline void landrover_rr_receive_heartbeat(bool engaged) {
   const uint32_t now = microsecond_timer_get();
   landrover_rr_expire_heartbeat(now);
-  if (heartbeat_engaged_mads && !engaged) {
+  if (landrover_rr_host_engaged && !engaged) {
     controls_allowed = false;
     landrover_rr_disarm_mads();
   }
   // Repeated OFF messages leave a new stock ACC engagement pending for the host's ON.
-  heartbeat_engaged_mads = engaged;
+  landrover_rr_host_engaged = engaged;
+  if (landrover_rr_mads) {
+    heartbeat_engaged_mads = engaged;
+  }
   landrover_rr_heartbeat_seen = true;
   landrover_rr_heartbeat_ts = now;
+}
+
+// Permission reported to card is also the heartbeat gate used for nonzero TX.
+static inline bool landrover_rr_steering_ready(void) {
+  const bool host_ready = landrover_rr_host_engaged && landrover_rr_heartbeat_seen &&
+                          (safety_get_ts_elapsed(microsecond_timer_get(), landrover_rr_heartbeat_ts) < LANDROVER_RR_HEARTBEAT_TIMEOUT_US);
+  if (landrover_rr_mads) {
+    return host_ready && m_mads_state.system_enabled && controls_allowed_lateral;
+  }
+  return controls_allowed && (!landrover_rr_stock_heartbeat || host_ready);
+}
+
+static bool landrover_rr_stock_gas_blocked(void) {
+  return !landrover_rr_mads && !landrover_rr_stock_heartbeat && gas_pressed;
 }
 
 static void landrover_rr_camera_rx(const CANPacket_t *msg) {
@@ -140,6 +161,9 @@ static void landrover_rr_rx_hook(const CANPacket_t *msg) {
     }
     if (msg->addr == 0x158U) {
       gas_pressed = msg->data[0] != 0U;
+      if (landrover_rr_disengage_on_gas && gas_pressed && !gas_pressed_prev) {
+        controls_allowed = false;
+      }
     }
     if (landrover_rr_mads && (msg->addr == 0x2D0U)) {
       landrover_rr_update_cancel(msg, now);
@@ -160,12 +184,12 @@ static void landrover_rr_rx_hook(const CANPacket_t *msg) {
         landrover_rr_acc_ts = now;
       }
       pcm_cruise_check(acc_on);
-      if (landrover_rr_mads && (!landrover_rr_acc_off_seen || !landrover_rr_camera_progress)) {
+      if ((landrover_rr_mads || landrover_rr_stock_heartbeat) && (!landrover_rr_acc_off_seen || !landrover_rr_camera_progress)) {
         controls_allowed = false;
       }
     }
     // In the stock ACC MADS profile, a gas override is independent of lateral engagement.
-    if (brake_pressed || (!landrover_rr_mads && gas_pressed)) {
+    if (brake_pressed || landrover_rr_stock_gas_blocked()) {
       controls_allowed = false;
     }
   } else if (msg->bus == 2U && msg->addr == 0x28FU) {
@@ -238,13 +262,11 @@ static bool landrover_rr_tx_hook(const CANPacket_t *msg) {
     controls_allowed = false;
     landrover_rr_disarm_mads();
   }
-  if (brake_pressed || (!landrover_rr_mads && gas_pressed)) {
+  if (brake_pressed || landrover_rr_stock_gas_blocked()) {
     controls_allowed = false;
   }
-  const bool lateral_allowed = landrover_rr_mads ?
-                               (fresh && vehicle_moving && heartbeat_engaged_mads &&
-                                m_mads_state.system_enabled && controls_allowed_lateral) :
-                               controls_allowed;
+  const bool lateral_allowed = fresh && landrover_rr_steering_ready() &&
+                               ((!landrover_rr_mads && !landrover_rr_stock_heartbeat) || vehicle_moving);
   if (torque == 0) {
     // Neutral torque must be able to take effect immediately on disengagement.
     desired_torque_last = 0;
@@ -547,7 +569,10 @@ static safety_config landrover_init(uint16_t param) {
   landrover_reset_lkas_button();
 
   landrover_rr_mads = param == rr_mads_param;
-  landrover_rr2017 = (param == rr_param) || landrover_rr_mads;
+  landrover_rr_disengage_on_gas = param == (rr_param | (1U << 12));
+  landrover_rr_stock_heartbeat = landrover_rr_disengage_on_gas || (param == (rr_param | (1U << 13)));
+  landrover_rr2017 = (param == rr_param) || landrover_rr_mads || landrover_rr_stock_heartbeat;
+  landrover_rr_host_engaged = false;
   landrover_rr_acc_off_seen = false;
   landrover_rr_heartbeat_seen = false;
   landrover_rr_acc_fresh_seen = false;
