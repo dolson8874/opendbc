@@ -36,7 +36,9 @@ class CarInterface(CarInterfaceBase):
     if self.stock_cruise is not None:
       now_ns = can_packets[-1][0] if 'REPLAY' in os.environ and can_packets else rr2017_can_time_ns()
       self.stock_cruise.mads_cancel_release = bool(self.CP.alternativeExperience & ALTERNATIVE_EXPERIENCE.ENABLE_MADS)
-      state_sp.stockCruiseSetSpeedKph, state_sp.stockCruiseGap = self.stock_cruise.update(can_packets, now_ns, can_valid=state.canValid)
+      state_sp.stockCruiseSetSpeedKph, state_sp.stockCruiseGap = self.stock_cruise.update(
+        can_packets, now_ns, can_valid=state.canValid, cruise_active=state.cruiseState.enabled, brake_pressed=state.brakePressed)
+      state_sp.stockCruiseStandby = self.stock_cruise.standby
       if self.stock_cruise.lkas_release_requested:
         state.buttonEvents = [*state.buttonEvents, structs.CarState.ButtonEvent(type=structs.CarState.ButtonEvent.Type.lkas, pressed=True)]
     return state, state_sp

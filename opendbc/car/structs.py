@@ -168,3 +168,4 @@ class CarStateSP:
   speedLimit: float = auto_field()
   stockCruiseGap: int = auto_field()
   stockCruiseSetSpeedKph: float = auto_field()
+  stockCruiseStandby: bool = auto_field()

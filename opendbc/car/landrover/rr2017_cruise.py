@@ -8,6 +8,8 @@ from opendbc.car.landrover.values import CAR, CanBus, DBC
 
 SET_SPEED_MSG = "CR00"
 GAP_MSG = "CR01"
+CANCEL_MSG = "CRUISE_ACC"
+CANCEL_SIGNAL = "CruiseCancelRequestCandidate"
 FRESH_NS = 400_000_000  # Ten periods at the 25 Hz specified by the RR source.
 GAP_LEVELS = (3, 2, 4, 1)
 # Match the RR2017 Panda safety hook. ACC OFF must predate the CANCEL press.
@@ -22,22 +24,27 @@ def rr2017_can_time_ns():
 
 class RR2017StockCruise:
   def __init__(self, *, mads_cancel_release: bool = False):
-    self.parser = CANParser(DBC[CAR.RANGEROVER_VOGUE_2017][Bus.pt], [(SET_SPEED_MSG, 25), (GAP_MSG, 25)], CanBus.UNDERBODY)
+    self.parser = CANParser(DBC[CAR.RANGEROVER_VOGUE_2017][Bus.pt], [(SET_SPEED_MSG, 25), (GAP_MSG, 25), (CANCEL_MSG, 14)], CanBus.UNDERBODY)
     messages = self.parser.dbc.name_to_msg
-    self._display_sizes = {messages[name].address: messages[name].size for name in (SET_SPEED_MSG, GAP_MSG)}
+    self._display_sizes = {messages[name].address: messages[name].size for name in (SET_SPEED_MSG, GAP_MSG, CANCEL_MSG)}
 
     self.mads_cancel_release = mads_cancel_release
     self.lkas_release_requested = False
     self._acc_message = messages["CRUISE_CONTROL"]
-    self._cancel_message = messages["CRUISE_ACC"]
+    self._cancel_message = messages[CANCEL_MSG]
     self._acc_on = self._acc_message.sigs["CRUISE_ON"]
-    self._cancel_pressed = self._cancel_message.sigs["CruiseCancelRequestCandidate"]
+    self._cancel_pressed = self._cancel_message.sigs[CANCEL_SIGNAL]
     self._last_acc_ns = None
     self._acc_off_since_ns = None
     self._last_button_ns = None
     self._cancel_armed = False
+    self.standby = False
+    self._display_was_active = False
+    self._display_set_speed: float | None = None
+    self._display_cancel_ns: int | None = None
 
-  def update(self, can_packets, now_ns: int, *, can_valid: bool = True) -> tuple[float, int]:
+  def update(self, can_packets, now_ns: int, *, can_valid: bool = True, cruise_active: bool = False,
+             brake_pressed: bool = False) -> tuple[float, int]:
     self.lkas_release_requested = False
     if self.mads_cancel_release:
       if can_valid:
@@ -50,8 +57,29 @@ class RR2017StockCruise:
     self.parser.update(packets)
     speed = self._fresh_value(SET_SPEED_MSG, 'VSetDist', now_ns)
     gap = self._fresh_value(GAP_MSG, 'GAP', now_ns)
+    self._update_display_standby(now_ns, speed, can_valid, cruise_active, brake_pressed)
     return (speed if speed is not None else 0.0,
             GAP_LEVELS[int(gap)] if gap is not None else 0)
+
+  def _update_display_standby(self, now_ns: int, speed: float | None, can_valid: bool, cruise_active: bool,
+                              brake_pressed: bool):
+    cancel = self._fresh_value(CANCEL_MSG, CANCEL_SIGNAL, now_ns) == 1
+    if not can_valid:
+      self._display_set_speed = self._display_cancel_ns = None
+      self.standby = False
+    elif cruise_active:
+      self.standby = False
+      self._display_set_speed = speed if speed is not None and speed > 0 else None
+      if brake_pressed or cancel:
+        self._display_cancel_ns = now_ns
+    else:
+      if self._display_was_active:
+        recent_cancel = self._display_cancel_ns is not None and 0 <= now_ns - self._display_cancel_ns < FRESH_NS
+        self.standby = brake_pressed or cancel or recent_cancel
+      # An ACC-off frame also occurs before SET. Require the confirmed target from this ACC session.
+      self.standby = self.standby and speed is not None and speed == self._display_set_speed
+      self._display_cancel_ns = None
+    self._display_was_active = can_valid and cruise_active
 
   def _update_cancel_release(self, packets, now_ns: int):
     for stamp, frames in packets:
