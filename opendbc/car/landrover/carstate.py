@@ -1,5 +1,6 @@
 import math
 from opendbc.can import CANDefine
+from opendbc.can.dbc import DBC as DbcLayout
 from opendbc.can.parser import CANParser
 from opendbc.car import Bus, structs
 from opendbc.car.common.conversions import Conversions as CV
@@ -31,7 +32,10 @@ class CarState(CarStateBase, MadsCarState):
 
     self.lc_button = 0
     if CP.flags & LandroverFlags.CRUISE_HUD_BENCH:
-      self.cruise_hud = cruise_hud.CruiseHud(DBC[CP.carFingerprint][Bus.pt])
+      dbc_name = DBC[CP.carFingerprint][Bus.pt]
+      self.cruise_hud = cruise_hud.CruiseHud(dbc_name)
+      self.lkas_button_message = DbcLayout(dbc_name).name_to_msg["LKAS_BTN"]
+      self.lkas_button_signal = self.lkas_button_message.sigs["LKAS_Btn_on"]
     self.block_hud_enable = True
     self.manual_lkas_armed = False
     self.manual_lkas_on = False
@@ -55,14 +59,15 @@ class CarState(CarStateBase, MadsCarState):
       if not 0 <= now_ns - received_ns < cruise_hud.TIMEOUT_NS:
         continue
       for address, data, bus in frames:
-        if bus == cruise_hud.BUS and address == cruise_hud.ADDRESS and len(data) == 8:
+        if bus == cruise_hud.BUS and address == self.cruise_hud.message.address and len(data) == self.cruise_hud.message.size:
           self.cruise_hud.receive(data, received_ns)
           continuous &= self.cruise_hud.active is not None
           if manual_lkas:
             self.check_lkas_input(received_ns)
-        elif manual_lkas and bus == 0 and address == 0x24 and len(data) == 8 and self.cruise_hud.transport_valid:
+        elif (manual_lkas and bus == CanBus.UNDERBODY and address == self.lkas_button_message.address and
+              len(data) == self.lkas_button_message.size and self.cruise_hud.transport_valid):
           self.lkas_button_received_ns = received_ns
-          button_on = bool(data[7] & 0x20)
+          button_on = bool(self.lkas_button_signal.get_raw_value(data))
           if not button_on:
             self.manual_lkas_armed = True
           self.manual_lkas_on = button_on and self.manual_lkas_armed
@@ -211,7 +216,7 @@ class CarState(CarStateBase, MadsCarState):
     dbc_name = DBC[CP.carFingerprint][Bus.pt]
     parsers = {Bus.pt: CANParser(dbc_name, [], CanBus.UNDERBODY)}
     if CP.flags & LandroverFlags.CRUISE_HUD_BENCH:
-      parsers[Bus.adas] = CANParser(dbc_name, [(cruise_hud.ADDRESS, cruise_hud.FREQUENCY_HZ)], cruise_hud.BUS)
+      parsers[Bus.adas] = CANParser(dbc_name, [(cruise_hud.MESSAGE, cruise_hud.FREQUENCY_HZ)], cruise_hud.BUS)
     return parsers
 
   def get_can_parsers(self, CP, CP_SP):

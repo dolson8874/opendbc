@@ -3,17 +3,13 @@ import time
 from dataclasses import dataclass, field
 from typing import NamedTuple
 
-from opendbc.can.dbc import DBC
 from opendbc.car import Bus
 from opendbc.car.can_definitions import CanData
 from opendbc.car.interfaces import RadarInterfaceBase
+from opendbc.car.landrover.radar_dbc import RADAR_BUS, RadarLayout
 from opendbc.car.landrover.values import DBC as LANDROVER_DBC
 
-RADAR_BUS = 1
-SCAN_HEADER = 0x190
 SCAN_TIMEOUT_NS = 200_000_000
-SLOT_ADDRESSES = tuple(0x202 + 16 * slot for slot in range(40))
-MEMBER2_ADDRESSES = frozenset(SLOT_ADDRESSES)
 
 
 class SlotEstimate(NamedTuple):
@@ -34,7 +30,9 @@ class RadarScan:
 
 class RadarScanDecoder:
   def __init__(self, dbc_name: str):
-    self.messages = DBC(dbc_name).addr_to_msg
+    self.layout = RadarLayout(dbc_name)
+    self.slot_member2 = tuple(members[2] for members in self.layout.slots)
+    self.member2_addresses = frozenset(self.slot_member2)
     self.current: RadarScan | None = None
     self.latest: RadarScan | None = None
     self.last_ns = 0
@@ -52,38 +50,41 @@ class RadarScanDecoder:
       self.last_ns = mono_time_ns
       self.expire(mono_time_ns)
       for address, data, source in frames:
-        if source != RADAR_BUS or address not in self.messages:
+        if source != RADAR_BUS:
           continue
-        length_ok = len(data) == self.messages[address].size
-        if address == SCAN_HEADER:
+        message = self.layout.messages.get(address)
+        if message is None:
+          continue
+        length_ok = len(data) == message.size
+        if address == self.layout.scan_header:
           scan = self.current
           self.latest = None
           self.current = None
           if not length_ok:
             continue
-          counter = data[0] & 0xF
-          if (scan is not None and not scan.corrupt and len(scan.seen) == len(self.messages)
+          counter = message.sigs["COUNTER_LOW4_RAW"].get_raw_value(data)
+          if (scan is not None and not scan.corrupt and len(scan.seen) == len(self.layout.messages)
               and mono_time_ns > scan.start_ns and ((counter - scan.counter) & 0xF) == 1):
             self.latest = scan
-          self.current = RadarScan(mono_time_ns, counter, {SCAN_HEADER})
+          self.current = RadarScan(mono_time_ns, counter, {address})
           continue
 
         scan = self.current
         if scan is None or scan.corrupt:
           continue
-        if not length_ok or (data[0] & 0xF) != scan.counter or address in scan.seen:
+        if not length_ok or message.sigs["COUNTER_LOW4_RAW"].get_raw_value(data) != scan.counter or address in scan.seen:
           scan.corrupt = True
           continue
         scan.seen.add(address)
-        if address in MEMBER2_ADDRESSES:
+        if address in self.member2_addresses:
           scan.member2[address] = (mono_time_ns, data)
 
   def slot_estimate(self, slot: int) -> SlotEstimate | None:
-    if self.latest is None or not 0 <= slot < len(SLOT_ADDRESSES):
+    if self.latest is None or not 0 <= slot < len(self.slot_member2):
       return None
-    address = SLOT_ADDRESSES[slot]
+    address = self.slot_member2[slot]
     mono_time_ns, data = self.latest.member2[address]
-    sigs = self.messages[address].sigs
+    sigs = self.layout.messages[address].sigs
     distance = sigs["RANGE_EST_M"]
     speed = sigs["REL_SPEED_EST_MPS"]
     return SlotEstimate(mono_time_ns,

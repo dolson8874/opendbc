@@ -2,12 +2,16 @@ import pytest
 
 from opendbc.car import structs
 from opendbc.car.can_definitions import CanData
-from opendbc.car.landrover.cruise_hud import ADDRESS, BUS, LKAS_BUTTON_TIMEOUT_NS, TIMEOUT_NS
+from opendbc.car.landrover.cruise_hud import BUS, LKAS_BUTTON_TIMEOUT_NS, TIMEOUT_NS
 from opendbc.car.landrover.interface import CarInterface
 from opendbc.car.landrover.landrovercan import create_lkas_command_defender, defender_crc
 from opendbc.car.landrover.values import CAR, LandroverFlags
 from opendbc.safety import ALTERNATIVE_EXPERIENCE
 from opendbc.safety.tests.libsafety import libsafety_py
+
+
+# Exercise the Panda wire address independently of the host DBC.
+ADDRESS = 0x1FB
 
 
 def hud(counter, flags, mode, reserved=0):

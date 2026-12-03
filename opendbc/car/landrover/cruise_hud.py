@@ -1,8 +1,9 @@
 from opendbc.can.dbc import DBC
 from opendbc.car.landrover.landrovercan import defender_crc
+from opendbc.car.landrover.values import CanBus
 
-ADDRESS = 0x1FB
-BUS = 1
+MESSAGE = "CRUISE_HUD_FLEXRAY_TO_OP"
+BUS = CanBus.CAN2FLEXRAY
 FREQUENCY_HZ = 20
 TIMEOUT_NS = 200_000_000
 LKAS_BUTTON_TIMEOUT_NS = 300_000_000
@@ -12,7 +13,8 @@ GAP_LEVEL_BY_RAW = (3, 2, 4, 1)
 class CruiseHud:
   """Bench interpretation of the known Defender HUD combinations."""
   def __init__(self, dbc_name: str):
-    self.signals = DBC(dbc_name).addr_to_msg[ADDRESS].sigs
+    self.message = DBC(dbc_name).name_to_msg[MESSAGE]
+    self.signals = self.message.sigs
     self.counter: int | None = None
     self.received_ns = 0
     self.active: bool | None = None
@@ -41,7 +43,7 @@ class CruiseHud:
     if self.counter is not None and time_ns < self.received_ns:
       return
     self.expire(time_ns)
-    if (len(data) != 8 or defender_crc(data[1:5]) != self.signals["CRC"].get_raw_value(data)
+    if (len(data) != self.message.size or defender_crc(data[1:5]) != self.signals["CRC"].get_raw_value(data)
         or data[2] & 0xE0 or any(data[4:])):
       self.active = None
       self.transport_valid = False
