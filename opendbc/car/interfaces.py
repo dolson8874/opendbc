@@ -248,6 +248,9 @@ class CarInterfaceBase(ABC, CarInterfaceBaseSP):
     ret.steerLimitTimer = 1.0
     return ret
 
+  def torque_kp_schedule(self, speeds: list[float], gains: list[float]) -> tuple[list[float], list[float]]:
+    return speeds, gains
+
   @staticmethod
   def configure_torque_tune(candidate: str, tune: structs.CarParams.LateralTuning, steering_angle_deadzone_deg: float = 0.0):
     params = get_torque_params()[candidate]

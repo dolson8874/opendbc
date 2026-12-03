@@ -1,18 +1,26 @@
 import os
 import time
 
+import numpy as np
+
 from opendbc.car import get_safety_config, structs
 from opendbc.car.interfaces import CarInterfaceBase
 from opendbc.car.landrover.carcontroller import CarController
 from opendbc.car.landrover.carstate import CarState
 from opendbc.car.landrover.radar_interface import RadarInterface
+from opendbc.car.landrover.rr2017_cruise import RR2017StockCruise, rr2017_can_time_ns
 from opendbc.car.landrover.values import CAR, LandroverFlags
+from opendbc.safety import ALTERNATIVE_EXPERIENCE
 
 
 class CarInterface(CarInterfaceBase):
   CarState = CarState
   CarController = CarController
   RadarInterface = RadarInterface
+
+  def __init__(self, CP, CP_SP):
+    super().__init__(CP, CP_SP)
+    self.stock_cruise = RR2017StockCruise() if CP.flags & LandroverFlags.RANGE_ROVER_2017 else None
 
   def update(self, can_packets):
     use_cruise_hud = bool(self.CP.flags & LandroverFlags.CRUISE_HUD_BENCH)
@@ -25,7 +33,23 @@ class CarInterface(CarInterfaceBase):
     if use_cruise_hud:
       # The generic parser checks message presence. HUD transport checks CRC, counter and freshness.
       state.canValid = state.canValid and self.CS.cruise_hud.transport_valid
+    if self.stock_cruise is not None:
+      now_ns = can_packets[-1][0] if 'REPLAY' in os.environ and can_packets else rr2017_can_time_ns()
+      self.stock_cruise.mads_cancel_release = bool(self.CP.alternativeExperience & ALTERNATIVE_EXPERIENCE.ENABLE_MADS)
+      state_sp.stockCruiseSetSpeedKph, state_sp.stockCruiseGap = self.stock_cruise.update(can_packets, now_ns, can_valid=state.canValid)
+      if self.stock_cruise.lkas_release_requested:
+        state.buttonEvents = [*state.buttonEvents, structs.CarState.ButtonEvent(type=structs.CarState.ButtonEvent.Type.lkas, pressed=True)]
     return state, state_sp
+
+  def torque_kp_schedule(self, speeds: list[float], gains: list[float]) -> tuple[list[float], list[float]]:
+    if not self.CP.flags & LandroverFlags.RANGE_ROVER_2017:
+      return super().torque_kp_schedule(speeds, gains)
+
+    # Keep the stock gain through 72 km/h and reduce it by 10% from 90 km/h.
+    speeds_rr = [*speeds[:-1], 20., 25., speeds[-1]]
+    gains_rr = np.interp(speeds_rr, speeds, gains)
+    gains_rr[-2:] *= 0.90
+    return speeds_rr, gains_rr.tolist()
 
   @staticmethod
   def _get_params(ret: structs.CarParams, candidate, fingerprint, car_fw, alpha_long, is_release, docs) -> structs.CarParams:
