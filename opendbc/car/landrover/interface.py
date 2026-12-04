@@ -4,6 +4,7 @@ import time
 import numpy as np
 
 from opendbc.car import get_safety_config, structs
+from opendbc.car.common.conversions import Conversions as CV
 from opendbc.car.interfaces import CarInterfaceBase
 from opendbc.car.landrover.carcontroller import CarController
 from opendbc.car.landrover.carstate import CarState
@@ -38,6 +39,10 @@ class CarInterface(CarInterfaceBase):
       self.stock_cruise.mads_cancel_release = bool(self.CP.alternativeExperience & ALTERNATIVE_EXPERIENCE.ENABLE_MADS)
       state_sp.stockCruiseSetSpeedKph, state_sp.stockCruiseGap = self.stock_cruise.update(
         can_packets, now_ns, can_valid=state.canValid, cruise_active=state.cruiseState.enabled, brake_pressed=state.brakePressed)
+      # Publish the stock target in m/s for the shared PCM cruise display.
+      set_speed = state_sp.stockCruiseSetSpeedKph if state.canValid and state.cruiseState.enabled else 0.0
+      state.cruiseState.speed = set_speed * CV.KPH_TO_MS
+      state.cruiseState.speedCluster = state.cruiseState.speed
       state_sp.stockCruiseStandby = self.stock_cruise.standby
       if self.stock_cruise.lkas_release_requested:
         state.buttonEvents = [*state.buttonEvents, structs.CarState.ButtonEvent(type=structs.CarState.ButtonEvent.Type.lkas, pressed=True)]
