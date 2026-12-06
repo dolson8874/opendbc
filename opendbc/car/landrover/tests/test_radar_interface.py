@@ -86,3 +86,29 @@ def test_scan_boundary_wrap_split_receive_and_expiry():
   assert decoder.slot_estimate(0) is None
   decoder.update([(START + SCAN_TIMEOUT_NS + PERIOD + 1, scan(1))])
   assert decoder.slot_estimate(0) is None
+
+
+def test_replay_dbc_decodes_distinct_slot_fields_and_header_observations():
+  # Slot 5, Defender route 005 segment 5. Adjacent raw fields cross byte boundaries.
+  m2 = bytes.fromhex("ae6f016087009422")
+  m3 = bytes.fromhex("1e40805914908d0c")
+  odd_i27 = (int.from_bytes(m2, "little") | (1 << 27)).to_bytes(8, "little")
+
+  def value(address, name, payload):
+    sig = MESSAGES[address].sigs[name]
+    return sig.get_raw_value(payload) * sig.factor + sig.offset
+
+  for slot in range(40):
+    base = 0x200 + 16 * slot
+
+    assert value(base + 2, "RANGE_EST_M", m2) == pytest.approx(11.8)
+    assert value(base + 2, "RANGE_I27_ALT_EST_M", m2) == pytest.approx(11.8)
+    assert value(base + 2, "RANGE_EST_M", odd_i27) == pytest.approx(11.8)
+    assert value(base + 2, "RANGE_I27_ALT_EST_M", odd_i27) == pytest.approx(11.85)
+    assert value(base + 2, "LATERAL_EST_M", m2) == pytest.approx(10.25)
+    assert value(base + 3, "LATERAL_SPEED_I4_U11_RAW", m3) == 1025
+    assert value(base + 3, "LATERAL_SPEED_EST_MPS", m3) == pytest.approx(0.1)
+    assert value(base + 5, "PUBLICATION_COUNTER_ECHO_RAW", bytes.fromhex("0000000000ef0000")) == 239
+
+  assert value(0x196, "PUBLICATION_COUNTER_U8_RAW", bytes.fromhex("000000ef00000000")) == 239
+  assert value(0x190, "NONZERO_SLOT_INDEX_COUNT_RAW", bytes.fromhex("0000000000000024")) == 36

@@ -16,6 +16,7 @@ BO_ 400 RadarHeader_190: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ NONZERO_SLOT_INDEX_COUNT_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 401 RadarHeader_191: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -82,6 +83,7 @@ BO_ 406 RadarHeader_196: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_U8_RAW : 24|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 512 RadarSlot_00_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -121,6 +123,8 @@ BO_ 514 RadarSlot_00_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 515 RadarSlot_00_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -133,6 +137,8 @@ BO_ 515 RadarSlot_00_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 516 RadarSlot_00_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -155,6 +161,7 @@ BO_ 517 RadarSlot_00_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 528 RadarSlot_01_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -194,6 +201,8 @@ BO_ 530 RadarSlot_01_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 531 RadarSlot_01_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -206,6 +215,8 @@ BO_ 531 RadarSlot_01_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 532 RadarSlot_01_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -228,6 +239,7 @@ BO_ 533 RadarSlot_01_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 544 RadarSlot_02_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -267,6 +279,8 @@ BO_ 546 RadarSlot_02_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 547 RadarSlot_02_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -279,6 +293,8 @@ BO_ 547 RadarSlot_02_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 548 RadarSlot_02_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -301,6 +317,7 @@ BO_ 549 RadarSlot_02_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 560 RadarSlot_03_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -340,6 +357,8 @@ BO_ 562 RadarSlot_03_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 563 RadarSlot_03_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -352,6 +371,8 @@ BO_ 563 RadarSlot_03_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 564 RadarSlot_03_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -374,6 +395,7 @@ BO_ 565 RadarSlot_03_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 576 RadarSlot_04_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -413,6 +435,8 @@ BO_ 578 RadarSlot_04_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 579 RadarSlot_04_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -425,6 +449,8 @@ BO_ 579 RadarSlot_04_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 580 RadarSlot_04_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -447,6 +473,7 @@ BO_ 581 RadarSlot_04_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 592 RadarSlot_05_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -486,6 +513,8 @@ BO_ 594 RadarSlot_05_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 595 RadarSlot_05_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -498,6 +527,8 @@ BO_ 595 RadarSlot_05_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 596 RadarSlot_05_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -520,6 +551,7 @@ BO_ 597 RadarSlot_05_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 608 RadarSlot_06_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -559,6 +591,8 @@ BO_ 610 RadarSlot_06_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 611 RadarSlot_06_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -571,6 +605,8 @@ BO_ 611 RadarSlot_06_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 612 RadarSlot_06_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -593,6 +629,7 @@ BO_ 613 RadarSlot_06_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 624 RadarSlot_07_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -632,6 +669,8 @@ BO_ 626 RadarSlot_07_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 627 RadarSlot_07_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -644,6 +683,8 @@ BO_ 627 RadarSlot_07_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 628 RadarSlot_07_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -666,6 +707,7 @@ BO_ 629 RadarSlot_07_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 640 RadarSlot_08_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -705,6 +747,8 @@ BO_ 642 RadarSlot_08_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 643 RadarSlot_08_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -717,6 +761,8 @@ BO_ 643 RadarSlot_08_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 644 RadarSlot_08_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -739,6 +785,7 @@ BO_ 645 RadarSlot_08_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 656 RadarSlot_09_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -778,6 +825,8 @@ BO_ 658 RadarSlot_09_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 659 RadarSlot_09_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -790,6 +839,8 @@ BO_ 659 RadarSlot_09_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 660 RadarSlot_09_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -812,6 +863,7 @@ BO_ 661 RadarSlot_09_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 672 RadarSlot_10_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -851,6 +903,8 @@ BO_ 674 RadarSlot_10_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 675 RadarSlot_10_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -863,6 +917,8 @@ BO_ 675 RadarSlot_10_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 676 RadarSlot_10_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -885,6 +941,7 @@ BO_ 677 RadarSlot_10_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 688 RadarSlot_11_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -924,6 +981,8 @@ BO_ 690 RadarSlot_11_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 691 RadarSlot_11_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -936,6 +995,8 @@ BO_ 691 RadarSlot_11_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 692 RadarSlot_11_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -958,6 +1019,7 @@ BO_ 693 RadarSlot_11_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 704 RadarSlot_12_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -997,6 +1059,8 @@ BO_ 706 RadarSlot_12_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 707 RadarSlot_12_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1009,6 +1073,8 @@ BO_ 707 RadarSlot_12_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 708 RadarSlot_12_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1031,6 +1097,7 @@ BO_ 709 RadarSlot_12_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 720 RadarSlot_13_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1070,6 +1137,8 @@ BO_ 722 RadarSlot_13_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 723 RadarSlot_13_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1082,6 +1151,8 @@ BO_ 723 RadarSlot_13_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 724 RadarSlot_13_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1104,6 +1175,7 @@ BO_ 725 RadarSlot_13_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 736 RadarSlot_14_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1143,6 +1215,8 @@ BO_ 738 RadarSlot_14_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 739 RadarSlot_14_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1155,6 +1229,8 @@ BO_ 739 RadarSlot_14_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 740 RadarSlot_14_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1177,6 +1253,7 @@ BO_ 741 RadarSlot_14_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 752 RadarSlot_15_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1216,6 +1293,8 @@ BO_ 754 RadarSlot_15_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 755 RadarSlot_15_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1228,6 +1307,8 @@ BO_ 755 RadarSlot_15_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 756 RadarSlot_15_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1250,6 +1331,7 @@ BO_ 757 RadarSlot_15_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 768 RadarSlot_16_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1289,6 +1371,8 @@ BO_ 770 RadarSlot_16_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 771 RadarSlot_16_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1301,6 +1385,8 @@ BO_ 771 RadarSlot_16_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 772 RadarSlot_16_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1323,6 +1409,7 @@ BO_ 773 RadarSlot_16_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 784 RadarSlot_17_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1362,6 +1449,8 @@ BO_ 786 RadarSlot_17_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 787 RadarSlot_17_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1374,6 +1463,8 @@ BO_ 787 RadarSlot_17_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 788 RadarSlot_17_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1396,6 +1487,7 @@ BO_ 789 RadarSlot_17_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 800 RadarSlot_18_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1435,6 +1527,8 @@ BO_ 802 RadarSlot_18_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 803 RadarSlot_18_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1447,6 +1541,8 @@ BO_ 803 RadarSlot_18_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 804 RadarSlot_18_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1469,6 +1565,7 @@ BO_ 805 RadarSlot_18_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 816 RadarSlot_19_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1508,6 +1605,8 @@ BO_ 818 RadarSlot_19_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 819 RadarSlot_19_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1520,6 +1619,8 @@ BO_ 819 RadarSlot_19_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 820 RadarSlot_19_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1542,6 +1643,7 @@ BO_ 821 RadarSlot_19_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 832 RadarSlot_20_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1581,6 +1683,8 @@ BO_ 834 RadarSlot_20_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 835 RadarSlot_20_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1593,6 +1697,8 @@ BO_ 835 RadarSlot_20_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 836 RadarSlot_20_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1615,6 +1721,7 @@ BO_ 837 RadarSlot_20_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 848 RadarSlot_21_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1654,6 +1761,8 @@ BO_ 850 RadarSlot_21_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 851 RadarSlot_21_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1666,6 +1775,8 @@ BO_ 851 RadarSlot_21_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 852 RadarSlot_21_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1688,6 +1799,7 @@ BO_ 853 RadarSlot_21_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 864 RadarSlot_22_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1727,6 +1839,8 @@ BO_ 866 RadarSlot_22_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 867 RadarSlot_22_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1739,6 +1853,8 @@ BO_ 867 RadarSlot_22_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 868 RadarSlot_22_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1761,6 +1877,7 @@ BO_ 869 RadarSlot_22_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 880 RadarSlot_23_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1800,6 +1917,8 @@ BO_ 882 RadarSlot_23_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 883 RadarSlot_23_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1812,6 +1931,8 @@ BO_ 883 RadarSlot_23_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 884 RadarSlot_23_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1834,6 +1955,7 @@ BO_ 885 RadarSlot_23_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 896 RadarSlot_24_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1873,6 +1995,8 @@ BO_ 898 RadarSlot_24_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 899 RadarSlot_24_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1885,6 +2009,8 @@ BO_ 899 RadarSlot_24_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 900 RadarSlot_24_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1907,6 +2033,7 @@ BO_ 901 RadarSlot_24_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 912 RadarSlot_25_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1946,6 +2073,8 @@ BO_ 914 RadarSlot_25_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 915 RadarSlot_25_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1958,6 +2087,8 @@ BO_ 915 RadarSlot_25_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 916 RadarSlot_25_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1980,6 +2111,7 @@ BO_ 917 RadarSlot_25_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 928 RadarSlot_26_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2019,6 +2151,8 @@ BO_ 930 RadarSlot_26_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 931 RadarSlot_26_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2031,6 +2165,8 @@ BO_ 931 RadarSlot_26_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 932 RadarSlot_26_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2053,6 +2189,7 @@ BO_ 933 RadarSlot_26_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 944 RadarSlot_27_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2092,6 +2229,8 @@ BO_ 946 RadarSlot_27_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 947 RadarSlot_27_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2104,6 +2243,8 @@ BO_ 947 RadarSlot_27_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 948 RadarSlot_27_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2126,6 +2267,7 @@ BO_ 949 RadarSlot_27_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 960 RadarSlot_28_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2165,6 +2307,8 @@ BO_ 962 RadarSlot_28_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 963 RadarSlot_28_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2177,6 +2321,8 @@ BO_ 963 RadarSlot_28_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 964 RadarSlot_28_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2199,6 +2345,7 @@ BO_ 965 RadarSlot_28_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 976 RadarSlot_29_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2238,6 +2385,8 @@ BO_ 978 RadarSlot_29_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 979 RadarSlot_29_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2250,6 +2399,8 @@ BO_ 979 RadarSlot_29_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 980 RadarSlot_29_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2272,6 +2423,7 @@ BO_ 981 RadarSlot_29_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 992 RadarSlot_30_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2311,6 +2463,8 @@ BO_ 994 RadarSlot_30_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 995 RadarSlot_30_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2323,6 +2477,8 @@ BO_ 995 RadarSlot_30_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 996 RadarSlot_30_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2345,6 +2501,7 @@ BO_ 997 RadarSlot_30_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1008 RadarSlot_31_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2384,6 +2541,8 @@ BO_ 1010 RadarSlot_31_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1011 RadarSlot_31_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2396,6 +2555,8 @@ BO_ 1011 RadarSlot_31_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1012 RadarSlot_31_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2418,6 +2579,7 @@ BO_ 1013 RadarSlot_31_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1024 RadarSlot_32_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2457,6 +2619,8 @@ BO_ 1026 RadarSlot_32_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1027 RadarSlot_32_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2469,6 +2633,8 @@ BO_ 1027 RadarSlot_32_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1028 RadarSlot_32_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2491,6 +2657,7 @@ BO_ 1029 RadarSlot_32_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1040 RadarSlot_33_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2530,6 +2697,8 @@ BO_ 1042 RadarSlot_33_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1043 RadarSlot_33_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2542,6 +2711,8 @@ BO_ 1043 RadarSlot_33_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1044 RadarSlot_33_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2564,6 +2735,7 @@ BO_ 1045 RadarSlot_33_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1056 RadarSlot_34_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2603,6 +2775,8 @@ BO_ 1058 RadarSlot_34_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1059 RadarSlot_34_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2615,6 +2789,8 @@ BO_ 1059 RadarSlot_34_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1060 RadarSlot_34_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2637,6 +2813,7 @@ BO_ 1061 RadarSlot_34_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1072 RadarSlot_35_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2676,6 +2853,8 @@ BO_ 1074 RadarSlot_35_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1075 RadarSlot_35_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2688,6 +2867,8 @@ BO_ 1075 RadarSlot_35_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1076 RadarSlot_35_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2710,6 +2891,7 @@ BO_ 1077 RadarSlot_35_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1088 RadarSlot_36_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2749,6 +2931,8 @@ BO_ 1090 RadarSlot_36_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1091 RadarSlot_36_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2761,6 +2945,8 @@ BO_ 1091 RadarSlot_36_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1092 RadarSlot_36_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2783,6 +2969,7 @@ BO_ 1093 RadarSlot_36_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1104 RadarSlot_37_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2822,6 +3009,8 @@ BO_ 1106 RadarSlot_37_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1107 RadarSlot_37_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2834,6 +3023,8 @@ BO_ 1107 RadarSlot_37_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1108 RadarSlot_37_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2856,6 +3047,7 @@ BO_ 1109 RadarSlot_37_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1120 RadarSlot_38_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2895,6 +3087,8 @@ BO_ 1122 RadarSlot_38_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1123 RadarSlot_38_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2907,6 +3101,8 @@ BO_ 1123 RadarSlot_38_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1124 RadarSlot_38_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2929,6 +3125,7 @@ BO_ 1125 RadarSlot_38_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1136 RadarSlot_39_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2968,6 +3165,8 @@ BO_ 1138 RadarSlot_39_M2: 8 Radar
  SG_ REL_SPEED_I39_RAW : 39|12@1+ (1,0) [0|4095] "raw" Observer
  SG_ REL_SPEED_EST_MPS : 39|12@1+ (0.05,-102.4) [-102.4|102.35] "m/s" Observer
  SG_ LATERAL_I51_U11_RAW : 51|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ RANGE_I27_ALT_EST_M : 27|12@1+ (0.05,0) [0|204.75] "m" Observer
+ SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1139 RadarSlot_39_M3: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2980,6 +3179,8 @@ BO_ 1139 RadarSlot_39_M3: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ M3_I38_RAW : 38|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ LATERAL_SPEED_I4_U11_RAW : 4|11@1+ (1,0) [0|2047] "raw" Observer
+ SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1140 RadarSlot_39_M4: 7 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -3002,245 +3203,448 @@ BO_ 1141 RadarSlot_39_M5: 8 Radar
  SG_ BYTE_5_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
 
 CM_ BO_ 400 "Defender CAN1 radar. A complete publication contains headers 0x190 through 0x196 and 40 slots with six members each. Check received addresses, payload lengths, counter and header boundaries in the log. Individual messages do not establish target validity.";
-CM_ SG_ 514 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 514 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 514 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 514 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 515 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 516 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 530 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 530 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 530 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 530 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 531 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 532 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 546 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 546 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 546 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 546 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 547 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 548 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 562 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 562 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 562 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 562 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 563 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 564 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 578 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 578 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 578 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 578 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 579 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 580 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 594 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 594 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 594 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 594 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 595 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 596 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 610 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 610 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 610 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 610 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 611 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 612 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 626 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 626 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 626 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 626 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 627 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 628 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 642 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 642 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 642 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 642 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 643 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 644 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 658 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 658 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 658 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 658 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 659 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 660 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 674 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 674 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 674 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 674 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 675 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 676 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 690 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 690 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 690 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 690 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 691 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 692 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 706 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 706 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 706 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 706 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 707 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 708 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 722 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 722 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 722 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 722 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 723 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 724 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 738 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 738 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 738 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 738 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 739 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 740 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 754 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 754 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 754 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 754 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 755 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 756 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 770 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 770 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 770 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 770 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 771 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 772 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 786 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 786 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 786 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 786 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 787 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 788 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 802 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 802 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 802 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 802 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 803 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 804 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 818 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 818 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 818 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 818 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 819 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 820 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 834 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 834 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 834 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 834 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 835 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 836 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 850 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 850 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 850 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 850 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 851 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 852 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 866 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 866 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 866 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 866 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 867 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 868 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 882 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 882 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 882 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 882 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 883 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 884 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 898 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 898 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 898 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 898 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 899 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 900 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 914 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 914 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 914 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 914 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 915 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 916 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 930 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 930 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 930 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 930 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 931 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 932 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 946 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 946 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 946 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 946 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 947 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 948 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 962 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 962 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 962 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 962 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 963 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 964 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 978 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 978 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 978 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 978 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 979 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 980 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 994 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 994 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 994 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 994 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 995 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 996 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 1010 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 1010 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 1010 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 1010 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 1011 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 1012 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 1026 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 1026 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 1026 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 1026 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 1027 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 1028 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 1042 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 1042 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 1042 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 1042 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 1043 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 1044 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 1058 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 1058 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 1058 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 1058 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 1059 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 1060 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 1074 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 1074 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 1074 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 1074 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 1075 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 1076 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 1090 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 1090 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 1090 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 1090 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 1091 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 1092 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 1106 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 1106 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 1106 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 1106 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 1107 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 1108 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 1122 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 1122 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 1122 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 1122 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 1123 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 1124 SLOT_INDEX_RAW "Additional validation required.";
-CM_ SG_ 1138 RANGE_EST_M "Additional validation required.";
-CM_ SG_ 1138 RANGE_I27_RAW "Additional validation required.";
-CM_ SG_ 1138 REL_SPEED_EST_MPS "Additional validation required.";
-CM_ SG_ 1138 LATERAL_I51_U11_RAW "Additional validation required.";
-CM_ SG_ 1139 M3_I38_RAW "Additional validation required.";
-CM_ SG_ 1140 SLOT_INDEX_RAW "Additional validation required.";
+CM_ SG_ 514 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 514 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 514 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 514 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 515 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 516 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 530 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 530 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 530 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 530 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 531 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 532 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 546 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 546 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 546 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 546 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 547 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 548 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 562 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 562 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 562 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 562 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 563 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 564 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 578 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 578 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 578 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 578 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 579 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 580 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 594 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 594 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 594 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 594 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 595 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 596 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 610 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 610 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 610 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 610 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 611 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 612 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 626 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 626 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 626 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 626 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 627 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 628 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 642 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 642 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 642 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 642 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 643 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 644 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 658 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 658 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 658 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 658 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 659 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 660 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 674 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 674 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 674 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 674 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 675 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 676 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 690 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 690 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 690 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 690 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 691 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 692 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 706 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 706 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 706 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 706 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 707 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 708 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 722 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 722 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 722 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 722 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 723 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 724 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 738 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 738 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 738 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 738 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 739 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 740 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 754 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 754 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 754 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 754 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 755 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 756 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 770 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 770 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 770 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 770 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 771 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 772 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 786 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 786 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 786 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 786 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 787 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 788 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 802 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 802 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 802 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 802 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 803 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 804 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 818 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 818 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 818 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 818 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 819 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 820 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 834 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 834 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 834 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 834 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 835 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 836 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 850 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 850 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 850 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 850 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 851 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 852 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 866 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 866 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 866 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 866 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 867 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 868 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 882 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 882 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 882 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 882 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 883 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 884 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 898 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 898 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 898 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 898 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 899 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 900 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 914 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 914 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 914 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 914 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 915 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 916 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 930 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 930 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 930 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 930 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 931 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 932 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 946 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 946 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 946 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 946 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 947 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 948 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 962 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 962 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 962 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 962 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 963 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 964 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 978 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 978 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 978 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 978 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 979 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 980 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 994 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 994 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 994 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 994 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 995 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 996 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 1010 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 1010 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 1010 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 1010 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 1011 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 1012 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 1026 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 1026 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 1026 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 1026 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 1027 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 1028 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 1042 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 1042 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 1042 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 1042 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 1043 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 1044 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 1058 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 1058 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 1058 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 1058 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 1059 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 1060 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 1074 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 1074 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 1074 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 1074 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 1075 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 1076 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 1090 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 1090 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 1090 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 1090 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 1091 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 1092 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 1106 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 1106 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 1106 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 1106 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 1107 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 1108 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 1122 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 1122 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 1122 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 1122 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 1123 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 1124 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 1138 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
+CM_ SG_ 1138 RANGE_I27_RAW "Overlapping alternative range field; bit 27 is absent from the I28 estimate.";
+CM_ SG_ 1138 REL_SPEED_EST_MPS "Probable relative speed, provisional scale. Center 2048, positive increasing range. Exact physical scale unverified.";
+CM_ SG_ 1138 LATERAL_I51_U11_RAW "Raw input to the provisional LATERAL_EST_M display.";
+CM_ SG_ 1139 M3_I38_RAW "Separate one-bit observation. Its physical meaning is unverified.";
+CM_ SG_ 1140 SLOT_INDEX_RAW "Nonzero indexes contribute to header 0x190 byte 7. The index alone does not establish target validity or identity.";
+CM_ SG_ 400 NONZERO_SLOT_INDEX_COUNT_RAW "Observed count of nonzero M4 slot indexes in a complete scan (0 to 40). Does not identify vehicles.";
+CM_ SG_ 406 PUBLICATION_COUNTER_U8_RAW "Observed scan counter modulo 256. Compare with M5 byte 5 in the same scan.";
+CM_ SG_ 514 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 514 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 515 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 515 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 517 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 530 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 530 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 531 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 531 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 533 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 546 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 546 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 547 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 547 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 549 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 562 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 562 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 563 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 563 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 565 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 578 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 578 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 579 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 579 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 581 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 594 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 594 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 595 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 595 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 597 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 610 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 610 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 611 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 611 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 613 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 626 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 626 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 627 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 627 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 629 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 642 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 642 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 643 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 643 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 645 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 658 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 658 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 659 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 659 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 661 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 674 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 674 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 675 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 675 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 677 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 690 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 690 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 691 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 691 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 693 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 706 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 706 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 707 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 707 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 709 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 722 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 722 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 723 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 723 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 725 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 738 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 738 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 739 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 739 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 741 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 754 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 754 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 755 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 755 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 757 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 770 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 770 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 771 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 771 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 773 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 786 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 786 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 787 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 787 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 789 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 802 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 802 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 803 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 803 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 805 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 818 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 818 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 819 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 819 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 821 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 834 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 834 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 835 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 835 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 837 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 850 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 850 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 851 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 851 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 853 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 866 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 866 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 867 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 867 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 869 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 882 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 882 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 883 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 883 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 885 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 898 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 898 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 899 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 899 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 901 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 914 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 914 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 915 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 915 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 917 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 930 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 930 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 931 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 931 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 933 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 946 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 946 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 947 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 947 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 949 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 962 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 962 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 963 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 963 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 965 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 978 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 978 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 979 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 979 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 981 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 994 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 994 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 995 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 995 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 997 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 1010 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 1010 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 1011 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 1011 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 1013 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 1026 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 1026 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 1027 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 1027 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 1029 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 1042 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 1042 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 1043 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 1043 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 1045 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 1058 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 1058 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 1059 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 1059 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 1061 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 1074 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 1074 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 1075 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 1075 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 1077 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 1090 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 1090 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 1091 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 1091 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 1093 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 1106 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 1106 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 1107 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 1107 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 1109 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 1122 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 1122 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 1123 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 1123 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 1125 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+CM_ SG_ 1138 RANGE_I27_ALT_EST_M "Alternative range estimate for comparison with RANGE_EST_M. Range resolution and origin remain open.";
+CM_ SG_ 1138 LATERAL_EST_M "Provisional lateral position for offline replay. Positive left, raw 1024 is nominal zero. Absolute origin and reflection point unverified.";
+CM_ SG_ 1139 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
+CM_ SG_ 1139 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
+CM_ SG_ 1141 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
