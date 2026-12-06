@@ -25,14 +25,18 @@ class RadarScan:
   counter: int
   seen: set[int] = field(default_factory=set)
   member2: dict[int, tuple[int, bytes]] = field(default_factory=dict)
+  slot_metadata: dict[int, bytes] = field(default_factory=dict)
   corrupt: bool = False
 
 
 class RadarScanDecoder:
-  def __init__(self, dbc_name: str):
+  def __init__(self, dbc_name: str, *, capture_slot_metadata: bool = False):
     self.layout = RadarLayout(dbc_name)
     self.slot_member2 = tuple(members[2] for members in self.layout.slots)
     self.member2_addresses = frozenset(self.slot_member2)
+    self.metadata_addresses = frozenset(
+      members[i] for members in self.layout.slots for i in (0, 1, 3, 4)
+    ) if capture_slot_metadata else frozenset()
     self.current: RadarScan | None = None
     self.latest: RadarScan | None = None
     self.last_ns = 0
@@ -78,6 +82,8 @@ class RadarScanDecoder:
         scan.seen.add(address)
         if address in self.member2_addresses:
           scan.member2[address] = (mono_time_ns, data)
+        elif address in self.metadata_addresses:
+          scan.slot_metadata[address] = data
 
   def slot_estimate(self, slot: int) -> SlotEstimate | None:
     if self.latest is None or not 0 <= slot < len(self.slot_member2):
