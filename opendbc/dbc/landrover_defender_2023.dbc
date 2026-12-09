@@ -215,3 +215,4 @@ VAL_ 399 RightBS 4 "detect Right BS" 3 "Normal Standby" 2 "Normal";
 VAL_ 399 LeftBS 4 "Detect LeftBS" 3 "Normal Standby" 2 "Normal";
 VAL_ 655 FrontLeftDoor_Driver 0 "opened" 1 "closed";
 
+CM_ SG_ 258 CruiseOn "Not equivalent to the CAN1 cruise HUD state. Additional validation required.";

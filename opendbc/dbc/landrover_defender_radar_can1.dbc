@@ -19,6 +19,7 @@ BO_ 400 RadarHeader_190: 8 Radar
  SG_ NONZERO_SLOT_INDEX_COUNT_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 401 RadarHeader_191: 8 Radar
+ SG_ BIT61_UNKNOWN_RAW : 61|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -30,6 +31,9 @@ BO_ 401 RadarHeader_191: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 402 RadarHeader_192: 8 Radar
+ SG_ X16_RAW : 39|16@1+ (1,0) [0|65535] "raw" Observer
+ SG_ X17_ALT_RAW : 39|17@1+ (1,0) [0|131071] "raw" Observer
+ SG_ X25_ALT_RAW : 39|25@1+ (1,0) [0|33554431] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -3648,3 +3652,8 @@ CM_ SG_ 1138 LATERAL_EST_M "Provisional lateral position for offline replay. Pos
 CM_ SG_ 1139 LATERAL_SPEED_I4_U11_RAW "Unsigned field at bit 4, separate from the single-bit M3_I38_RAW marker.";
 CM_ SG_ 1139 LATERAL_SPEED_EST_MPS "Provisional lateral speed for offline replay. Positive left, raw 1024 is nominal zero. Check the 0.125 alternative against independent displacement.";
 CM_ SG_ 1141 PUBLICATION_COUNTER_ECHO_RAW "Observed echo of header 0x196 byte 3 in the same scan. Wraps modulo 256.";
+
+CM_ SG_ 401 BIT61_UNKNOWN_RAW "Additional validation required.";
+CM_ SG_ 402 X16_RAW "Overlapping raw view. Additional validation required.";
+CM_ SG_ 402 X17_ALT_RAW "Overlapping raw view. Additional validation required.";
+CM_ SG_ 402 X25_ALT_RAW "Overlapping raw view. Additional validation required.";
