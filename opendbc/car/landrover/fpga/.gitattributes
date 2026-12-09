@@ -1,0 +1,2 @@
+*.bin -text -filter
+*.json text eol=lf

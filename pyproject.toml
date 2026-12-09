@@ -133,3 +133,5 @@ include-package-data = true
 "opendbc.car" = ["**/*.capnp", "**/*.toml"]
 "opendbc.dbc" = ["**/*.dbc"]
 "opendbc.safety" = ["*.h", "modes/*.h"]
+
+"opendbc.car.landrover" = ["fpga/defender.bin", "fpga/manifest.json", "fpga/README.md"]
