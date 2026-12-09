@@ -1,5 +1,6 @@
 import pytest
 
+from opendbc.car.landrover.tests.radar_test_messages import seal_frames
 from opendbc.can.dbc import DBC
 from opendbc.car import Bus
 from opendbc.car.landrover.interface import CarInterface
@@ -16,11 +17,11 @@ PERIOD = 50_000_000
 def scan(counter):
   frames = []
   for address, msg in sorted(MESSAGES.items()):
-    word = counter
+    word = counter & 15
     if address % 16 == 2 and address >= 0x202:
       word |= (address >> 4) << 28 | 2016 << 39 | 257 << 51
     frames.append((address, word.to_bytes(msg.size, 'little'), 1))
-  return frames
+  return seal_frames(frames, counter)
 
 
 def test_registered_defender_interface_preserves_empty_standard_tracks():
@@ -29,7 +30,7 @@ def test_registered_defender_interface_preserves_empty_standard_tracks():
   cp_sp = CarInterface.get_non_essential_params_sp(cp, DEFENDER)
   ri = CarInterface.RadarInterface(cp, cp_sp)
   for n in range(5):
-    data = ri.update([(START + n * PERIOD, scan((15 + n) % 16))])
+    data = ri.update([(START + n * PERIOD, scan((255 + n) % 256))])
     if n < 4:
       assert data is None
     else:
@@ -50,7 +51,7 @@ def test_registered_defender_interface_preserves_empty_standard_tracks():
 @pytest.mark.parametrize("problem", ["other_bus", "short_dlc", "duplicate", "counter", "missing", "missing_header", "repeated_counter"])
 def test_reject_incomplete_scan_and_recover(problem):
   decoder = RadarScanDecoder(RADAR_DBC)
-  frames = scan(15)
+  frames = scan(255)
   address, data, bus = frames[9]
   next_frames = scan(0)
   if problem == "other_bus":
@@ -66,7 +67,7 @@ def test_reject_incomplete_scan_and_recover(problem):
   elif problem == "missing_header":
     del frames[0]
   elif problem == "repeated_counter":
-    next_frames = scan(15)
+    next_frames = scan(255)
   next_counter = 0 if problem == "repeated_counter" else 1
   decoder.update([(START, frames), (START + PERIOD, next_frames)])
   assert decoder.slot_estimate(0) is None
@@ -76,7 +77,7 @@ def test_reject_incomplete_scan_and_recover(problem):
 
 def test_scan_boundary_wrap_split_receive_and_expiry():
   decoder = RadarScanDecoder(RADAR_DBC)
-  frames = scan(15)
+  frames = scan(255)
   decoder.update([(START, frames[:8]), (START + 10_000_000, frames[8:]),
                   (START + PERIOD, scan(0)[:1])])
   sample = decoder.slot_estimate(0)

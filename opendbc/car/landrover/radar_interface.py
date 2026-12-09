@@ -1,5 +1,6 @@
 import os
 import time
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import NamedTuple
 
@@ -27,6 +28,30 @@ class RadarScan:
   member2: dict[int, tuple[int, bytes]] = field(default_factory=dict)
   slot_metadata: dict[int, bytes] = field(default_factory=dict)
   corrupt: bool = False
+  raw: dict[int, bytes] = field(default_factory=dict)
+  member3_time_ns: dict[int, int] = field(default_factory=dict)
+  completed_ns: int = 0
+  closed_ns: int | None = None
+  invalid_reason: str | None = None
+
+
+class SlotReceipt(NamedTuple):
+  member2_ns: int
+  member3_ns: int
+  completed_ns: int
+  closed_ns: int
+
+
+class ScanResult(NamedTuple):
+  state: str
+  reason: str | None
+  counter: int
+  start_ns: int
+  completed_ns: int
+  closed_ns: int | None
+  observed_ns: int
+  time_kind: str
+  slot: int | None = None
 
 
 class RadarScanDecoder:
@@ -40,10 +65,17 @@ class RadarScanDecoder:
     self.current: RadarScan | None = None
     self.latest: RadarScan | None = None
     self.last_ns = 0
+    self.last_result: ScanResult | None = None
+    self.result_counts: Counter[str] = Counter()
+    self._previous_sequence: tuple[int, int] | None = None
+    self.member3_addresses = frozenset(members[3] for members in self.layout.slots)
 
   def expire(self, mono_time_ns: int) -> None:
     if self.current is not None and mono_time_ns - self.current.start_ns > SCAN_TIMEOUT_NS:
+      scan = self.current
+      self._result(scan, 'stale', 'SCAN_TIMEOUT', mono_time_ns, time_kind='timeout')
       self.current = None
+      self._previous_sequence = None
     if self.latest is not None and mono_time_ns - self.latest.start_ns > SCAN_TIMEOUT_NS:
       self.latest = None
 
@@ -65,12 +97,13 @@ class RadarScanDecoder:
           self.latest = None
           self.current = None
           if not length_ok:
+            self._previous_sequence = None
+            self._result(scan or RadarScan(mono_time_ns, -1), 'invalid', 'HEADER_DLC', mono_time_ns, time_kind='invalid_header')
             continue
           counter = message.sigs["COUNTER_LOW4_RAW"].get_raw_value(data)
-          if (scan is not None and not scan.corrupt and len(scan.seen) == len(self.layout.messages)
-              and mono_time_ns > scan.start_ns and ((counter - scan.counter) & 0xF) == 1):
-            self.latest = scan
-          self.current = RadarScan(mono_time_ns, counter, {address})
+          if scan is not None:
+            self._close(scan, counter, mono_time_ns)
+          self.current = RadarScan(mono_time_ns, counter, {address}, raw={address: bytes(data)})
           continue
 
         scan = self.current
@@ -78,12 +111,62 @@ class RadarScanDecoder:
           continue
         if not length_ok or message.sigs["COUNTER_LOW4_RAW"].get_raw_value(data) != scan.counter or address in scan.seen:
           scan.corrupt = True
+          scan.invalid_reason = ('DLC' if not length_ok else 'DUPLICATE_MEMBER' if address in scan.seen else 'MEMBER_COUNTER')
           continue
         scan.seen.add(address)
+        data = bytes(data)
+        scan.raw[address] = data
+        if address in self.member3_addresses:
+          scan.member3_time_ns[address] = mono_time_ns
+        if len(scan.seen) == len(self.layout.messages):
+          scan.completed_ns = mono_time_ns
         if address in self.member2_addresses:
           scan.member2[address] = (mono_time_ns, data)
         elif address in self.metadata_addresses:
           scan.slot_metadata[address] = data
+
+  def _result(self, scan: RadarScan, state: str, reason: str | None, observed_ns: int, slot: int | None = None,
+              *, closed_ns: int | None = None, time_kind: str) -> None:
+    # A timeout/fault observation is not a received closing header.
+    scan.closed_ns = closed_ns
+    self.last_result = ScanResult(state, reason, scan.counter, scan.start_ns, scan.completed_ns,
+                                  closed_ns, observed_ns, time_kind, slot)
+    self.result_counts[reason or state] += 1
+
+  def _close(self, scan: RadarScan, next_counter: int, closed_ns: int) -> None:
+    error, error_slot = scan.invalid_reason, None
+    state = 'invalid'
+    sequence = None
+    if not scan.corrupt:
+      if len(scan.seen) != len(self.layout.messages):
+        state, error = 'incomplete', 'MISSING_MEMBERS'
+      elif closed_ns <= scan.start_ns or ((next_counter - scan.counter) & 0xf) != 1:
+        error = 'NEXT_COUNTER'
+      else:
+        issue = self.layout.integrity_error(scan.raw)
+        if issue is not None:
+          error, error_slot = issue
+        else:
+          sequence = scan.raw[0x196][3]
+          previous = self._previous_sequence
+          if previous is not None and ((sequence - previous[1]) & 0xff) != 1:
+            error = 'PUBLICATION_SEQUENCE'
+          else:
+            state, error = 'complete', None
+    # A CRC-valid publication with a sequence jump establishes a new baseline;
+    # reject that publication once, then require the next consecutive sequence.
+    self._previous_sequence = (scan.start_ns, sequence) if sequence is not None else None
+    self._result(scan, state, error, closed_ns, error_slot, closed_ns=closed_ns, time_kind='next_header')
+    if state == 'complete':
+      self.latest = scan
+
+  def slot_receipt(self, slot: int) -> SlotReceipt | None:
+    scan = self.latest
+    if scan is None or scan.closed_ns is None or not 0 <= slot < len(self.slot_member2):
+      return None
+    members = self.layout.slots[slot]
+    return SlotReceipt(scan.member2[members[2]][0], scan.member3_time_ns[members[3]],
+                       scan.completed_ns, scan.closed_ns)
 
   def slot_estimate(self, slot: int) -> SlotEstimate | None:
     if self.latest is None or not 0 <= slot < len(self.slot_member2):

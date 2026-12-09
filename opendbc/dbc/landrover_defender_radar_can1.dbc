@@ -88,6 +88,7 @@ BO_ 406 RadarHeader_196: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_U8_RAW : 24|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 32|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 512 RadarSlot_00_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -169,6 +170,7 @@ BO_ 517 RadarSlot_00_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 528 RadarSlot_01_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -250,6 +252,7 @@ BO_ 533 RadarSlot_01_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 544 RadarSlot_02_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -331,6 +334,7 @@ BO_ 549 RadarSlot_02_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 560 RadarSlot_03_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -412,6 +416,7 @@ BO_ 565 RadarSlot_03_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 576 RadarSlot_04_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -493,6 +498,7 @@ BO_ 581 RadarSlot_04_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 592 RadarSlot_05_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -574,6 +580,7 @@ BO_ 597 RadarSlot_05_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 608 RadarSlot_06_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -655,6 +662,7 @@ BO_ 613 RadarSlot_06_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 624 RadarSlot_07_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -736,6 +744,7 @@ BO_ 629 RadarSlot_07_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 640 RadarSlot_08_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -817,6 +826,7 @@ BO_ 645 RadarSlot_08_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 656 RadarSlot_09_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -898,6 +908,7 @@ BO_ 661 RadarSlot_09_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 672 RadarSlot_10_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -979,6 +990,7 @@ BO_ 677 RadarSlot_10_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 688 RadarSlot_11_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1060,6 +1072,7 @@ BO_ 693 RadarSlot_11_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 704 RadarSlot_12_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1141,6 +1154,7 @@ BO_ 709 RadarSlot_12_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 720 RadarSlot_13_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1222,6 +1236,7 @@ BO_ 725 RadarSlot_13_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 736 RadarSlot_14_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1303,6 +1318,7 @@ BO_ 741 RadarSlot_14_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 752 RadarSlot_15_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1384,6 +1400,7 @@ BO_ 757 RadarSlot_15_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 768 RadarSlot_16_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1465,6 +1482,7 @@ BO_ 773 RadarSlot_16_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 784 RadarSlot_17_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1546,6 +1564,7 @@ BO_ 789 RadarSlot_17_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 800 RadarSlot_18_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1627,6 +1646,7 @@ BO_ 805 RadarSlot_18_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 816 RadarSlot_19_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1708,6 +1728,7 @@ BO_ 821 RadarSlot_19_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 832 RadarSlot_20_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1789,6 +1810,7 @@ BO_ 837 RadarSlot_20_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 848 RadarSlot_21_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1870,6 +1892,7 @@ BO_ 853 RadarSlot_21_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 864 RadarSlot_22_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -1951,6 +1974,7 @@ BO_ 869 RadarSlot_22_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 880 RadarSlot_23_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2032,6 +2056,7 @@ BO_ 885 RadarSlot_23_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 896 RadarSlot_24_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2113,6 +2138,7 @@ BO_ 901 RadarSlot_24_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 912 RadarSlot_25_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2194,6 +2220,7 @@ BO_ 917 RadarSlot_25_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 928 RadarSlot_26_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2275,6 +2302,7 @@ BO_ 933 RadarSlot_26_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 944 RadarSlot_27_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2356,6 +2384,7 @@ BO_ 949 RadarSlot_27_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 960 RadarSlot_28_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2437,6 +2466,7 @@ BO_ 965 RadarSlot_28_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 976 RadarSlot_29_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2518,6 +2548,7 @@ BO_ 981 RadarSlot_29_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 992 RadarSlot_30_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2599,6 +2630,7 @@ BO_ 997 RadarSlot_30_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 1008 RadarSlot_31_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2680,6 +2712,7 @@ BO_ 1013 RadarSlot_31_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 1024 RadarSlot_32_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2761,6 +2794,7 @@ BO_ 1029 RadarSlot_32_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 1040 RadarSlot_33_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2842,6 +2876,7 @@ BO_ 1045 RadarSlot_33_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 1056 RadarSlot_34_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -2923,6 +2958,7 @@ BO_ 1061 RadarSlot_34_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 1072 RadarSlot_35_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -3004,6 +3040,7 @@ BO_ 1077 RadarSlot_35_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 1088 RadarSlot_36_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -3085,6 +3122,7 @@ BO_ 1093 RadarSlot_36_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 1104 RadarSlot_37_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -3166,6 +3204,7 @@ BO_ 1109 RadarSlot_37_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 1120 RadarSlot_38_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -3247,6 +3286,7 @@ BO_ 1125 RadarSlot_38_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 BO_ 1136 RadarSlot_39_M0: 8 Radar
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
@@ -3328,6 +3368,7 @@ BO_ 1141 RadarSlot_39_M5: 8 Radar
  SG_ BYTE_6_RAW : 48|8@1+ (1,0) [0|255] "raw" Observer
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
  SG_ PUBLICATION_COUNTER_ECHO_RAW : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ INTERNAL_CRC16_RAW : 48|16@1+ (1,0) [0|65535] "raw" Observer
 
 CM_ BO_ 400 "Defender CAN1 radar. A complete publication contains headers 0x190 through 0x196 and 40 slots with six members each. Check received addresses, payload lengths, counter and header boundaries in the log. Individual messages do not establish target validity.";
 CM_ SG_ 514 RANGE_EST_M "Preferred display estimate (I28 x 0.10 m). Absolute origin and resolution remain open; compare RANGE_I27_ALT_EST_M.";
@@ -3898,3 +3939,45 @@ CM_ SG_ 1124 F_I26_RAW "Additional validation required.";
 CM_ SG_ 1138 Q_I17_U11_RAW "Additional validation required.";
 CM_ SG_ 1139 R_I32_U7_RAW "Additional validation required.";
 CM_ SG_ 1140 F_I26_RAW "Additional validation required.";
+
+CM_ SG_ 406 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 517 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 533 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 549 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 565 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 581 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 597 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 613 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 629 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 645 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 661 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 677 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 693 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 709 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 725 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 741 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 757 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 773 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 789 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 805 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 821 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 837 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 853 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 869 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 885 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 901 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 917 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 933 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 949 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 965 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 981 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 997 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 1013 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 1029 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 1045 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 1061 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 1077 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 1093 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 1109 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 1125 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
+CM_ SG_ 1141 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
