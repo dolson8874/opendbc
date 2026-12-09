@@ -112,6 +112,7 @@ BO_ 513 RadarSlot_00_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 514 RadarSlot_00_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -131,6 +132,7 @@ BO_ 514 RadarSlot_00_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 515 RadarSlot_00_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -145,6 +147,7 @@ BO_ 515 RadarSlot_00_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 516 RadarSlot_00_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -190,6 +193,7 @@ BO_ 529 RadarSlot_01_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 530 RadarSlot_01_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -209,6 +213,7 @@ BO_ 530 RadarSlot_01_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 531 RadarSlot_01_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -223,6 +228,7 @@ BO_ 531 RadarSlot_01_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 532 RadarSlot_01_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -268,6 +274,7 @@ BO_ 545 RadarSlot_02_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 546 RadarSlot_02_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -287,6 +294,7 @@ BO_ 546 RadarSlot_02_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 547 RadarSlot_02_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -301,6 +309,7 @@ BO_ 547 RadarSlot_02_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 548 RadarSlot_02_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -346,6 +355,7 @@ BO_ 561 RadarSlot_03_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 562 RadarSlot_03_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -365,6 +375,7 @@ BO_ 562 RadarSlot_03_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 563 RadarSlot_03_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -379,6 +390,7 @@ BO_ 563 RadarSlot_03_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 564 RadarSlot_03_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -424,6 +436,7 @@ BO_ 577 RadarSlot_04_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 578 RadarSlot_04_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -443,6 +456,7 @@ BO_ 578 RadarSlot_04_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 579 RadarSlot_04_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -457,6 +471,7 @@ BO_ 579 RadarSlot_04_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 580 RadarSlot_04_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -502,6 +517,7 @@ BO_ 593 RadarSlot_05_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 594 RadarSlot_05_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -521,6 +537,7 @@ BO_ 594 RadarSlot_05_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 595 RadarSlot_05_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -535,6 +552,7 @@ BO_ 595 RadarSlot_05_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 596 RadarSlot_05_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -580,6 +598,7 @@ BO_ 609 RadarSlot_06_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 610 RadarSlot_06_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -599,6 +618,7 @@ BO_ 610 RadarSlot_06_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 611 RadarSlot_06_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -613,6 +633,7 @@ BO_ 611 RadarSlot_06_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 612 RadarSlot_06_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -658,6 +679,7 @@ BO_ 625 RadarSlot_07_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 626 RadarSlot_07_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -677,6 +699,7 @@ BO_ 626 RadarSlot_07_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 627 RadarSlot_07_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -691,6 +714,7 @@ BO_ 627 RadarSlot_07_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 628 RadarSlot_07_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -736,6 +760,7 @@ BO_ 641 RadarSlot_08_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 642 RadarSlot_08_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -755,6 +780,7 @@ BO_ 642 RadarSlot_08_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 643 RadarSlot_08_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -769,6 +795,7 @@ BO_ 643 RadarSlot_08_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 644 RadarSlot_08_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -814,6 +841,7 @@ BO_ 657 RadarSlot_09_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 658 RadarSlot_09_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -833,6 +861,7 @@ BO_ 658 RadarSlot_09_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 659 RadarSlot_09_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -847,6 +876,7 @@ BO_ 659 RadarSlot_09_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 660 RadarSlot_09_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -892,6 +922,7 @@ BO_ 673 RadarSlot_10_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 674 RadarSlot_10_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -911,6 +942,7 @@ BO_ 674 RadarSlot_10_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 675 RadarSlot_10_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -925,6 +957,7 @@ BO_ 675 RadarSlot_10_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 676 RadarSlot_10_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -970,6 +1003,7 @@ BO_ 689 RadarSlot_11_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 690 RadarSlot_11_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -989,6 +1023,7 @@ BO_ 690 RadarSlot_11_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 691 RadarSlot_11_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1003,6 +1038,7 @@ BO_ 691 RadarSlot_11_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 692 RadarSlot_11_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1048,6 +1084,7 @@ BO_ 705 RadarSlot_12_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 706 RadarSlot_12_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1067,6 +1104,7 @@ BO_ 706 RadarSlot_12_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 707 RadarSlot_12_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1081,6 +1119,7 @@ BO_ 707 RadarSlot_12_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 708 RadarSlot_12_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1126,6 +1165,7 @@ BO_ 721 RadarSlot_13_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 722 RadarSlot_13_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1145,6 +1185,7 @@ BO_ 722 RadarSlot_13_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 723 RadarSlot_13_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1159,6 +1200,7 @@ BO_ 723 RadarSlot_13_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 724 RadarSlot_13_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1204,6 +1246,7 @@ BO_ 737 RadarSlot_14_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 738 RadarSlot_14_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1223,6 +1266,7 @@ BO_ 738 RadarSlot_14_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 739 RadarSlot_14_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1237,6 +1281,7 @@ BO_ 739 RadarSlot_14_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 740 RadarSlot_14_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1282,6 +1327,7 @@ BO_ 753 RadarSlot_15_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 754 RadarSlot_15_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1301,6 +1347,7 @@ BO_ 754 RadarSlot_15_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 755 RadarSlot_15_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1315,6 +1362,7 @@ BO_ 755 RadarSlot_15_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 756 RadarSlot_15_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1360,6 +1408,7 @@ BO_ 769 RadarSlot_16_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 770 RadarSlot_16_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1379,6 +1428,7 @@ BO_ 770 RadarSlot_16_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 771 RadarSlot_16_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1393,6 +1443,7 @@ BO_ 771 RadarSlot_16_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 772 RadarSlot_16_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1438,6 +1489,7 @@ BO_ 785 RadarSlot_17_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 786 RadarSlot_17_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1457,6 +1509,7 @@ BO_ 786 RadarSlot_17_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 787 RadarSlot_17_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1471,6 +1524,7 @@ BO_ 787 RadarSlot_17_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 788 RadarSlot_17_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1516,6 +1570,7 @@ BO_ 801 RadarSlot_18_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 802 RadarSlot_18_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1535,6 +1590,7 @@ BO_ 802 RadarSlot_18_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 803 RadarSlot_18_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1549,6 +1605,7 @@ BO_ 803 RadarSlot_18_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 804 RadarSlot_18_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1594,6 +1651,7 @@ BO_ 817 RadarSlot_19_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 818 RadarSlot_19_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1613,6 +1671,7 @@ BO_ 818 RadarSlot_19_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 819 RadarSlot_19_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1627,6 +1686,7 @@ BO_ 819 RadarSlot_19_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 820 RadarSlot_19_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1672,6 +1732,7 @@ BO_ 833 RadarSlot_20_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 834 RadarSlot_20_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1691,6 +1752,7 @@ BO_ 834 RadarSlot_20_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 835 RadarSlot_20_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1705,6 +1767,7 @@ BO_ 835 RadarSlot_20_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 836 RadarSlot_20_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1750,6 +1813,7 @@ BO_ 849 RadarSlot_21_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 850 RadarSlot_21_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1769,6 +1833,7 @@ BO_ 850 RadarSlot_21_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 851 RadarSlot_21_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1783,6 +1848,7 @@ BO_ 851 RadarSlot_21_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 852 RadarSlot_21_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1828,6 +1894,7 @@ BO_ 865 RadarSlot_22_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 866 RadarSlot_22_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1847,6 +1914,7 @@ BO_ 866 RadarSlot_22_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 867 RadarSlot_22_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1861,6 +1929,7 @@ BO_ 867 RadarSlot_22_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 868 RadarSlot_22_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1906,6 +1975,7 @@ BO_ 881 RadarSlot_23_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 882 RadarSlot_23_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1925,6 +1995,7 @@ BO_ 882 RadarSlot_23_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 883 RadarSlot_23_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1939,6 +2010,7 @@ BO_ 883 RadarSlot_23_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 884 RadarSlot_23_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -1984,6 +2056,7 @@ BO_ 897 RadarSlot_24_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 898 RadarSlot_24_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2003,6 +2076,7 @@ BO_ 898 RadarSlot_24_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 899 RadarSlot_24_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2017,6 +2091,7 @@ BO_ 899 RadarSlot_24_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 900 RadarSlot_24_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2062,6 +2137,7 @@ BO_ 913 RadarSlot_25_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 914 RadarSlot_25_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2081,6 +2157,7 @@ BO_ 914 RadarSlot_25_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 915 RadarSlot_25_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2095,6 +2172,7 @@ BO_ 915 RadarSlot_25_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 916 RadarSlot_25_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2140,6 +2218,7 @@ BO_ 929 RadarSlot_26_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 930 RadarSlot_26_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2159,6 +2238,7 @@ BO_ 930 RadarSlot_26_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 931 RadarSlot_26_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2173,6 +2253,7 @@ BO_ 931 RadarSlot_26_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 932 RadarSlot_26_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2218,6 +2299,7 @@ BO_ 945 RadarSlot_27_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 946 RadarSlot_27_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2237,6 +2319,7 @@ BO_ 946 RadarSlot_27_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 947 RadarSlot_27_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2251,6 +2334,7 @@ BO_ 947 RadarSlot_27_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 948 RadarSlot_27_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2296,6 +2380,7 @@ BO_ 961 RadarSlot_28_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 962 RadarSlot_28_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2315,6 +2400,7 @@ BO_ 962 RadarSlot_28_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 963 RadarSlot_28_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2329,6 +2415,7 @@ BO_ 963 RadarSlot_28_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 964 RadarSlot_28_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2374,6 +2461,7 @@ BO_ 977 RadarSlot_29_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 978 RadarSlot_29_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2393,6 +2481,7 @@ BO_ 978 RadarSlot_29_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 979 RadarSlot_29_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2407,6 +2496,7 @@ BO_ 979 RadarSlot_29_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 980 RadarSlot_29_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2452,6 +2542,7 @@ BO_ 993 RadarSlot_30_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 994 RadarSlot_30_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2471,6 +2562,7 @@ BO_ 994 RadarSlot_30_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 995 RadarSlot_30_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2485,6 +2577,7 @@ BO_ 995 RadarSlot_30_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 996 RadarSlot_30_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2530,6 +2623,7 @@ BO_ 1009 RadarSlot_31_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1010 RadarSlot_31_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2549,6 +2643,7 @@ BO_ 1010 RadarSlot_31_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1011 RadarSlot_31_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2563,6 +2658,7 @@ BO_ 1011 RadarSlot_31_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1012 RadarSlot_31_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2608,6 +2704,7 @@ BO_ 1025 RadarSlot_32_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1026 RadarSlot_32_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2627,6 +2724,7 @@ BO_ 1026 RadarSlot_32_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1027 RadarSlot_32_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2641,6 +2739,7 @@ BO_ 1027 RadarSlot_32_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1028 RadarSlot_32_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2686,6 +2785,7 @@ BO_ 1041 RadarSlot_33_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1042 RadarSlot_33_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2705,6 +2805,7 @@ BO_ 1042 RadarSlot_33_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1043 RadarSlot_33_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2719,6 +2820,7 @@ BO_ 1043 RadarSlot_33_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1044 RadarSlot_33_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2764,6 +2866,7 @@ BO_ 1057 RadarSlot_34_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1058 RadarSlot_34_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2783,6 +2886,7 @@ BO_ 1058 RadarSlot_34_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1059 RadarSlot_34_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2797,6 +2901,7 @@ BO_ 1059 RadarSlot_34_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1060 RadarSlot_34_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2842,6 +2947,7 @@ BO_ 1073 RadarSlot_35_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1074 RadarSlot_35_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2861,6 +2967,7 @@ BO_ 1074 RadarSlot_35_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1075 RadarSlot_35_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2875,6 +2982,7 @@ BO_ 1075 RadarSlot_35_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1076 RadarSlot_35_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2920,6 +3028,7 @@ BO_ 1089 RadarSlot_36_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1090 RadarSlot_36_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2939,6 +3048,7 @@ BO_ 1090 RadarSlot_36_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1091 RadarSlot_36_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2953,6 +3063,7 @@ BO_ 1091 RadarSlot_36_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1092 RadarSlot_36_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -2998,6 +3109,7 @@ BO_ 1105 RadarSlot_37_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1106 RadarSlot_37_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -3017,6 +3129,7 @@ BO_ 1106 RadarSlot_37_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1107 RadarSlot_37_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -3031,6 +3144,7 @@ BO_ 1107 RadarSlot_37_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1108 RadarSlot_37_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -3076,6 +3190,7 @@ BO_ 1121 RadarSlot_38_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1122 RadarSlot_38_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -3095,6 +3210,7 @@ BO_ 1122 RadarSlot_38_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1123 RadarSlot_38_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -3109,6 +3225,7 @@ BO_ 1123 RadarSlot_38_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1124 RadarSlot_38_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -3154,6 +3271,7 @@ BO_ 1137 RadarSlot_39_M1: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 1138 RadarSlot_39_M2: 8 Radar
+ SG_ Q_I17_U11_RAW : 17|11@1+ (1,0) [0|2047] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -3173,6 +3291,7 @@ BO_ 1138 RadarSlot_39_M2: 8 Radar
  SG_ LATERAL_EST_M : 51|11@1+ (0.125,-128) [-128|127.875] "m" Observer
 
 BO_ 1139 RadarSlot_39_M3: 8 Radar
+ SG_ R_I32_U7_RAW : 32|7@1+ (1,0) [0|127] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -3187,6 +3306,7 @@ BO_ 1139 RadarSlot_39_M3: 8 Radar
  SG_ LATERAL_SPEED_EST_MPS : 4|11@1+ (0.1,-102.4) [-102.4|102.3] "m/s" Observer
 
 BO_ 1140 RadarSlot_39_M4: 7 Radar
+ SG_ F_I26_RAW : 26|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -3657,3 +3777,124 @@ CM_ SG_ 401 BIT61_UNKNOWN_RAW "Additional validation required.";
 CM_ SG_ 402 X16_RAW "Overlapping raw view. Additional validation required.";
 CM_ SG_ 402 X17_ALT_RAW "Overlapping raw view. Additional validation required.";
 CM_ SG_ 402 X25_ALT_RAW "Overlapping raw view. Additional validation required.";
+
+CM_ SG_ 514 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 515 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 516 F_I26_RAW "Additional validation required.";
+CM_ SG_ 530 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 531 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 532 F_I26_RAW "Additional validation required.";
+CM_ SG_ 546 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 547 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 548 F_I26_RAW "Additional validation required.";
+CM_ SG_ 562 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 563 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 564 F_I26_RAW "Additional validation required.";
+CM_ SG_ 578 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 579 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 580 F_I26_RAW "Additional validation required.";
+CM_ SG_ 594 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 595 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 596 F_I26_RAW "Additional validation required.";
+CM_ SG_ 610 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 611 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 612 F_I26_RAW "Additional validation required.";
+CM_ SG_ 626 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 627 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 628 F_I26_RAW "Additional validation required.";
+CM_ SG_ 642 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 643 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 644 F_I26_RAW "Additional validation required.";
+CM_ SG_ 658 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 659 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 660 F_I26_RAW "Additional validation required.";
+CM_ SG_ 674 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 675 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 676 F_I26_RAW "Additional validation required.";
+CM_ SG_ 690 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 691 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 692 F_I26_RAW "Additional validation required.";
+CM_ SG_ 706 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 707 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 708 F_I26_RAW "Additional validation required.";
+CM_ SG_ 722 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 723 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 724 F_I26_RAW "Additional validation required.";
+CM_ SG_ 738 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 739 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 740 F_I26_RAW "Additional validation required.";
+CM_ SG_ 754 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 755 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 756 F_I26_RAW "Additional validation required.";
+CM_ SG_ 770 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 771 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 772 F_I26_RAW "Additional validation required.";
+CM_ SG_ 786 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 787 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 788 F_I26_RAW "Additional validation required.";
+CM_ SG_ 802 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 803 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 804 F_I26_RAW "Additional validation required.";
+CM_ SG_ 818 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 819 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 820 F_I26_RAW "Additional validation required.";
+CM_ SG_ 834 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 835 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 836 F_I26_RAW "Additional validation required.";
+CM_ SG_ 850 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 851 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 852 F_I26_RAW "Additional validation required.";
+CM_ SG_ 866 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 867 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 868 F_I26_RAW "Additional validation required.";
+CM_ SG_ 882 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 883 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 884 F_I26_RAW "Additional validation required.";
+CM_ SG_ 898 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 899 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 900 F_I26_RAW "Additional validation required.";
+CM_ SG_ 914 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 915 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 916 F_I26_RAW "Additional validation required.";
+CM_ SG_ 930 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 931 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 932 F_I26_RAW "Additional validation required.";
+CM_ SG_ 946 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 947 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 948 F_I26_RAW "Additional validation required.";
+CM_ SG_ 962 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 963 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 964 F_I26_RAW "Additional validation required.";
+CM_ SG_ 978 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 979 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 980 F_I26_RAW "Additional validation required.";
+CM_ SG_ 994 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 995 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 996 F_I26_RAW "Additional validation required.";
+CM_ SG_ 1010 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 1011 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 1012 F_I26_RAW "Additional validation required.";
+CM_ SG_ 1026 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 1027 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 1028 F_I26_RAW "Additional validation required.";
+CM_ SG_ 1042 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 1043 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 1044 F_I26_RAW "Additional validation required.";
+CM_ SG_ 1058 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 1059 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 1060 F_I26_RAW "Additional validation required.";
+CM_ SG_ 1074 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 1075 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 1076 F_I26_RAW "Additional validation required.";
+CM_ SG_ 1090 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 1091 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 1092 F_I26_RAW "Additional validation required.";
+CM_ SG_ 1106 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 1107 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 1108 F_I26_RAW "Additional validation required.";
+CM_ SG_ 1122 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 1123 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 1124 F_I26_RAW "Additional validation required.";
+CM_ SG_ 1138 Q_I17_U11_RAW "Additional validation required.";
+CM_ SG_ 1139 R_I32_U7_RAW "Additional validation required.";
+CM_ SG_ 1140 F_I26_RAW "Additional validation required.";

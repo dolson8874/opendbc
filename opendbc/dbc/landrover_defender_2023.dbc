@@ -156,6 +156,9 @@ BO_ 393 GasPedal_ON: 8 pt
  SG_ GasPedalDriver : 58|1@0+ (1,0) [0|3] "" XXX
 
 
+BO_ 397 GearCandidate: 8 pt
+ SG_ GEAR_CODE_CANDIDATE_RAW : 52|4@1+ (1,0) [0|15] "raw" XXX
+
 BO_ 399 BlindSpot: 8 pt
  SG_ RightBS : 50|3@0+ (1,0) [0|7] "" XXX
  SG_ LeftBS : 58|3@0+ (1,0) [0|7] "" XXX
@@ -216,3 +219,5 @@ VAL_ 399 LeftBS 4 "Detect LeftBS" 3 "Normal Standby" 2 "Normal";
 VAL_ 655 FrontLeftDoor_Driver 0 "opened" 1 "closed";
 
 CM_ SG_ 258 CruiseOn "Not equivalent to the CAN1 cruise HUD state. Additional validation required.";
+
+CM_ SG_ 397 GEAR_CODE_CANDIDATE_RAW "Additional validation required.";
