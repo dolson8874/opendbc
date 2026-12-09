@@ -12,6 +12,8 @@
 
 static bool landrover_flexray_harness = true;
 static bool landrover_cruise_hud_bench = false;
+static bool landrover_defender_acc_linked = false;
+static bool landrover_lkas_button_on = false;
 enum { LANDROVER_HUD_UNKNOWN, LANDROVER_HUD_OFF, LANDROVER_HUD_ON };
 static bool landrover_rr2017 = false;
 static bool landrover_rr_mads = false;
@@ -289,6 +291,7 @@ static uint32_t landrover_lkas_button_received;
 
 static void landrover_reset_lkas_button(void) {
   landrover_lkas_button_armed = false;
+  landrover_lkas_button_on = false;
   mads_button_press = MADS_BUTTON_UNAVAILABLE;
   m_mads_state.controls_requested_lateral = false;
 }
@@ -313,6 +316,48 @@ static void landrover_check_input_timeouts(uint32_t now) {
     landrover_reset_lkas_button();
     mads_exit_controls(MADS_DISENGAGE_REASON_LAG);
   }
+}
+
+static bool landrover_defender_link_config_valid(void) {
+  return m_mads_state.system_enabled && m_mads_state.disengage_lateral_on_brake &&
+         !m_mads_state.pause_lateral_on_brake;
+}
+
+static bool landrover_defender_link_inputs_valid(void) {
+  return landrover_defender_link_config_valid() && landrover_hud_transport_valid &&
+         (landrover_hud_state == LANDROVER_HUD_ON) && landrover_lkas_button_armed &&
+         landrover_lkas_button_on && !brake_pressed && !regen_braking && !steering_disengage;
+}
+
+static void landrover_defender_link_gate(void) {
+  if (landrover_defender_acc_linked) {
+    if (!landrover_defender_link_inputs_valid()) {
+      DisengageReason reason = MADS_DISENGAGE_REASON_ACC_MAIN_OFF;
+      if (brake_pressed || regen_braking) {
+        reason = MADS_DISENGAGE_REASON_BRAKE;
+      } else if (!landrover_hud_transport_valid || (landrover_hud_state == LANDROVER_HUD_UNKNOWN)) {
+        reason = MADS_DISENGAGE_REASON_LAG;
+      } else if (!landrover_lkas_button_on) {
+        reason = MADS_DISENGAGE_REASON_BUTTON;
+      } else if (steering_disengage) {
+        reason = MADS_DISENGAGE_REASON_STEERING_DISENGAGE;
+      }
+      mads_exit_controls(reason);
+      m_mads_state.controls_requested_lateral = false;
+      // Unavailable preserves the prior button edge across brake release.
+      mads_button_press = landrover_lkas_button_on ? MADS_BUTTON_UNAVAILABLE : MADS_BUTTON_NOT_PRESSED;
+      m_mads_state.mads_button.last = landrover_lkas_button_on ? MADS_BUTTON_PRESSED : MADS_BUTTON_NOT_PRESSED;
+      m_mads_state.mads_button.transition = MADS_EDGE_NO_CHANGE;
+    } else {
+      mads_button_press = MADS_BUTTON_PRESSED;
+    }
+  }
+}
+
+static bool landrover_defender_steering_ready(void) {
+  landrover_check_input_timeouts(microsecond_timer_get());
+  landrover_defender_link_gate();
+  return landrover_defender_link_inputs_valid() && controls_allowed_lateral;
 }
 
 static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
@@ -344,8 +389,12 @@ static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
           // Recovery already in ON is not evidence of a new enable edge.
           cruise_engaged_prev = true;
         }
+        const bool acc_rising = landrover_hud_state == LANDROVER_HUD_OFF;
         landrover_hud_state = LANDROVER_HUD_ON;
         pcm_cruise_check(true);
+        if (landrover_defender_acc_linked && acc_rising && landrover_defender_link_inputs_valid()) {
+          m_mads_state.controls_requested_lateral = true;
+        }
       } else if (((flags == 0x80U) && (mode == 0U)) || ((flags == 0xC0U) && (mode == 6U))) {
         // Known inactive cruise leaves the independent LKAS button state intact.
         landrover_hud_state = LANDROVER_HUD_OFF;
@@ -354,6 +403,9 @@ static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
         // A fresh, valid report with unknown cruise semantics only clears PCM.
         landrover_hud_state = LANDROVER_HUD_UNKNOWN;
         pcm_cruise_check(false);
+        if (landrover_defender_acc_linked) {
+          landrover_reset_lkas_button();
+        }
       }
     } else {
       // A duplicate or out-of-order counter cannot refresh the state.
@@ -420,6 +472,7 @@ static void landrover_rx_hook(const CANPacket_t *msg) {
           mads_button_press = on ? MADS_BUTTON_PRESSED : MADS_BUTTON_NOT_PRESSED;
         } else if (!msg->extended && landrover_hud_transport_valid) {
           landrover_lkas_button_received = microsecond_timer_get();
+          landrover_lkas_button_on = on && landrover_lkas_button_armed;
           if (!on) {
             if (mads_button_press == MADS_BUTTON_PRESSED) {
               mads_exit_controls(MADS_DISENGAGE_REASON_BUTTON);
@@ -442,7 +495,7 @@ static void landrover_rx_hook(const CANPacket_t *msg) {
   } else {
 
   }
-
+  landrover_defender_link_gate();
 }
 
 
@@ -488,6 +541,7 @@ static bool landrover_tx_hook(const CANPacket_t *msg) {
   if ((msg->bus == 1U) && (msg->addr == 0x1F0U)) {
     if (landrover_cruise_hud_bench) {
       landrover_check_input_timeouts(microsecond_timer_get());
+      landrover_defender_link_gate();
     }
     if (!landrover_flexray_harness) {
       tx = false;
@@ -499,7 +553,9 @@ static bool landrover_tx_hook(const CANPacket_t *msg) {
         bool steering_input_valid = true;
         if (landrover_cruise_hud_bench) {
           steering_input_valid = landrover_hud_state != LANDROVER_HUD_UNKNOWN;
-          if (m_mads_state.system_enabled) {
+          if (landrover_defender_acc_linked) {
+            steering_input_valid = landrover_defender_steering_ready();
+          } else if (m_mads_state.system_enabled) {
             steering_input_valid = landrover_hud_transport_valid && (mads_button_press == MADS_BUTTON_PRESSED) && controls_allowed_lateral;
           }
         }
@@ -558,6 +614,11 @@ static safety_config landrover_init(uint16_t param) {
   };
 
 
+  const uint16_t defender_linked_param = 1U | 2U | 4U;
+  landrover_defender_acc_linked = GET_FLAG(param, 4U);
+  if (landrover_defender_acc_linked && (param != defender_linked_param)) {
+    return (safety_config){0};
+  }
   landrover_flexray_harness = GET_FLAG(param, LANDROVER_PARAM_FLEXRAY_HARNESS);
   landrover_cruise_hud_bench = landrover_flexray_harness && GET_FLAG(param, LANDROVER_PARAM_CRUISE_HUD_BENCH);
   landrover_hud_state = LANDROVER_HUD_UNKNOWN;

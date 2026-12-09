@@ -43,6 +43,7 @@ class CarState(CarStateBase, MadsCarState):
 
   def check_lkas_input(self, now_ns):
     if (not self.cruise_hud.transport_valid or
+        (self.CP.flags & LandroverFlags.DEFENDER_ACC_LINKED and self.cruise_hud.active is None) or
         (self.lkas_button_received_ns is not None and now_ns - self.lkas_button_received_ns >= cruise_hud.LKAS_BUTTON_TIMEOUT_NS)):
       self.manual_lkas_armed = False
       self.manual_lkas_on = False

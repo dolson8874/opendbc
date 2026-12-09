@@ -77,10 +77,17 @@ class CanBus:
 class LandroverFlags(IntFlag):
   FLEXRAY_HARNESS = 1
   CRUISE_HUD_BENCH = 2
+  DEFENDER_ACC_LINKED = 1 << 2
   RR2017_STOCK_DISENGAGE_ON_GAS = 1 << 12
   RR2017_STOCK_GAS_OVERRIDE = 1 << 13
   RR2017_MADS = 1 << 14
   RANGE_ROVER_2017 = 1 << 15
+
+
+def defender_acc_linked(cp) -> bool:
+  profile = LandroverFlags.FLEXRAY_HARNESS | LandroverFlags.CRUISE_HUD_BENCH | LandroverFlags.DEFENDER_ACC_LINKED
+  return (cp.brand == "landrover" and cp.carFingerprint == CAR.LANDROVER_DEFENDER_2023 and
+          cp.flags & profile == profile)
 
 
 def rr2017_gas_disengages(safety_configs, pressed: bool, previously_pressed: bool) -> bool:
