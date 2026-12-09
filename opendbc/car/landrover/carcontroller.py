@@ -4,7 +4,7 @@ from opendbc.car import Bus
 from opendbc.car.lateral import apply_steer_angle_limits_vm, apply_driver_steer_torque_limits
 from opendbc.car.interfaces import CarControllerBase
 from opendbc.car.landrover.landrovercan import create_lkas_command_defender, create_hud_command_defender, create_rr_lkas_command, create_lkas_hud
-from opendbc.car.landrover.values import CarControllerParams, LandroverFlags, STATIC_MSGS, rr2017_gas_disengages
+from opendbc.car.landrover.values import CarControllerParams, LandroverFlags, STATIC_MSGS, defender_acc_linked, rr2017_gas_disengages
 from opendbc.car.vehicle_model import VehicleModel
 from opendbc.sunnypilot.car.landrover.mads import MadsCarController
 
@@ -140,6 +140,11 @@ class CarController(CarControllerBase, MadsCarController):
         self.rr_lat_allowed = True
       self.rr_acc_was_active = stock_active
       lat_active = CC.latActive and self.rr_lat_allowed
+    if defender_acc_linked(self.CP):
+      lat_active = (lat_active and CC_SP.mads.available and CC_SP.mads.active and CS.out.canValid and
+                    CS.out.cruiseState.enabled and CS.out.cruiseState.available and
+                    not CS.out.brakePressed and not CS.out.regenBraking)
+      main_on = main_on and lat_active
     if not lat_active:
       apply_torque = 0
 
@@ -197,14 +202,14 @@ class CarController(CarControllerBase, MadsCarController):
         self.apply_angle_last = \
           apply_steer_angle_limits_vm(actuators.steeringAngleDeg,
              self.apply_angle_last, CS.out.vEgoRaw,
-             CS.out.steeringAngleDeg, CC.latActive,
+             CS.out.steeringAngleDeg, lat_active,
              CarControllerParams, self.VM)
 
         # LKAS msg
         can_sends.append(
           create_lkas_command_defender(
              self.packer,
-             main_on, CC.latActive,
+             main_on, lat_active,
              self.apply_angle_last,
              self.lkascnt,
              ))
@@ -212,12 +217,12 @@ class CarController(CarControllerBase, MadsCarController):
 
       if self.frame % 4 == 0:
         # HUD control
-        left_lane, right_lane = process_hud(main_on, CC.latActive, CS.out.leftBlindspot, CS.out.rightBlindspot, hud_control)
+        left_lane, right_lane = process_hud(main_on, lat_active, CS.out.leftBlindspot, CS.out.rightBlindspot, hud_control)
         # HUD msg
         can_sends.append(
             create_hud_command_defender(
             self.packer,
-            main_on, CC.latActive,
+            main_on, lat_active,
             self.frame % 255,
             left_lane, right_lane))
 
