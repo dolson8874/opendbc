@@ -7,7 +7,7 @@ from typing import NamedTuple
 from opendbc.car import Bus
 from opendbc.car.can_definitions import CanData
 from opendbc.car.interfaces import RadarInterfaceBase
-from opendbc.car.landrover.radar_dbc import RADAR_BUS, RadarLayout
+from opendbc.car.landrover.radar_dbc import RADAR_BUS, RadarLayout, SlotMetadata
 from opendbc.car.landrover.values import DBC as LANDROVER_DBC
 
 SCAN_TIMEOUT_NS = 200_000_000
@@ -147,7 +147,7 @@ class RadarScanDecoder:
         if issue is not None:
           error, error_slot = issue
         else:
-          sequence = scan.raw[0x196][3]
+          sequence = self.layout.publication_counter(scan.raw)
           previous = self._previous_sequence
           if previous is not None and ((sequence - previous[1]) & 0xff) != 1:
             error = 'PUBLICATION_SEQUENCE'
@@ -167,6 +167,11 @@ class RadarScanDecoder:
     members = self.layout.slots[slot]
     return SlotReceipt(scan.member2[members[2]][0], scan.member3_time_ns[members[3]],
                        scan.completed_ns, scan.closed_ns)
+
+  def slot_metadata(self, slot: int) -> SlotMetadata | None:
+    if self.latest is None or not 0 <= slot < len(self.layout.slots):
+      return None
+    return self.layout.slot_metadata(self.latest.raw, slot)
 
   def slot_estimate(self, slot: int) -> SlotEstimate | None:
     if self.latest is None or not 0 <= slot < len(self.slot_member2):
