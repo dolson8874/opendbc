@@ -61,7 +61,7 @@ def test_timeout_duplicate_out_of_order_and_recovery_do_not_arm(bench):
   assert feed(bench, 310_001, ADDRESS, BUS, hud(0, 0x30, 3)) == (True, True, False)
 
 
-@pytest.mark.parametrize('bad', [b'\0' * 8, hud(2, 0x30, 3, reserved=1), hud(2, 0x30, 0x23), hud(2, 0xC0, 0)])
+@pytest.mark.parametrize('bad', [b'\0' * 8, hud(2, 0x30, 2), hud(2, 0xC0, 0)])
 def test_invalid_or_unknown_frame_disarms_both_paths(bench, bad):
   feed(bench, 1, ADDRESS, BUS, hud(0, 0x80, 0))
   assert feed(bench, 50_001, ADDRESS, BUS, hud(1, 0x30, 3)) == (True, False, True)

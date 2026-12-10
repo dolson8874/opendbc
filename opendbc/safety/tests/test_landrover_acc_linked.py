@@ -99,19 +99,81 @@ def test_inconsistent_alternative_experience_never_opens_lateral(linked, setting
   assert not safety.safety_tx_hook(libsafety_py.make_CANPacket(addr, bus, data))
 
 
-def test_unknown_semantics_disarm_button_but_counter_wrap_is_valid(linked):
+@pytest.mark.parametrize(('flags', 'mode'), [(0x00, 6), (0x50, 6), (0xB0, 6), (0xD0, 6), (0xC0, 0)])
+def test_unknown_semantics_preserve_lkas_but_need_a_new_valid_acc_edge(linked, flags, mode):
   arm(linked)
-  feed(linked, 60_001, 0x1FB, 1, hud(2, 0xC0, 0))
-  assert not linked[0].CS.out.cruiseState.available and not linked[1].get_controls_allowed_lateral()
-  feed(linked, 70_001, 0x1FB, 1, hud(3, 0xC0, 6))
-  feed(linked, 80_001, 0x24, 0, ON)
-  assert not linked[1].get_controls_allowed_lateral()
-  feed(linked, 90_001, 0x24, 0, bytes(8))
+  interface, safety = linked
+  feed(linked, 60_001, 0x1FB, 1, hud(2, flags, mode))
+  assert interface.CS.out.cruiseState.available
+  assert not interface.CS.out.cruiseState.enabled
+  assert not safety.get_controls_allowed_lateral()
+  # A held button and recovery directly into ON cannot restore the cancelled request.
+  feed(linked, 65_001, 0x24, 0, ON)
+  feed(linked, 70_001, 0x1FB, 1, hud(3, 0x30, 3))
+  feed(linked, 80_001, 0x1FB, 1, hud(4, 0x30, 3))
+  assert interface.CS.out.cruiseState.available and interface.CS.out.blockPcmEnable
+  assert not safety.get_controls_allowed_lateral()
+  feed(linked, 90_001, 0x1FB, 1, hud(5, 0xC0, 6))
   feed(linked, 100_001, 0x24, 0, ON)
-  for count, us in ((8, 110_001), (14, 120_001), (15, 130_001)):
+  feed(linked, 110_001, 0x1FB, 1, hud(6, 0x30, 3))
+  assert interface.CS.out.cruiseState.available and not interface.CS.out.blockPcmEnable
+  assert safety.get_controls_allowed_lateral()
+
+
+def test_counter_wrap_after_unknown_can_supply_a_new_acc_request(linked):
+  arm(linked)
+  feed(linked, 60_001, 0x1FB, 1, hud(2, 0x50, 6))
+  for count, us in ((8, 70_001), (14, 80_001), (15, 90_001)):
     feed(linked, us, 0x1FB, 1, hud(count, 0xC0, 6))
-  feed(linked, 140_001, 0x1FB, 1, hud(0, 0x30, 3))
+  feed(linked, 100_001, 0x1FB, 1, hud(0, 0x30, 3))
+  assert linked[0].CS.out.cruiseState.available and linked[1].get_controls_allowed_lateral()
+
+
+def test_lkas_request_during_unknown_cannot_survive_recovery_on(linked):
+  arm(linked)
+  feed(linked, 60_001, 0x1FB, 1, hud(2, 0x50, 6))
+  feed(linked, 65_001, 0x24, 0, bytes(8))
+  feed(linked, 66_001, 0x24, 0, ON)
+  feed(linked, 70_001, 0x1FB, 1, hud(3, 0x30, 3))
+  assert linked[0].CS.out.cruiseState.available and linked[0].CS.out.blockPcmEnable
+  assert not linked[1].get_controls_allowed_lateral()
+  # A fresh explicit request made after known ON is still accepted.
+  feed(linked, 80_001, 0x24, 0, bytes(8))
+  feed(linked, 90_001, 0x24, 0, ON)
   assert linked[1].get_controls_allowed_lateral()
+
+
+def test_explicit_lkas_off_during_unknown_wins_over_later_acc(linked):
+  arm(linked)
+  feed(linked, 60_001, 0x1FB, 1, hud(2, 0x50, 6))
+  feed(linked, 65_001, 0x24, 0, bytes(8))
+  feed(linked, 70_001, 0x1FB, 1, hud(3, 0xC0, 6))
+  feed(linked, 80_001, 0x1FB, 1, hud(4, 0x30, 3))
+  assert not linked[0].CS.out.cruiseState.available and not linked[1].get_controls_allowed_lateral()
+
+
+@pytest.mark.parametrize('fault', ['crc', 'hud_timeout', 'button_timeout'])
+def test_transport_fault_still_revokes_lkas_authorization_after_unknown(linked, fault):
+  arm(linked)
+  feed(linked, 60_001, 0x1FB, 1, hud(2, 0x50, 6))
+  if fault == 'crc':
+    feed(linked, 70_001, 0x1FB, 1, bytes(8))
+    now = 80_001
+  elif fault == 'hud_timeout':
+    feed(linked, 260_001, 0x24, 0, ON)
+    now = 270_001
+  else:
+    for counter, us in ((3, 200_001), (4, 300_001), (5, 310_001)):
+      feed(linked, us, 0x1FB, 1, hud(counter, 0x50, 6))
+    now = 320_001
+  assert not linked[0].CS.out.cruiseState.available
+  assert not linked[1].get_controls_allowed_lateral()
+  # Even known OFF->ON cannot resurrect a button whose authorization expired.
+  feed(linked, now, 0x1FB, 1, hud(6, 0xC0, 6))
+  feed(linked, now + 5_000, 0x24, 0, ON)
+  feed(linked, now + 10_000, 0x1FB, 1, hud(7, 0x30, 3))
+  assert not linked[0].CS.out.cruiseState.available
+  assert not linked[1].get_controls_allowed_lateral()
 
 
 def test_tx_timeout_and_host_mads_state_guard(linked):

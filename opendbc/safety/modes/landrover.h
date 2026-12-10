@@ -371,8 +371,9 @@ static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
         crc = (uint8_t)((crc << 1U) ^ (((crc & 0x80U) != 0U) ? 0x1DU : 0U));
       }
     }
-    const bool valid = !msg->extended && ((crc ^ 0xCCU) == msg->data[0]) && ((msg->data[2] & 0xE0U) == 0U) &&
-                       ((msg->data[4] | msg->data[5] | msg->data[6] | msg->data[7]) == 0U);
+    // Reserved extension bits are not control inputs. Future additions must not
+    // invalidate the fixed core; its CRC, counter, timing and semantics remain.
+    const bool valid = (GET_LEN(msg) == 8U) && !msg->extended && ((crc ^ 0xCCU) == msg->data[0]);
     const uint8_t counter = msg->data[1] & 0xFU;
     const uint8_t delta = (uint8_t)((counter + 16U - landrover_hud_counter) & 0xFU);
     if (!valid) {
@@ -400,12 +401,11 @@ static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
         landrover_hud_state = LANDROVER_HUD_OFF;
         pcm_cruise_check(false);
       } else {
-        // A fresh, valid report with unknown cruise semantics only clears PCM.
+        // Keep a fresh LKAS authorization. The linked gate below cancels lateral
+        // controls and pending requests while ACC semantics are unknown.
+        // Recovery already in ON cannot create a new ACC enable edge.
         landrover_hud_state = LANDROVER_HUD_UNKNOWN;
         pcm_cruise_check(false);
-        if (landrover_defender_acc_linked) {
-          landrover_reset_lkas_button();
-        }
       }
     } else {
       // A duplicate or out-of-order counter cannot refresh the state.

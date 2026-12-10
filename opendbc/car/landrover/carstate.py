@@ -3,7 +3,6 @@ from opendbc.can import CANDefine
 from opendbc.can.dbc import DBC as DbcLayout
 from opendbc.can.parser import CANParser
 from opendbc.car import Bus, structs
-from opendbc.car.common.conversions import Conversions as CV
 from opendbc.car.interfaces import CarStateBase
 from opendbc.car.landrover import cruise_hud
 from opendbc.car.landrover.values import DBC, CanBus, CarControllerParams, LandroverFlags
@@ -42,8 +41,9 @@ class CarState(CarStateBase, MadsCarState):
     self.lkas_button_received_ns: int | None = None
 
   def check_lkas_input(self, now_ns):
+    # Unknown ACC semantics block linked steering, but do not revoke a fresh
+    # driver LKAS authorization. Only a new valid ACC/button request may enable.
     if (not self.cruise_hud.transport_valid or
-        (self.CP.flags & LandroverFlags.DEFENDER_ACC_LINKED and self.cruise_hud.active is None) or
         (self.lkas_button_received_ns is not None and now_ns - self.lkas_button_received_ns >= cruise_hud.LKAS_BUTTON_TIMEOUT_NS)):
       self.manual_lkas_armed = False
       self.manual_lkas_on = False
@@ -56,11 +56,14 @@ class CarState(CarStateBase, MadsCarState):
     if manual_lkas:
       self.check_lkas_input(now_ns)
     continuous = self.cruise_hud.active is not None
+    unit_message = self.cruise_hud.units.message
     for received_ns, frames in can_packets:
       if not 0 <= now_ns - received_ns < cruise_hud.TIMEOUT_NS:
         continue
       for address, data, bus in frames:
-        if bus == cruise_hud.BUS and address == self.cruise_hud.message.address and len(data) == self.cruise_hud.message.size:
+        if bus == cruise_hud.UNIT_BUS and address == unit_message.address and len(data) == unit_message.size:
+          self.cruise_hud.units.receive(data, received_ns)
+        elif bus == cruise_hud.BUS and address == self.cruise_hud.message.address and len(data) == self.cruise_hud.message.size:
           self.cruise_hud.receive(data, received_ns)
           continuous &= self.cruise_hud.active is not None
           if manual_lkas:
@@ -73,6 +76,7 @@ class CarState(CarStateBase, MadsCarState):
             self.manual_lkas_armed = True
           self.manual_lkas_on = button_on and self.manual_lkas_armed
     self.block_hud_enable = previous is not False or not continuous
+    self.cruise_hud.units.expire(now_ns)
 
   def update(self, can_parsers) -> tuple[structs.CarState, structs.CarStateSP]:
     if self.CP.flags & LandroverFlags.FLEXRAY_HARNESS:
@@ -193,8 +197,11 @@ class CarState(CarStateBase, MadsCarState):
 
     if self.CP.flags & LandroverFlags.CRUISE_HUD_BENCH:
       ret.cruiseState.enabled = self.cruise_hud.active is True
-      ret.cruiseState.speed = self.cruise_hud.set_speed_kph * CV.KPH_TO_MS
+      # Zero is the existing shared PCM helper's unavailable sentinel, not a
+      # guessed target. It becomes V_CRUISE_UNSET and a dash in the normal HUD.
+      ret.cruiseState.speed = self.cruise_hud.set_speed_mps or 0.
       ret.cruiseState.speedCluster = ret.cruiseState.speed
+      ret_sp.stockCruiseSetSpeedKph = self.cruise_hud.set_speed_kph
       ret_sp.stockCruiseGap = self.cruise_hud.gap_level
       ret.blockPcmEnable = self.block_hud_enable
     else:
