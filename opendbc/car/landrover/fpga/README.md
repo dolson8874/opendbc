@@ -1,10 +1,14 @@
 # Defender direct-JTAG firmware assets
 
 The supplied Defender firmware is included as `defender.bin` with a schema-2
-`manifest.json`: version 2.0.0/build 0, 1,538,808 bytes, offset 0 and erase end
+`manifest.json`: version 2.0.0/build 1, 1,541,056 bytes, offset 0 and erase end
 0x180000. The expected full-image SHA-256 is
-`54bfcc04a409d88b1f56b6728d663ff4367e20c430cb0d3f7f1f74e074a6ecba`.
-Local file/format checks passed. Actual C3 programming and hardware tests remain pending.
+`4595c0cf4e1c790ec5d53f5b2e1b78b79728631ef48ffdbe5c32668be22996d7`.
+Build 1 carries H and the display-unit flag together in CAN1 0x1FB format 1.
+The compatible host and actual Panda firmware must be installed first. The
+legacy build 0 image is preserved in the shared firmware delivery for recovery.
+Local integration checks and actual C3 programming/hardware validation are
+recorded separately; the image is not evidence of a tested vehicle setup.
 
 The host uses SHA-256 integrity verification without release signatures, as
 requested on 2026-12-10. No public key, private key or signature is needed.
