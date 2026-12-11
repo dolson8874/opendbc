@@ -6,6 +6,7 @@ from opendbc.car.interfaces import CarControllerBase
 from opendbc.car.landrover.landrovercan import create_lkas_command_defender, create_hud_command_defender, create_rr_lkas_command, create_lkas_hud
 from opendbc.car.landrover.values import CarControllerParams, LandroverFlags, STATIC_MSGS, defender_acc_linked, rr2017_gas_disengages
 from opendbc.car.vehicle_model import VehicleModel
+from opendbc.safety import ALTERNATIVE_EXPERIENCE
 from opendbc.sunnypilot.car.landrover.mads import MadsCarController
 
 
@@ -141,10 +142,14 @@ class CarController(CarControllerBase, MadsCarController):
       self.rr_acc_was_active = stock_active
       lat_active = CC.latActive and self.rr_lat_allowed
     if defender_acc_linked(self.CP):
+      disengage = bool(self.CP.alternativeExperience & ALTERNATIVE_EXPERIENCE.MADS_DISENGAGE_LATERAL_ON_BRAKE)
+      pause = bool(self.CP.alternativeExperience & ALTERNATIVE_EXPERIENCE.MADS_PAUSE_LATERAL_ON_BRAKE)
+      braking = CS.out.brakePressed or CS.out.regenBraking
+      linked_available = CC_SP.mads.available and CS.out.canValid and CS.out.cruiseState.available
       lat_active = (lat_active and CC_SP.mads.available and CC_SP.mads.active and CS.out.canValid and
-                    CS.out.cruiseState.enabled and CS.out.cruiseState.available and
-                    not CS.out.brakePressed and not CS.out.regenBraking)
-      main_on = main_on and lat_active
+                    linked_available and (not (disengage or pause) or not braking))
+      # HUD standby is independent of torque authorization below minSteerSpeed.
+      main_on = linked_available and CC_SP.mads.enabled
     if not lat_active:
       apply_torque = 0
 

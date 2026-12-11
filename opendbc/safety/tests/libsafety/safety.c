@@ -329,6 +329,10 @@ bool get_rr2017_steering_ready(void) {
   return landrover_rr_steering_ready();
 }
 
+bool get_defender_steering_ready(void) {
+  return landrover_defender_steering_ready();
+}
+
 void receive_rr2017_mads_heartbeat(bool engaged) {
   landrover_rr_receive_heartbeat(engaged);
 }

@@ -5,7 +5,7 @@ from opendbc.can.parser import CANParser
 from opendbc.car import Bus, structs
 from opendbc.car.interfaces import CarStateBase
 from opendbc.car.landrover import cruise_hud
-from opendbc.car.landrover.values import DBC, CanBus, CarControllerParams, LandroverFlags
+from opendbc.car.landrover.values import DBC, CanBus, CarControllerParams, LandroverFlags, defender_acc_linked
 from opendbc.car.vehicle_model import VehicleModel
 from opendbc.safety import ALTERNATIVE_EXPERIENCE
 from opendbc.sunnypilot.car.landrover.mads import MadsCarState
@@ -39,6 +39,8 @@ class CarState(CarStateBase, MadsCarState):
     self.manual_lkas_armed = False
     self.manual_lkas_on = False
     self.lkas_button_received_ns: int | None = None
+    self.linked_lkas_state: bool | None = None
+    self.linked_lkas_events = []
 
   def check_lkas_input(self, now_ns):
     # Unknown ACC semantics block linked steering, but do not revoke a fresh
@@ -48,8 +50,10 @@ class CarState(CarStateBase, MadsCarState):
       self.manual_lkas_armed = False
       self.manual_lkas_on = False
       self.lkas_button_received_ns = None
+      self.linked_lkas_state = None
 
   def update_cruise_hud(self, can_packets, now_ns):
+    self.linked_lkas_events = []
     manual_lkas = bool(self.CP.alternativeExperience & ALTERNATIVE_EXPERIENCE.ENABLE_MADS)
     previous = self.cruise_hud.active
     self.cruise_hud.expire(now_ns)
@@ -72,6 +76,11 @@ class CarState(CarStateBase, MadsCarState):
               len(data) == self.lkas_button_message.size and self.cruise_hud.transport_valid):
           self.lkas_button_received_ns = received_ns
           button_on = bool(self.lkas_button_signal.get_raw_value(data))
+          if defender_acc_linked(self.CP):
+            if self.linked_lkas_state is not None and button_on != self.linked_lkas_state:
+              self.linked_lkas_events.extend((structs.CarState.ButtonEvent(type=ButtonType.lkas, pressed=True),
+                                              structs.CarState.ButtonEvent(type=ButtonType.lkas, pressed=False)))
+            self.linked_lkas_state = button_on
           if not button_on:
             self.manual_lkas_armed = True
           self.manual_lkas_on = button_on and self.manual_lkas_armed
@@ -215,8 +224,14 @@ class CarState(CarStateBase, MadsCarState):
     if self.CP.flags & LandroverFlags.CRUISE_HUD_BENCH and self.CP.alternativeExperience & ALTERNATIVE_EXPERIENCE.ENABLE_MADS:
       self.lc_button = self.manual_lkas_on
     ret.cruiseState.available = self.lc_button
+    if defender_acc_linked(self.CP):
+      # Like other LCA-button platforms, availability is not the button's ON bit.
+      ret.cruiseState.available = (self.cruise_hud.transport_valid and self.linked_lkas_state is not None and
+                                   len(self.linked_lkas_events) <= 2)
 
     MadsCarState.update_mads(self, ret, can_parsers)
+    if defender_acc_linked(self.CP):
+      ret.buttonEvents = self.linked_lkas_events if ret.cruiseState.available else []
 
     return ret, ret_sp
 

@@ -214,7 +214,7 @@ BO_ 607 AUTO_PARK: 8 XXX
  SG_ COUNTER : 56|4@1+ (1,0) [0|15] "" XXX
 
 BO_ 644 CR00: 8 XXX
- SG_ VSetDist : 53|14@0+ (0.01035,0) [0|16383] "" XXX
+ SG_ VSetDist : 53|14@0+ (0.01,0) [0|163.83] "km/h" XXX
 
 BO_ 648 NEW_MSG_16: 8 XXX
  SG_ NEW_SIGNAL_1 : 1|10@0+ (1,0) [0|255] "" XXX
@@ -373,3 +373,5 @@ CM_ SG_ 696 GEAR_SHIFT "PRND # P:0 R:0x09 N:0x12 D:0x1b DS:3B";
 CM_ SG_ 980 GREEN2WHITE_RIGHT "3: white 1:green";
 CM_ SG_ 980 GREEN2WHITE_LEFT "1: green 3:white";
 VAL_ 696 GEAR_SHIFT 0 "P" 9 "R" 18 "N" 27 "D";
+
+CM_ SG_ 644 VSetDist "Legacy decode. Cluster display correction is separate; additional validation required.";

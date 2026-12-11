@@ -1,5 +1,6 @@
 """Range Rover Vogue 2017 stock ACC display and MADS release input."""
 
+import math
 import time
 
 from opendbc.can.parser import CANParser
@@ -15,6 +16,14 @@ GAP_LEVELS = (3, 2, 4, 1)
 # Match the RR2017 Panda safety hook. ACC OFF must predate the CANCEL press.
 ACC_FRESH_NS = 100_000_000
 ACC_OFF_CONFIRM_NS = 100_000_000
+
+
+def rr2017_cluster_set_speed_kph(speed_kph: float) -> float:
+  # Match the legacy CarState rounding followed by the UI's +5.5 integer cast.
+  # This is a display correction; the decoded target remains separate.
+  if not math.isfinite(speed_kph) or not 0 < speed_kph < 250:
+    return 0.0
+  return float(round(speed_kph) + 5)
 
 
 def rr2017_can_time_ns():

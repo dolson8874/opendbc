@@ -77,7 +77,9 @@ class CanBus:
 class LandroverFlags(IntFlag):
   FLEXRAY_HARNESS = 1
   CRUISE_HUD_BENCH = 2
-  DEFENDER_ACC_LINKED = 1 << 2
+  DEFENDER_ACC_LINKED = 1 << 2  # Validated Defender MADS request profile.
+  DEFENDER_MADS_BUTTON_ONLY = 1 << 3
+  RR2017_MADS_ACC_DISABLED = 1 << 11  # UEM off; no separate enable button on this vehicle.
   RR2017_STOCK_DISENGAGE_ON_GAS = 1 << 12
   RR2017_STOCK_GAS_OVERRIDE = 1 << 13
   RR2017_MADS = 1 << 14

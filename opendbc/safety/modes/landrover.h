@@ -13,6 +13,8 @@
 static bool landrover_flexray_harness = true;
 static bool landrover_cruise_hud_bench = false;
 static bool landrover_defender_acc_linked = false;
+static bool landrover_defender_uem = false;
+static bool landrover_defender_link_session = false;
 static bool landrover_lkas_button_on = false;
 enum { LANDROVER_HUD_UNKNOWN, LANDROVER_HUD_OFF, LANDROVER_HUD_ON };
 static bool landrover_rr2017 = false;
@@ -27,6 +29,7 @@ static uint32_t landrover_rr_heartbeat_ts = 0U;
 static const uint32_t LANDROVER_RR_HEARTBEAT_TIMEOUT_US = 500000U;
 // Match the RR2017 host button parser. Hold the first CANCEL in the ACC domain.
 static const uint32_t LANDROVER_RR_ACC_FRESH_US = 100000U;
+static const uint32_t LANDROVER_RR_ACC_TIMEOUT_US = 200000U;  // Existing 25 Hz RX watchdog: five periods.
 static const uint32_t LANDROVER_RR_ACC_OFF_CONFIRM_US = 100000U;
 static const uint32_t LANDROVER_RR_CANCEL_TIMEOUT_US = 400000U;
 static bool landrover_rr_acc_fresh_seen = false;
@@ -151,6 +154,12 @@ static void landrover_rr_update_cancel(const CANPacket_t *msg, uint32_t now) {
 static void landrover_rr_rx_hook(const CANPacket_t *msg) {
   const uint32_t now = microsecond_timer_get();
   landrover_rr_expire_heartbeat(now);
+  if (landrover_rr_mads &&
+      ((landrover_rr_acc_fresh_seen && safety_get_ts_elapsed(now, landrover_rr_acc_ts) > LANDROVER_RR_ACC_TIMEOUT_US) ||
+       (landrover_rr_camera_seen && safety_get_ts_elapsed(now, landrover_rr_camera_progress_ts) > LANDROVER_RR_CAMERA_TIMEOUT_US))) {
+    landrover_rr_acc_off_seen = false;
+    landrover_rr_disarm_mads();
+  }
   if (msg->bus == 0U) {
     if (msg->addr == 0x172U) {
       int raw_torque = ((msg->data[2] & 0x3U) << 8) | msg->data[3];
@@ -290,6 +299,7 @@ static bool landrover_lkas_button_armed;
 static uint32_t landrover_lkas_button_received;
 
 static void landrover_reset_lkas_button(void) {
+  landrover_defender_link_session = false;
   landrover_lkas_button_armed = false;
   landrover_lkas_button_on = false;
   mads_button_press = MADS_BUTTON_UNAVAILABLE;
@@ -319,19 +329,24 @@ static void landrover_check_input_timeouts(uint32_t now) {
 }
 
 static bool landrover_defender_link_config_valid(void) {
-  return m_mads_state.system_enabled && m_mads_state.disengage_lateral_on_brake &&
-         !m_mads_state.pause_lateral_on_brake;
+  return m_mads_state.system_enabled &&
+         !(m_mads_state.disengage_lateral_on_brake && m_mads_state.pause_lateral_on_brake);
 }
 
 static bool landrover_defender_link_inputs_valid(void) {
   return landrover_defender_link_config_valid() && landrover_hud_transport_valid &&
-         (landrover_hud_state == LANDROVER_HUD_ON) && landrover_lkas_button_armed &&
-         landrover_lkas_button_on && !brake_pressed && !regen_braking && !steering_disengage;
+         (landrover_hud_state != LANDROVER_HUD_UNKNOWN) && landrover_lkas_button_armed && !steering_disengage;
+}
+
+static bool landrover_defender_link_request_valid(void) {
+  return landrover_defender_link_inputs_valid() && !brake_pressed && !regen_braking;
 }
 
 static void landrover_defender_link_gate(void) {
   if (landrover_defender_acc_linked) {
-    if (!landrover_defender_link_inputs_valid()) {
+    const bool brake_disengage = m_mads_state.disengage_lateral_on_brake && (brake_pressed || regen_braking);
+    if (!landrover_defender_link_inputs_valid() || brake_disengage || !landrover_defender_link_session) {
+      landrover_defender_link_session = false;
       DisengageReason reason = MADS_DISENGAGE_REASON_ACC_MAIN_OFF;
       if (brake_pressed || regen_braking) {
         reason = MADS_DISENGAGE_REASON_BRAKE;
@@ -344,9 +359,9 @@ static void landrover_defender_link_gate(void) {
       }
       mads_exit_controls(reason);
       m_mads_state.controls_requested_lateral = false;
-      // Unavailable preserves the prior button edge across brake release.
-      mads_button_press = landrover_lkas_button_on ? MADS_BUTTON_UNAVAILABLE : MADS_BUTTON_NOT_PRESSED;
-      m_mads_state.mads_button.last = landrover_lkas_button_on ? MADS_BUTTON_PRESSED : MADS_BUTTON_NOT_PRESSED;
+      // Only the validated ACC/button request below can start another session.
+      mads_button_press = MADS_BUTTON_UNAVAILABLE;
+      m_mads_state.mads_button.last = MADS_BUTTON_PRESSED;
       m_mads_state.mads_button.transition = MADS_EDGE_NO_CHANGE;
     } else {
       mads_button_press = MADS_BUTTON_PRESSED;
@@ -357,7 +372,10 @@ static void landrover_defender_link_gate(void) {
 static bool landrover_defender_steering_ready(void) {
   landrover_check_input_timeouts(microsecond_timer_get());
   landrover_defender_link_gate();
-  return landrover_defender_link_inputs_valid() && controls_allowed_lateral;
+  const bool brake_blocks = (m_mads_state.disengage_lateral_on_brake || m_mads_state.pause_lateral_on_brake) &&
+                            (brake_pressed || regen_braking);
+  return landrover_defender_link_session && landrover_defender_link_inputs_valid() &&
+         !brake_blocks && controls_allowed_lateral;
 }
 
 static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
@@ -393,7 +411,8 @@ static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
         const bool acc_rising = landrover_hud_state == LANDROVER_HUD_OFF;
         landrover_hud_state = LANDROVER_HUD_ON;
         pcm_cruise_check(true);
-        if (landrover_defender_acc_linked && acc_rising && landrover_defender_link_inputs_valid()) {
+        if (landrover_defender_acc_linked && landrover_defender_uem && acc_rising && landrover_defender_link_request_valid()) {
+          landrover_defender_link_session = true;
           m_mads_state.controls_requested_lateral = true;
         }
       } else if (((flags == 0x80U) && (mode == 0U)) || ((flags == 0xC0U) && (mode == 6U))) {
@@ -468,12 +487,31 @@ static void landrover_rx_hook(const CANPacket_t *msg) {
       // lkas btn
       if (msg->addr == 0x24U) {
         const bool on = GET_BIT(msg, 61U);
+        const bool previous_on = landrover_lkas_button_on;
         if (!landrover_cruise_hud_bench) {
           mads_button_press = on ? MADS_BUTTON_PRESSED : MADS_BUTTON_NOT_PRESSED;
+        } else if (!msg->extended && landrover_hud_transport_valid && landrover_defender_acc_linked) {
+          const bool previous_seen = landrover_lkas_button_armed;
+          landrover_lkas_button_received = microsecond_timer_get();
+          landrover_lkas_button_on = on;
+          landrover_lkas_button_armed = true;
+          // This is a latched OEM bit: either transition means a new button action.
+          // The first observation after startup/input loss only seeds the state.
+          if (previous_seen && (on != previous_on)) {
+            if (landrover_defender_link_session) {
+              landrover_defender_link_session = false;
+              mads_exit_controls(MADS_DISENGAGE_REASON_BUTTON);
+              m_mads_state.controls_requested_lateral = false;
+            } else if (landrover_defender_link_request_valid()) {
+              landrover_defender_link_session = true;
+              m_mads_state.controls_requested_lateral = true;
+            }
+          }
         } else if (!msg->extended && landrover_hud_transport_valid) {
           landrover_lkas_button_received = microsecond_timer_get();
           landrover_lkas_button_on = on && landrover_lkas_button_armed;
           if (!on) {
+            landrover_defender_link_session = false;
             if (mads_button_press == MADS_BUTTON_PRESSED) {
               mads_exit_controls(MADS_DISENGAGE_REASON_BUTTON);
             }
@@ -616,7 +654,11 @@ static safety_config landrover_init(uint16_t param) {
 
   const uint16_t defender_linked_param = 1U | 2U | 4U;
   landrover_defender_acc_linked = GET_FLAG(param, 4U);
-  if (landrover_defender_acc_linked && (param != defender_linked_param)) {
+  landrover_defender_uem = !GET_FLAG(param, 8U);
+  if (GET_FLAG(param, 8U) && !landrover_defender_acc_linked) {
+    return (safety_config){0};
+  }
+  if (landrover_defender_acc_linked && (param != defender_linked_param) && (param != (defender_linked_param | 8U))) {
     return (safety_config){0};
   }
   landrover_flexray_harness = GET_FLAG(param, LANDROVER_PARAM_FLEXRAY_HARNESS);
@@ -629,7 +671,7 @@ static safety_config landrover_init(uint16_t param) {
   landrover_lkas_button_received = 0U;
   landrover_reset_lkas_button();
 
-  landrover_rr_mads = param == rr_mads_param;
+  landrover_rr_mads = (param == rr_mads_param) || (param == (rr_mads_param | (1U << 11)));
   landrover_rr_disengage_on_gas = param == (rr_param | (1U << 12));
   landrover_rr_stock_heartbeat = landrover_rr_disengage_on_gas || (param == (rr_param | (1U << 13)));
   landrover_rr2017 = (param == rr_param) || landrover_rr_mads || landrover_rr_stock_heartbeat;
@@ -644,6 +686,7 @@ static safety_config landrover_init(uint16_t param) {
 
   if (landrover_rr2017) {
     safety_config config = BUILD_SAFETY_CFG(landrover_rr_rx_checks, LANDROVER_TX_MSGS);
+    config.mads_button_only = landrover_rr_mads && GET_FLAG(param, (1U << 11));
     if (!landrover_rr_mads) {
       config.rx_checks_len -= 1;  // The final CANCEL check belongs to the RR MADS profile.
     }

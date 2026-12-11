@@ -9,7 +9,7 @@ from opendbc.car.interfaces import CarInterfaceBase
 from opendbc.car.landrover.carcontroller import CarController
 from opendbc.car.landrover.carstate import CarState
 from opendbc.car.landrover.radar_interface import RadarInterface
-from opendbc.car.landrover.rr2017_cruise import RR2017StockCruise, rr2017_can_time_ns
+from opendbc.car.landrover.rr2017_cruise import RR2017StockCruise, rr2017_can_time_ns, rr2017_cluster_set_speed_kph
 from opendbc.car.landrover.values import CAR, LandroverFlags
 from opendbc.safety import ALTERNATIVE_EXPERIENCE
 
@@ -39,10 +39,10 @@ class CarInterface(CarInterfaceBase):
       self.stock_cruise.mads_cancel_release = bool(self.CP.alternativeExperience & ALTERNATIVE_EXPERIENCE.ENABLE_MADS)
       state_sp.stockCruiseSetSpeedKph, state_sp.stockCruiseGap = self.stock_cruise.update(
         can_packets, now_ns, can_valid=state.canValid, cruise_active=state.cruiseState.enabled, brake_pressed=state.brakePressed)
-      # Publish the stock target in m/s for the shared PCM cruise display.
+      # Keep the decoded target separate from the legacy cluster display correction.
       set_speed = state_sp.stockCruiseSetSpeedKph if state.canValid and state.cruiseState.enabled else 0.0
       state.cruiseState.speed = set_speed * CV.KPH_TO_MS
-      state.cruiseState.speedCluster = state.cruiseState.speed
+      state.cruiseState.speedCluster = rr2017_cluster_set_speed_kph(set_speed) * CV.KPH_TO_MS
       state_sp.stockCruiseStandby = self.stock_cruise.standby
       if self.stock_cruise.lkas_release_requested:
         state.buttonEvents = [*state.buttonEvents, structs.CarState.ButtonEvent(type=structs.CarState.ButtonEvent.Type.lkas, pressed=True)]
