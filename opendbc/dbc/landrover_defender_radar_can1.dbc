@@ -4223,3 +4223,5 @@ CM_ SG_ 1125 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation 
 CM_ SG_ 1141 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation required.";
 
 CM_ "PATTERN raw fields preserve observed display reinitialization comparisons. Additional validation required.";
+
+CM_ "F/Q/R semantics and range, speed and lateral geometry require additional validation.";
