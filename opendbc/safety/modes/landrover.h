@@ -16,7 +16,7 @@ static bool landrover_defender_acc_linked = false;
 static bool landrover_defender_uem = false;
 static bool landrover_defender_link_session = false;
 static bool landrover_lkas_button_on = false;
-enum { LANDROVER_HUD_UNKNOWN, LANDROVER_HUD_OFF, LANDROVER_HUD_ON };
+enum { LANDROVER_HUD_UNKNOWN, LANDROVER_HUD_OFF, LANDROVER_HUD_ON, LANDROVER_HUD_LATERAL_HOLD };
 static bool landrover_rr2017 = false;
 static bool landrover_rr_mads = false;
 static bool landrover_rr_stock_heartbeat = false;
@@ -339,7 +339,8 @@ static bool landrover_defender_link_inputs_valid(void) {
 }
 
 static bool landrover_defender_link_request_valid(void) {
-  return landrover_defender_link_inputs_valid() && !brake_pressed && !regen_braking;
+  return landrover_defender_link_inputs_valid() && (landrover_hud_state != LANDROVER_HUD_LATERAL_HOLD) &&
+         !brake_pressed && !regen_braking;
 }
 
 static void landrover_defender_link_gate(void) {
@@ -404,7 +405,7 @@ static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
       const uint8_t flags = msg->data[1] & 0xF0U;
       const uint8_t mode = msg->data[2] & 7U;
       if ((flags == 0x30U) && (mode == 3U)) {
-        if (landrover_hud_state == LANDROVER_HUD_UNKNOWN) {
+        if ((landrover_hud_state == LANDROVER_HUD_UNKNOWN) || (landrover_hud_state == LANDROVER_HUD_LATERAL_HOLD)) {
           // Recovery already in ON is not evidence of a new enable edge.
           cruise_engaged_prev = true;
         }
@@ -418,6 +419,12 @@ static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
       } else if (((flags == 0x80U) && (mode == 0U)) || ((flags == 0xC0U) && (mode == 6U))) {
         // Known inactive cruise leaves the independent LKAS button state intact.
         landrover_hud_state = LANDROVER_HUD_OFF;
+        pcm_cruise_check(false);
+      } else if (landrover_defender_acc_linked && ((flags == 0xB0U) || (flags == 0x50U)) && (mode == 6U)) {
+        // 001c acceleration/transition reports: retain only the existing
+        // lateral session. Never infer ACC activation or a new driver request.
+        // CRC/counter/freshness, brake mode and explicit button OFF still gate it.
+        landrover_hud_state = LANDROVER_HUD_LATERAL_HOLD;
         pcm_cruise_check(false);
       } else {
         // Keep a fresh LKAS authorization. The linked gate below cancels lateral

@@ -136,7 +136,21 @@ def test_unit_decoder_uses_dbc_signal_position_and_address(tmp_path):
   assert state.imperial is True
   state.receive(bytes(8), START + 1)
   assert state.imperial is None
+
   state.receive(unit_data(False), START)
   assert state.imperial is None  # Older data cannot resolve a same-time conflict.
   state.receive(bytes(7), START + 2)
   assert state.imperial is None
+
+
+@pytest.mark.parametrize('flags', range(0, 256, 16))
+@pytest.mark.parametrize('mode', range(8))
+def test_lateral_hold_is_exact_and_never_claims_acc_activation(flags, mode):
+  state = CruiseHud(DBC)
+  state.receive(report(flags=flags, mode=mode), START)
+  assert state.transport_valid
+  assert state.lateral_hold == ((flags, mode) in ((0x50, 6), (0xB0, 6)))
+  if state.lateral_hold:
+    assert state.active is None and state.set_speed_mps is None
+    state.receive(bytes(8), START + 1)
+    assert not state.lateral_hold and not state.transport_valid

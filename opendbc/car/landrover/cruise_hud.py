@@ -46,6 +46,7 @@ class CruiseHud:
     self.counter: int | None = None
     self.received_ns = 0
     self.active: bool | None = None
+    self.lateral_hold = False
     self.transport_valid = False
     self._speed_raw = 0
     self._gap_raw = 0
@@ -88,6 +89,7 @@ class CruiseHud:
     if self.counter is not None and now_ns - self.received_ns >= TIMEOUT_NS:
       self.counter = None
       self.active = None
+      self.lateral_hold = False
       self.transport_valid = False
       self.format_version = None
       self._imperial = None
@@ -98,6 +100,7 @@ class CruiseHud:
     self.expire(time_ns)
     if len(data) != self.message.size:
       self.active = None
+      self.lateral_hold = False
       self.transport_valid = False
       return
     raw = {name: signal.get_raw_value(data) for name, signal in self.signals.items()}
@@ -106,6 +109,7 @@ class CruiseHud:
     # formats remain unavailable for speed conversion, rather than guessing.
     if defender_crc(data[1:5]) != raw['CRC']:
       self.active = None
+      self.lateral_hold = False
       self.transport_valid = False
       return
     counter = self.signals["ROLLING_COUNTER"].get_raw_value(data)
@@ -125,6 +129,10 @@ class CruiseHud:
     green = self.signals["GREEN"].get_raw_value(data)
     gray = self.signals["GRAY"].get_raw_value(data)
     mode = self.signals["MODE_RAW"].get_raw_value(data)
+    # Observed acceleration/transition combinations are not evidence of ACC
+    # activation. Only an existing, separately authorized lateral session may
+    # be retained by safety; no OEM override meaning is inferred here.
+    self.lateral_hold = (on, off, green, gray, mode) in ((1, 1, 1, 0, 6), (1, 0, 0, 1, 6))
     if (on, off, green, gray, mode) == (1, 0, 1, 0, 3):
       self.active = True
     elif (on, off, green, gray, mode) in ((0, 1, 0, 0, 0), (0, 1, 0, 1, 6)):

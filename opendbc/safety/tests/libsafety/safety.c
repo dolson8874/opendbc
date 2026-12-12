@@ -30,6 +30,10 @@ bool safety_config_valid() {
   return true;
 }
 
+bool get_safety_rx_checks_invalid(void) {
+  return safety_rx_checks_invalid;
+}
+
 void set_controls_allowed(bool c){
   controls_allowed = c;
 }
