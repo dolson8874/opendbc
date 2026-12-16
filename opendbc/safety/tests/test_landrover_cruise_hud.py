@@ -61,7 +61,7 @@ def test_timeout_duplicate_out_of_order_and_recovery_do_not_arm(bench):
   assert feed(bench, 310_001, ADDRESS, BUS, hud(0, 0x30, 3)) == (True, True, False)
 
 
-@pytest.mark.parametrize('bad', [b'\0' * 8, hud(2, 0x30, 2), hud(2, 0xC0, 0)])
+@pytest.mark.parametrize('bad', [b'\0' * 8, hud(2, 0x30, 2), hud(2, 0xC0, 1)])
 def test_invalid_or_unknown_frame_disarms_both_paths(bench, bad):
   feed(bench, 1, ADDRESS, BUS, hud(0, 0x80, 0))
   assert feed(bench, 50_001, ADDRESS, BUS, hud(1, 0x30, 3)) == (True, False, True)
@@ -148,8 +148,9 @@ def test_manual_lkas_brake_and_hud_fault_remain_fail_closed(bench, brake_mode):
   assert not safety.get_controls_allowed_lateral() and not interface.CS.out.cruiseState.available
 
 
-def test_hud_mode6_inactive_is_a_known_cruise_transition(bench):
-  assert feed(bench, 1, ADDRESS, BUS, hud(0, 0xC0, 6)) == (False, True, False)
+@pytest.mark.parametrize('mode', (0, 6))
+def test_hud_off_gray_inactive_is_a_known_cruise_transition(bench, mode):
+  assert feed(bench, 1, ADDRESS, BUS, hud(0, 0xC0, mode)) == (False, True, False)
   assert feed(bench, 50_001, ADDRESS, BUS, hud(1, 0x30, 3)) == (True, False, True)
   assert feed(bench, 100_001, ADDRESS, BUS, hud(2, 0xC0, 6)) == (False, True, False)
 

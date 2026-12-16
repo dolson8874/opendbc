@@ -79,5 +79,5 @@ def test_hold_never_masks_invalid_input_or_extends_freshness(linked, fault):
 def test_only_known_exact_combinations_retain_an_authorized_session(linked, flags, mode):
   arm(linked)
   feed(linked, 60_001, 0x1FB, 1, hud(2, flags, mode))
-  known = (flags, mode) in ((0x30, 3), (0x80, 0), (0xC0, 6), (0x50, 6), (0xB0, 6))
+  known = (flags, mode) in ((0x30, 3), (0x80, 0), (0xC0, 0), (0xC0, 6), (0x50, 6), (0xB0, 6))
   assert bool(linked[1].get_controls_allowed_lateral()) == known

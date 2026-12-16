@@ -98,7 +98,7 @@ def test_inconsistent_alternative_experience_never_opens_lateral(linked, setting
   assert not safety.safety_tx_hook(libsafety_py.make_CANPacket(addr, bus, data))
 
 
-@pytest.mark.parametrize(('flags', 'mode'), [(0x00, 6), (0x50, 5), (0xB0, 5), (0xD0, 6), (0xC0, 0)])
+@pytest.mark.parametrize(('flags', 'mode'), [(0x00, 6), (0x50, 5), (0xB0, 5), (0xD0, 6), (0xC0, 1)])
 def test_unknown_semantics_preserve_lkas_but_need_a_new_valid_acc_edge(linked, flags, mode):
   arm(linked)
   interface, safety = linked
@@ -283,3 +283,22 @@ def test_uem_off_profile_only_accepts_fresh_lca_actions(linked):
   assert safety.get_controls_allowed_lateral()
   feed(linked, 70_001, 0x24, 0, bytes(8))
   assert not safety.get_controls_allowed_lateral()
+
+
+@pytest.mark.parametrize('fault', ('crc', 'hud_timeout', 'duplicate', 'reverse'))
+def test_first_set_after_mode0_off_gray_still_requires_valid_transport(linked, fault):
+  feed(linked, 1, 0x1FB, 1, hud(0, 0xC0, 0))
+  feed(linked, 5_001, 0x24, 0, bytes(8))
+  if fault == 'crc':
+    feed(linked, 10_001, 0x1FB, 1, bytes(8))
+    feed(linked, 50_001, 0x1FB, 1, hud(1, 0x30, 3))
+  elif fault == 'hud_timeout':
+    feed(linked, 200_001, 0x1FB, 1, hud(1, 0x30, 3))
+  else:
+    count = 0 if fault == 'duplicate' else 15
+    feed(linked, 50_001, 0x1FB, 1, hud(count, 0x30, 3))
+  assert not linked[1].get_controls_allowed_lateral()
+  if fault in ('duplicate', 'reverse'):
+    # A rejected ON did not consume or refresh the last valid inactive report.
+    feed(linked, 60_001, 0x1FB, 1, hud(1, 0x30, 3))
+    assert linked[1].get_controls_allowed_lateral()

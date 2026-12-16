@@ -150,6 +150,9 @@ def test_lateral_hold_is_exact_and_never_claims_acc_activation(flags, mode):
   state.receive(report(flags=flags, mode=mode), START)
   assert state.transport_valid
   assert state.lateral_hold == ((flags, mode) in ((0x50, 6), (0xB0, 6)))
+  expected_active = (True if (flags, mode) == (0x30, 3) else
+                     False if (flags, mode) in ((0x80, 0), (0xC0, 0), (0xC0, 6)) else None)
+  assert state.active is expected_active
   if state.lateral_hold:
     assert state.active is None and state.set_speed_mps is None
     state.receive(bytes(8), START + 1)

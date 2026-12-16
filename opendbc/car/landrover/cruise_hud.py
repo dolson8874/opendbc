@@ -135,8 +135,9 @@ class CruiseHud:
     self.lateral_hold = (on, off, green, gray, mode) in ((1, 1, 1, 0, 6), (1, 0, 0, 1, 6))
     if (on, off, green, gray, mode) == (1, 0, 1, 0, 3):
       self.active = True
-    elif (on, off, green, gray, mode) in ((0, 1, 0, 0, 0), (0, 1, 0, 1, 6)):
-      # The cluster displays cruise as inactive in mode 6 with Off and Gray set.
+    elif (on, off, green, gray, mode) in ((0, 1, 0, 0, 0), (0, 1, 0, 1, 0), (0, 1, 0, 1, 6)):
+      # Off+Gray mode 0 precedes the first SET; mode 6 follows cancellation.
+      # Neither report itself requests ACC or steering activation.
       self.active = False
     else:
       self.active = None

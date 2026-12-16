@@ -416,7 +416,8 @@ static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
           landrover_defender_link_session = true;
           m_mads_state.controls_requested_lateral = true;
         }
-      } else if (((flags == 0x80U) && (mode == 0U)) || ((flags == 0xC0U) && (mode == 6U))) {
+      } else if (((flags == 0x80U) && (mode == 0U)) || ((flags == 0xC0U) && ((mode == 0U) || (mode == 6U)))) {
+        // Off+Gray mode 0 is the inactive baseline before the first SET.
         // Known inactive cruise leaves the independent LKAS button state intact.
         landrover_hud_state = LANDROVER_HUD_OFF;
         pcm_cruise_check(false);
