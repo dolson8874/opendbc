@@ -15,19 +15,16 @@ enum { LANDROVER_HUD_UNKNOWN, LANDROVER_HUD_OFF, LANDROVER_HUD_ON, LANDROVER_HUD
 static const uint32_t LANDROVER_RR_HEARTBEAT_TIMEOUT_US = 500000U;
 // Match the RR2017 host button parser. Hold the first CANCEL in the ACC domain.
 static const uint32_t LANDROVER_RR_ACC_FRESH_US = 100000U;
-static const uint32_t LANDROVER_RR_ACC_TIMEOUT_US = 200000U;  // Existing 25 Hz RX watchdog: five periods.
-static const uint32_t LANDROVER_RR_ACC_OFF_CONFIRM_US = 100000U;
-static const uint32_t LANDROVER_RR_CANCEL_TIMEOUT_US = 400000U;
 static const uint32_t LANDROVER_RR_CAMERA_TIMEOUT_US = 200000U;
 
 static const RxCheck landrover_rr_rx_checks[] = {
-  {.msg = {{0x172, 0, 8, 50U, .ignore_checksum = true, .ignore_counter = true, .ignore_quality_flag = true}}},
-  {.msg = {{0x1CB, 0, 8, 50U, .ignore_checksum = true, .ignore_counter = true, .ignore_quality_flag = true}}},
-  {.msg = {{0x158, 0, 8, 100U, .ignore_checksum = true, .ignore_counter = true, .ignore_quality_flag = true}}},
-  {.msg = {{0x156, 0, 8, 25U, .ignore_checksum = true, .ignore_counter = true, .ignore_quality_flag = true}}},
-  {.msg = {{0x28F, 2, 8, 25U, .ignore_counter = true, .ignore_quality_flag = true}}},
+  {.msg = {{0x172, 0, 8, 50U, .ignore_checksum = true, .ignore_counter = true, .ignore_quality_flag = true}, {0}, {0}}},
+  {.msg = {{0x1CB, 0, 8, 50U, .ignore_checksum = true, .ignore_counter = true, .ignore_quality_flag = true}, {0}, {0}}},
+  {.msg = {{0x158, 0, 8, 100U, .ignore_checksum = true, .ignore_counter = true, .ignore_quality_flag = true}, {0}, {0}}},
+  {.msg = {{0x156, 0, 8, 25U, .ignore_checksum = true, .ignore_counter = true, .ignore_quality_flag = true}, {0}, {0}}},
+  {.msg = {{0x28F, 2, 8, 25U, .ignore_counter = true, .ignore_quality_flag = true}, {0}, {0}}},
   // The driver CANCEL input is required only in the RR MADS profile.
-  {.msg = {{0x2D0, 0, 8, 14U, .ignore_checksum = true, .ignore_counter = true, .ignore_quality_flag = true}}},
+  {.msg = {{0x2D0, 0, 8, 14U, .ignore_checksum = true, .ignore_counter = true, .ignore_quality_flag = true}, {0}, {0}}},
 };
 
 static void landrover_rr_disarm_mads(void) {
@@ -68,10 +65,13 @@ static inline void landrover_rr_receive_heartbeat(bool engaged) {
 static inline bool landrover_rr_steering_ready(void) {
   const bool host_ready = safety.landrover.landrover_rr_host_engaged && safety.landrover.landrover_rr_heartbeat_seen &&
                           (safety_get_ts_elapsed(safety_ts, safety.landrover.landrover_rr_heartbeat_ts) < LANDROVER_RR_HEARTBEAT_TIMEOUT_US);
+  bool ready;
   if (safety.landrover.landrover_rr_mads) {
-    return host_ready && safety.m_mads_state.system_enabled && safety.controls_allowed_lateral;
+    ready = host_ready && safety.m_mads_state.system_enabled && safety.controls_allowed_lateral;
+  } else {
+    ready = safety.controls_allowed && (!safety.landrover.landrover_rr_stock_heartbeat || host_ready);
   }
-  return safety.controls_allowed && (!safety.landrover.landrover_rr_stock_heartbeat || host_ready);
+  return ready;
 }
 
 static bool landrover_rr_stock_gas_blocked(void) {
@@ -92,23 +92,24 @@ static void landrover_rr_camera_rx(const CANPacket_t *msg) {
       exit_controls();
       landrover_rr_disarm_mads();
     }
-    return;
+  } else {
+    const uint8_t expected = (safety.landrover.landrover_rr_camera_counter + 1U) & 0xFU;
+    if (safety.landrover.landrover_rr_camera_seen && (expired || (counter != expected))) {
+      exit_controls();
+      landrover_rr_disarm_mads();
+    }
+    safety.landrover.landrover_rr_camera_progress = safety.landrover.landrover_rr_camera_seen && (counter == expected);
+    safety.landrover.landrover_rr_camera_seen = true;
+    safety.landrover.landrover_rr_camera_counter = counter;
+    safety.landrover.landrover_rr_camera_words[0] = low;
+    safety.landrover.landrover_rr_camera_words[1] = high;
+    safety.landrover.landrover_rr_camera_progress_ts = now;
   }
-
-  const uint8_t expected = (safety.landrover.landrover_rr_camera_counter + 1U) & 0xFU;
-  if (safety.landrover.landrover_rr_camera_seen && (expired || (counter != expected))) {
-    exit_controls();
-    landrover_rr_disarm_mads();
-  }
-  safety.landrover.landrover_rr_camera_progress = safety.landrover.landrover_rr_camera_seen && (counter == expected);
-  safety.landrover.landrover_rr_camera_seen = true;
-  safety.landrover.landrover_rr_camera_counter = counter;
-  safety.landrover.landrover_rr_camera_words[0] = low;
-  safety.landrover.landrover_rr_camera_words[1] = high;
-  safety.landrover.landrover_rr_camera_progress_ts = now;
 }
 
 static void landrover_rr_update_cancel(const CANPacket_t *msg, uint32_t now) {
+  const uint32_t LANDROVER_RR_ACC_OFF_CONFIRM_US = 100000U;
+  const uint32_t LANDROVER_RR_CANCEL_TIMEOUT_US = 400000U;
   if (safety_get_ts_elapsed(now, safety.landrover.landrover_rr_cancel_ts) >= LANDROVER_RR_CANCEL_TIMEOUT_US) {
     safety.landrover.landrover_rr_cancel_armed = false;
   }
@@ -123,10 +124,13 @@ static void landrover_rr_update_cancel(const CANPacket_t *msg, uint32_t now) {
       exit_controls();
       landrover_rr_disarm_mads();
     }
+  } else {
+    // A held CANCEL without a new release has no effect.
   }
 }
 
 static void landrover_rr_rx_hook(const CANPacket_t *msg) {
+  const uint32_t LANDROVER_RR_ACC_TIMEOUT_US = 200000U;  // Existing 25 Hz RX watchdog: five periods.
   const uint32_t now = safety_ts;
   landrover_rr_expire_heartbeat(now);
   if (safety.landrover.landrover_rr_mads &&
@@ -138,7 +142,7 @@ static void landrover_rr_rx_hook(const CANPacket_t *msg) {
   if (msg->bus == 0U) {
     if (msg->addr == 0x172U) {
       int raw_torque = ((msg->data[2] & 0x3U) << 8) | msg->data[3];
-      update_sample(&safety.torque_driver, raw_torque * 4 - 2032);
+      update_sample(&safety.torque_driver, (raw_torque * 4) - 2032);
     }
     if (msg->addr == 0x1CBU) {
       int raw_speed = ((msg->data[1] & 0x7FU) << 8) | msg->data[2];
@@ -178,8 +182,10 @@ static void landrover_rr_rx_hook(const CANPacket_t *msg) {
     if (safety.brake_pressed || landrover_rr_stock_gas_blocked()) {
       exit_controls();
     }
-  } else if (msg->bus == 2U && msg->addr == 0x28FU) {
+  } else if ((msg->bus == 2U) && (msg->addr == 0x28FU)) {
     landrover_rr_camera_rx(msg);
+  } else {
+    // Other buses do not provide RR2017 safety inputs.
   }
 }
 
@@ -192,7 +198,7 @@ static uint8_t landrover_rr_lkas_checksum(uint16_t word) {
     parity ^= parity >> 4;
     parity ^= parity >> 2;
     parity ^= parity >> 1;
-    result |= (parity & 1U) << i;
+    result |= (uint8_t)((parity & 1U) << i);
   }
   return result;
 }
@@ -207,63 +213,64 @@ static uint32_t landrover_compute_checksum(const CANPacket_t *msg) {
 }
 
 static bool landrover_rr_tx_hook(const CANPacket_t *msg) {
+  bool tx = false;
   if (msg->addr == 0x1D8U) {
-    return (GET_BYTES_LE(msg, 0, 4) == 0x05059546U) && (GET_BYTES_LE(msg, 4, 4) == 0xBC080000U);
-  }
-  if (msg->addr == 0x3D4U) {
-    return (GET_BYTES_LE(msg, 0, 4) == 0x41010D80U) && ((GET_BYTES_LE(msg, 4, 4) & 0xFFFFC3FFU) == 0x00ED02E7U);
-  }
-
-  const TorqueSteeringLimits limits = {
-    .max_torque = 250,
-    // NEOKII limits torque at 100 Hz and transmits every fourth tick.
-    .max_rate_up = 12,
-    .max_rate_down = 24,
-    .max_rt_delta = 84,
-    .type = TorqueDriverLimited,
-    .driver_torque_allowance = 300,
-    .driver_torque_multiplier = 1,
-  };
-  uint16_t word = ((uint16_t)msg->data[3] << 8) | msg->data[4];
-  bool valid = ((msg->data[3] & 0x80U) != 0U) && (msg->data[1] == 0xFFU) && (msg->data[2] == 0xFFU) &&
-               (GET_BYTES_LE(msg, 5, 3) == 0x70U) && (msg->data[0] == landrover_rr_lkas_checksum(word));
-  if (!valid) {
-    return false;
-  }
-
-  int torque = 1024 - (int)(word & 0x7FFU);
-  uint32_t now = safety_ts;
-  landrover_rr_expire_heartbeat(now);
-  bool fresh = safety.landrover.landrover_rr_camera_progress &&
-               (safety_get_ts_elapsed(now, safety.landrover.landrover_rr_camera_progress_ts) <= LANDROVER_RR_CAMERA_TIMEOUT_US);
-  const uint8_t check_count = (uint8_t)(sizeof(landrover_rr_rx_checks) / sizeof(landrover_rr_rx_checks[0])) -
-                              (safety.landrover.landrover_rr_mads ? 0U : 1U);
-  for (uint8_t i = 0U; i < check_count; i++) {
-    const RxCheck *check = &landrover_rr_rx_checks[i];
-    const RxStatus *status = &safety.rx_status[i];
-    uint32_t deadline = 5000000U / check->msg[0].frequency;
-    fresh &= status->msg_seen && status->valid_checksum && status->valid_quality_flag &&
-             (status->wrong_counters < MAX_WRONG_COUNTERS) && (safety_get_ts_elapsed(now, status->last_timestamp) <= deadline);
-  }
-  if (!fresh) {
-    exit_controls();
-    landrover_rr_disarm_mads();
-  }
-  if (safety.brake_pressed || landrover_rr_stock_gas_blocked()) {
-    exit_controls();
-  }
-  const bool lateral_allowed = fresh && landrover_rr_steering_ready() &&
-                               ((!safety.landrover.landrover_rr_mads && !safety.landrover.landrover_rr_stock_heartbeat) || safety.vehicle_moving);
-  if (torque == 0) {
-    // Neutral torque must be able to take effect immediately on disengagement.
-    safety.desired_torque_last = 0;
-    if (!lateral_allowed) {
-      safety.rt_torque_last = 0;
-      safety.ts_torque_check_last = now;
+    tx = (GET_BYTES_LE(msg, 0, 4) == 0x05059546U) && (GET_BYTES_LE(msg, 4, 4) == 0xBC080000U);
+  } else if (msg->addr == 0x3D4U) {
+    tx = (GET_BYTES_LE(msg, 0, 4) == 0x41010D80U) && ((GET_BYTES_LE(msg, 4, 4) & 0xFFFFC3FFU) == 0x00ED02E7U);
+  } else {
+    const TorqueSteeringLimits limits = {
+      .max_torque = 250,
+      // NEOKII limits torque at 100 Hz and transmits every fourth tick.
+      .max_rate_up = 12,
+      .max_rate_down = 24,
+      .max_rt_delta = 84,
+      .type = TorqueDriverLimited,
+      .driver_torque_allowance = 300,
+      .driver_torque_multiplier = 1,
+    };
+    uint16_t word = ((uint16_t)msg->data[3] << 8) | msg->data[4];
+    bool valid = ((msg->data[3] & 0x80U) != 0U) && (msg->data[1] == 0xFFU) && (msg->data[2] == 0xFFU) &&
+                 (GET_BYTES_LE(msg, 5, 3) == 0x70U) && (msg->data[0] == landrover_rr_lkas_checksum(word));
+    if (valid) {
+      const uint16_t raw_torque = word & 0x7FFU;
+      int torque = 1024 - (int)raw_torque;
+      uint32_t now = safety_ts;
+      landrover_rr_expire_heartbeat(now);
+      bool fresh = safety.landrover.landrover_rr_camera_progress &&
+                   (safety_get_ts_elapsed(now, safety.landrover.landrover_rr_camera_progress_ts) <= LANDROVER_RR_CAMERA_TIMEOUT_US);
+      const uint8_t check_count = (uint8_t)(sizeof(landrover_rr_rx_checks) / sizeof(landrover_rr_rx_checks[0])) -
+                                  (safety.landrover.landrover_rr_mads ? 0U : 1U);
+      for (uint8_t i = 0U; i < check_count; i++) {
+        const RxCheck *check = &landrover_rr_rx_checks[i];
+        const RxStatus *status = &safety.rx_status[i];
+        uint32_t deadline = 5000000U / check->msg[0].frequency;
+        fresh &= status->msg_seen && status->valid_checksum && status->valid_quality_flag &&
+                 (status->wrong_counters < MAX_WRONG_COUNTERS) && (safety_get_ts_elapsed(now, status->last_timestamp) <= deadline);
+      }
+      if (!fresh) {
+        exit_controls();
+        landrover_rr_disarm_mads();
+      }
+      if (safety.brake_pressed || landrover_rr_stock_gas_blocked()) {
+        exit_controls();
+      }
+      const bool lateral_allowed = fresh && landrover_rr_steering_ready() &&
+                                   ((!safety.landrover.landrover_rr_mads && !safety.landrover.landrover_rr_stock_heartbeat) || safety.vehicle_moving);
+      if (torque == 0) {
+        // Neutral torque must be able to take effect immediately on disengagement.
+        safety.desired_torque_last = 0;
+        if (!lateral_allowed) {
+          safety.rt_torque_last = 0;
+          safety.ts_torque_check_last = now;
+        }
+        tx = true;
+      } else {
+        tx = lateral_allowed && !steer_torque_cmd_checks(torque, 1, limits);
+      }
     }
-    return true;
   }
-  return lateral_allowed && !steer_torque_cmd_checks(torque, 1, limits);
+  return tx;
 }
 
 
@@ -326,6 +333,8 @@ static void landrover_defender_link_gate(void) {
         reason = MADS_DISENGAGE_REASON_BUTTON;
       } else if (safety.steering_disengage) {
         reason = MADS_DISENGAGE_REASON_STEERING_DISENGAGE;
+      } else {
+        // Keep ACC_MAIN_OFF for an inactive or unconfigured linked session.
       }
       mads_exit_controls(reason);
       safety.m_mads_state.controls_requested_lateral = false;
@@ -412,177 +421,182 @@ static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
 static void landrover_rx_hook(const CANPacket_t *msg) {
   if (safety.landrover.landrover_rr2017) {
     landrover_rr_rx_hook(msg);
-    return;
-  }
-  if (safety.landrover.landrover_cruise_hud_bench) {
-    landrover_cruise_hud_rx(msg);
-  }
-  if (safety.landrover.landrover_flexray_harness) {
-    if (msg->bus == 0U)  {
-      #ifndef FLEXRAY_USE_PSCM_OUT
-      // Steering angle: (0.1 * val) - 780 in deg.
-      if (msg->addr == 0x56U) {
-        int angle_raw = (((msg->data[3] & 0x3FU) << 8) | msg->data[4]);
+  } else {
+    if (safety.landrover.landrover_cruise_hud_bench) {
+      landrover_cruise_hud_rx(msg);
+    }
+    if (safety.landrover.landrover_flexray_harness) {
+      if (msg->bus == 0U)  {
+        #ifndef FLEXRAY_USE_PSCM_OUT
+        // Steering angle: (0.1 * val) - 780 in deg.
+        if (msg->addr == 0x56U) {
+          int angle_raw = (((msg->data[3] & 0x3FU) << 8) | msg->data[4]);
 
-        // Convert SWM's 0.1 degree counts to request counts.
-        int angle_meas_new = ((angle_raw - 7800) * FLEXRAY_ANGLE_SCALE_DEN) / (10 * FLEXRAY_ANGLE_SCALE_NUM);
-        update_sample(&safety.angle_meas, angle_meas_new);
-      }
-      #else
-
-      // The optional PSCM_Out path retains its legacy 0.09 degree interpretation.
-      if (msg->addr == 0x32U) {
-        unsigned int raw_val = (((msg->data[2] & 0x3FU) << 8) | msg->data[3]);
-        int angle_meas_new = (((int)raw_val - 9000) * 9 * FLEXRAY_ANGLE_SCALE_DEN) / (100 * FLEXRAY_ANGLE_SCALE_NUM);
-        update_sample(&safety.angle_meas, angle_meas_new);
-      }
-      #endif
-
-      // Vehicle speed (info02)
-      if (msg->addr == 0x11U) {
-        int speed = ((msg->data[4] & 0x7FU) << 8) | msg->data[5];
-
-        safety.vehicle_moving = speed > 0.0;
-        UPDATE_VEHICLE_SPEED(speed * 0.01 * KPH_TO_MS);
-      }
-
-      // Gas pressed
-      if (msg->addr == 0x189U) {
-        safety.gas_pressed = (GET_BIT(msg, 58U) == 1);
-      }
-
-      // Brake pressed
-      if (msg->addr == 0x84U) {
-        safety.brake_pressed = (GET_BIT(msg, 22U) == 1);
-      }
-
-      // Cruise state
-      if ((msg->addr == 258U) && !safety.landrover.landrover_cruise_hud_bench) {
-        pcm_cruise_check((GET_BIT(msg, 34U) == 1));
-      }
-
-      // lkas btn
-      if (msg->addr == 0x24U) {
-        const bool on = GET_BIT(msg, 61U);
-        const bool previous_on = safety.landrover.landrover_lkas_button_on;
-        if (!safety.landrover.landrover_cruise_hud_bench) {
-          safety.mads_button_press = on ? MADS_BUTTON_PRESSED : MADS_BUTTON_NOT_PRESSED;
-        } else if (!msg->extended && safety.landrover.landrover_hud_transport_valid && safety.landrover.landrover_defender_acc_linked) {
-          const bool previous_seen = safety.landrover.landrover_lkas_button_armed;
-          safety.landrover.landrover_lkas_button_received = safety_ts;
-          safety.landrover.landrover_lkas_button_on = on;
-          safety.landrover.landrover_lkas_button_armed = true;
-          // This is a latched OEM bit: either transition means a new button action.
-          // The first observation after startup/input loss only seeds the state.
-          if (previous_seen && (on != previous_on)) {
-            if (safety.landrover.landrover_defender_link_session) {
-              safety.landrover.landrover_defender_link_session = false;
-              mads_exit_controls(MADS_DISENGAGE_REASON_BUTTON);
-              safety.m_mads_state.controls_requested_lateral = false;
-            } else if (landrover_defender_link_request_valid()) {
-              safety.landrover.landrover_defender_link_session = true;
-              safety.m_mads_state.controls_requested_lateral = true;
-            }
-          }
-        } else if (!msg->extended && safety.landrover.landrover_hud_transport_valid) {
-          safety.landrover.landrover_lkas_button_received = safety_ts;
-          safety.landrover.landrover_lkas_button_on = on && safety.landrover.landrover_lkas_button_armed;
-          if (!on) {
-            safety.landrover.landrover_defender_link_session = false;
-            if (safety.mads_button_press == MADS_BUTTON_PRESSED) {
-              mads_exit_controls(MADS_DISENGAGE_REASON_BUTTON);
-            }
-            safety.m_mads_state.controls_requested_lateral = false;
-            safety.landrover.landrover_lkas_button_armed = true;
-            safety.mads_button_press = MADS_BUTTON_NOT_PRESSED;
-          } else if (safety.landrover.landrover_lkas_button_armed) {
-            safety.mads_button_press = MADS_BUTTON_PRESSED;
-          } else {
-            // Require a fresh OFF-to-ON request after startup or input loss.
-          }
-        } else {
-          // Invalid or unavailable input cannot refresh the button.
+          // Convert SWM's 0.1 degree counts to request counts.
+          int angle_meas_new = ((angle_raw - 7800) * FLEXRAY_ANGLE_SCALE_DEN) / (10 * FLEXRAY_ANGLE_SCALE_NUM);
+          update_sample(&safety.angle_meas, angle_meas_new);
         }
+        #else
+
+        // The optional PSCM_Out path retains its legacy 0.09 degree interpretation.
+        if (msg->addr == 0x32U) {
+          unsigned int raw_val = (((msg->data[2] & 0x3FU) << 8) | msg->data[3]);
+          int angle_meas_new = (((int)raw_val - 9000) * 9 * FLEXRAY_ANGLE_SCALE_DEN) / (100 * FLEXRAY_ANGLE_SCALE_NUM);
+          update_sample(&safety.angle_meas, angle_meas_new);
+        }
+        #endif
+
+        // Vehicle speed (info02)
+        if (msg->addr == 0x11U) {
+          int speed = ((msg->data[4] & 0x7FU) << 8) | msg->data[5];
+
+          safety.vehicle_moving = speed > 0.0;
+          UPDATE_VEHICLE_SPEED(speed * 0.01 * KPH_TO_MS);
+        }
+
+        // Gas pressed
+        if (msg->addr == 0x189U) {
+          safety.gas_pressed = (GET_BIT(msg, 58U) == 1);
+        }
+
+        // Brake pressed
+        if (msg->addr == 0x84U) {
+          safety.brake_pressed = (GET_BIT(msg, 22U) == 1);
+        }
+
+        // Cruise state
+        if ((msg->addr == 258U) && !safety.landrover.landrover_cruise_hud_bench) {
+          pcm_cruise_check((GET_BIT(msg, 34U) == 1));
+        }
+
+        // lkas btn
+        if (msg->addr == 0x24U) {
+          const bool on = GET_BIT(msg, 61U);
+          const bool previous_on = safety.landrover.landrover_lkas_button_on;
+          if (!safety.landrover.landrover_cruise_hud_bench) {
+            safety.mads_button_press = on ? MADS_BUTTON_PRESSED : MADS_BUTTON_NOT_PRESSED;
+          } else if (!msg->extended && safety.landrover.landrover_hud_transport_valid && safety.landrover.landrover_defender_acc_linked) {
+            const bool previous_seen = safety.landrover.landrover_lkas_button_armed;
+            safety.landrover.landrover_lkas_button_received = safety_ts;
+            safety.landrover.landrover_lkas_button_on = on;
+            safety.landrover.landrover_lkas_button_armed = true;
+            // This is a latched OEM bit: either transition means a new button action.
+            // The first observation after startup/input loss only seeds the state.
+            if (previous_seen && (on != previous_on)) {
+              if (safety.landrover.landrover_defender_link_session) {
+                safety.landrover.landrover_defender_link_session = false;
+                mads_exit_controls(MADS_DISENGAGE_REASON_BUTTON);
+                safety.m_mads_state.controls_requested_lateral = false;
+              } else if (landrover_defender_link_request_valid()) {
+                safety.landrover.landrover_defender_link_session = true;
+                safety.m_mads_state.controls_requested_lateral = true;
+              } else {
+                // A button transition cannot authorize invalid linked inputs.
+              }
+            }
+          } else if (!msg->extended && safety.landrover.landrover_hud_transport_valid) {
+            safety.landrover.landrover_lkas_button_received = safety_ts;
+            safety.landrover.landrover_lkas_button_on = on && safety.landrover.landrover_lkas_button_armed;
+            if (!on) {
+              safety.landrover.landrover_defender_link_session = false;
+              if (safety.mads_button_press == MADS_BUTTON_PRESSED) {
+                mads_exit_controls(MADS_DISENGAGE_REASON_BUTTON);
+              }
+              safety.m_mads_state.controls_requested_lateral = false;
+              safety.landrover.landrover_lkas_button_armed = true;
+              safety.mads_button_press = MADS_BUTTON_NOT_PRESSED;
+            } else if (safety.landrover.landrover_lkas_button_armed) {
+              safety.mads_button_press = MADS_BUTTON_PRESSED;
+            } else {
+              // Require a fresh OFF-to-ON request after startup or input loss.
+            }
+          } else {
+            // Invalid or unavailable input cannot refresh the button.
+          }
+        }
+
       }
+
+    } else {
 
     }
-
-  } else {
-
+    landrover_defender_link_gate();
   }
-  landrover_defender_link_gate();
 }
 
 
 static bool landrover_tx_hook(const CANPacket_t *msg) {
-  if (safety.landrover.landrover_rr2017) {
-    return landrover_rr_tx_hook(msg);
-  }
   bool tx = true;
+  if (safety.landrover.landrover_rr2017) {
+    tx = landrover_rr_tx_hook(msg);
+  } else {
 
-  const AngleSteeringLimits LANDROVER_STEERING_LIMITS = {
-    .max_angle = FLEXRAY_MAX_ANGLE,  // angle * deg_to_can
-    .angle_deg_to_can = FLEXRAY_DEG_TO_CAN,
-    .frequency = 50U,
-    #if 0
-    .angle_rate_up_lookup = {
-      {0., 5., 25.},
-      {2.5, 1.5, 0.2}
-    },
-    .angle_rate_down_lookup = {
-      {0., 5., 25.},
-      {5., 2.0, 0.3}
-    },
-    #endif
-  };
+    const AngleSteeringLimits LANDROVER_STEERING_LIMITS = {
+      .max_angle = FLEXRAY_MAX_ANGLE,  // angle * deg_to_can
+      .angle_deg_to_can = FLEXRAY_DEG_TO_CAN,
+      .frequency = 50U,
+      #if 0
+      .angle_rate_up_lookup = {
+        {0., 5., 25.},
+        {2.5, 1.5, 0.2}
+      },
+      .angle_rate_down_lookup = {
+        {0., 5., 25.},
+        {5., 2.0, 0.3}
+      },
+      #endif
+    };
 
-  const AngleSteeringParams LANDROVER_STEERING_PARAMS = {
-    .slip_factor = -0.000580374383851451,  // calc_slip_factor(VM)
-    .steer_ratio = 19.,
-    .wheelbase = 3.022,
-  };
+    const AngleSteeringParams LANDROVER_STEERING_PARAMS = {
+      .slip_factor = -0.000580374383851451,  // calc_slip_factor(VM)
+      .steer_ratio = 19.,
+      .wheelbase = 3.022,
+    };
 
 
 
-  // TODO find long params
-  const LongitudinalLimits LANDROVER_LONG_LIMITS = {
-    .max_accel = 425,       // 2 m/s^2
-    .min_accel = 288,       // -3.48 m/s^2
-    .inactive_accel = 375,  // 0. m/s^2
-  };
+    // TODO find long params
+    const LongitudinalLimits LANDROVER_LONG_LIMITS = {
+      .max_accel = 425,       // 2 m/s^2
+      .min_accel = 288,       // -3.48 m/s^2
+      .inactive_accel = 375,  // 0. m/s^2
+    };
 
-  SAFETY_UNUSED(LANDROVER_LONG_LIMITS);
+    SAFETY_UNUSED(LANDROVER_LONG_LIMITS);
 
-  if ((msg->bus == 1U) && (msg->addr == 0x1F0U)) {
-    if (safety.landrover.landrover_cruise_hud_bench) {
-      landrover_check_input_timeouts(safety_ts);
-      landrover_defender_link_gate();
-    }
-    if (!safety.landrover.landrover_flexray_harness) {
-      tx = false;
-    } else {
-      unsigned int raw_angle_can = ((msg->data[3] & 0x3FU) << 8) | msg->data[4];
-      int desired_angle = (int)raw_angle_can - FLEXRAY_ANGLE_NEUTRAL;
-      bool steer_control_enabled = GET_BIT(msg, 31U) == 1;
-      if (steer_control_enabled) {
-        bool steering_input_valid = true;
-        if (safety.landrover.landrover_cruise_hud_bench) {
-          steering_input_valid = safety.landrover.landrover_hud_state != LANDROVER_HUD_UNKNOWN;
-          if (safety.landrover.landrover_defender_acc_linked) {
-            steering_input_valid = landrover_defender_steering_ready();
-          } else if (safety.m_mads_state.system_enabled) {
-            steering_input_valid = safety.landrover.landrover_hud_transport_valid && (safety.mads_button_press == MADS_BUTTON_PRESSED) && safety.controls_allowed_lateral;
-          }
-        }
+    if ((msg->bus == 1U) && (msg->addr == 0x1F0U)) {
+      if (safety.landrover.landrover_cruise_hud_bench) {
+        landrover_check_input_timeouts(safety_ts);
+        landrover_defender_link_gate();
+      }
+      if (!safety.landrover.landrover_flexray_harness) {
         tx = false;
-        if (steering_input_valid) {
-          tx = !steer_angle_cmd_checks_vm(desired_angle, true, LANDROVER_STEERING_LIMITS, LANDROVER_STEERING_PARAMS);
-        }
       } else {
-        // The FlexRay gateway receives a neutral request while LKAS is inactive.
-        // Prime the next active jerk check with the measured angle.
-        safety.desired_angle_last = safety_clamp_int(safety.angle_meas.values[0], -FLEXRAY_MAX_ANGLE, FLEXRAY_MAX_ANGLE);
-        tx = desired_angle == 0;
+        unsigned int raw_angle_can = ((msg->data[3] & 0x3FU) << 8) | msg->data[4];
+        int desired_angle = (int)raw_angle_can - FLEXRAY_ANGLE_NEUTRAL;
+        bool steer_control_enabled = GET_BIT(msg, 31U) == 1;
+        if (steer_control_enabled) {
+          bool steering_input_valid = true;
+          if (safety.landrover.landrover_cruise_hud_bench) {
+            steering_input_valid = safety.landrover.landrover_hud_state != LANDROVER_HUD_UNKNOWN;
+            if (safety.landrover.landrover_defender_acc_linked) {
+              steering_input_valid = landrover_defender_steering_ready();
+            } else if (safety.m_mads_state.system_enabled) {
+              steering_input_valid = safety.landrover.landrover_hud_transport_valid && (safety.mads_button_press == MADS_BUTTON_PRESSED) && safety.controls_allowed_lateral;
+            } else {
+              // Without MADS, retain the HUD validity gate.
+            }
+          }
+          tx = false;
+          if (steering_input_valid) {
+            tx = !steer_angle_cmd_checks_vm(desired_angle, true, LANDROVER_STEERING_LIMITS, LANDROVER_STEERING_PARAMS);
+          }
+        } else {
+          // The FlexRay gateway receives a neutral request while LKAS is inactive.
+          // Prime the next active jerk check with the measured angle.
+          safety.desired_angle_last = safety_clamp_int(safety.angle_meas.values[0], -FLEXRAY_MAX_ANGLE, FLEXRAY_MAX_ANGLE);
+          tx = desired_angle == 0;
+        }
       }
     }
   }
@@ -592,11 +606,12 @@ static bool landrover_tx_hook(const CANPacket_t *msg) {
 
 
 static safety_config landrover_init(uint16_t param) {
+  safety_config ret = {0};
   safety.landrover = (LandroverSafetyState){0};
   const uint16_t LANDROVER_PARAM_FLEXRAY_HARNESS = 1;
   const uint16_t LANDROVER_PARAM_CRUISE_HUD_BENCH = 2;
-  const uint16_t rr_param = 1U << 15;
-  const uint16_t rr_mads_param = rr_param | (1U << 14);
+  const uint16_t rr_param = (uint16_t)1U << 15;
+  const uint16_t rr_mads_param = rr_param | ((uint16_t)1U << 14);
 
   // CAN messages for RANGE ROVER 2017 camera
   static const CanMsg LANDROVER_TX_MSGS[] = {
@@ -633,58 +648,54 @@ static safety_config landrover_init(uint16_t param) {
   const uint16_t defender_linked_param = 1U | 2U | 4U;
   safety.landrover.landrover_defender_acc_linked = GET_FLAG(param, 4U);
   safety.landrover.landrover_defender_uem = !GET_FLAG(param, 8U);
-  if (GET_FLAG(param, 8U) && !safety.landrover.landrover_defender_acc_linked) {
-    return (safety_config){0};
-  }
-  if (safety.landrover.landrover_defender_acc_linked && (param != defender_linked_param) && (param != (defender_linked_param | 8U))) {
-    return (safety_config){0};
-  }
-  safety.landrover.landrover_flexray_harness = GET_FLAG(param, LANDROVER_PARAM_FLEXRAY_HARNESS);
-  safety.landrover.landrover_cruise_hud_bench = safety.landrover.landrover_flexray_harness && GET_FLAG(param, LANDROVER_PARAM_CRUISE_HUD_BENCH);
-  safety.landrover.landrover_hud_state = LANDROVER_HUD_UNKNOWN;
-  safety.landrover.landrover_hud_received = 0U;
-  safety.landrover.landrover_hud_counter = 0U;
-  safety.landrover.landrover_hud_counter_valid = false;
-  safety.landrover.landrover_hud_transport_valid = false;
-  safety.landrover.landrover_lkas_button_received = 0U;
-  landrover_reset_lkas_button();
+  const bool invalid_uem = GET_FLAG(param, 8U) && !safety.landrover.landrover_defender_acc_linked;
+  const bool invalid_linked = safety.landrover.landrover_defender_acc_linked &&
+                              (param != defender_linked_param) && (param != (defender_linked_param | 8U));
+  if (!invalid_uem && !invalid_linked) {
+    safety.landrover.landrover_flexray_harness = GET_FLAG(param, LANDROVER_PARAM_FLEXRAY_HARNESS);
+    safety.landrover.landrover_cruise_hud_bench = safety.landrover.landrover_flexray_harness && GET_FLAG(param, LANDROVER_PARAM_CRUISE_HUD_BENCH);
+    safety.landrover.landrover_hud_state = LANDROVER_HUD_UNKNOWN;
+    safety.landrover.landrover_hud_received = 0U;
+    safety.landrover.landrover_hud_counter = 0U;
+    safety.landrover.landrover_hud_counter_valid = false;
+    safety.landrover.landrover_hud_transport_valid = false;
+    safety.landrover.landrover_lkas_button_received = 0U;
+    landrover_reset_lkas_button();
 
-  safety.landrover.landrover_rr_mads = (param == rr_mads_param) || (param == (rr_mads_param | (1U << 11)));
-  safety.landrover.landrover_rr_disengage_on_gas = param == (rr_param | (1U << 12));
-  safety.landrover.landrover_rr_stock_heartbeat = safety.landrover.landrover_rr_disengage_on_gas || (param == (rr_param | (1U << 13)));
-  safety.landrover.landrover_rr2017 = (param == rr_param) || safety.landrover.landrover_rr_mads || safety.landrover.landrover_rr_stock_heartbeat;
-  safety.landrover.landrover_rr_host_engaged = false;
-  safety.landrover.landrover_rr_acc_off_seen = false;
-  safety.landrover.landrover_rr_heartbeat_seen = false;
-  safety.landrover.landrover_rr_acc_fresh_seen = false;
-  safety.landrover.landrover_rr_acc_off = false;
-  safety.landrover.landrover_rr_cancel_armed = false;
-  safety.landrover.landrover_rr_camera_seen = false;
-  safety.landrover.landrover_rr_camera_progress = false;
+    safety.landrover.landrover_rr_mads = (param == rr_mads_param) || (param == (rr_mads_param | ((uint16_t)1U << 11)));
+    safety.landrover.landrover_rr_disengage_on_gas = param == (rr_param | ((uint16_t)1U << 12));
+    safety.landrover.landrover_rr_stock_heartbeat = safety.landrover.landrover_rr_disengage_on_gas || (param == (rr_param | ((uint16_t)1U << 13)));
+    safety.landrover.landrover_rr2017 = (param == rr_param) || safety.landrover.landrover_rr_mads || safety.landrover.landrover_rr_stock_heartbeat;
+    safety.landrover.landrover_rr_host_engaged = false;
+    safety.landrover.landrover_rr_acc_off_seen = false;
+    safety.landrover.landrover_rr_heartbeat_seen = false;
+    safety.landrover.landrover_rr_acc_fresh_seen = false;
+    safety.landrover.landrover_rr_acc_off = false;
+    safety.landrover.landrover_rr_cancel_armed = false;
+    safety.landrover.landrover_rr_camera_seen = false;
+    safety.landrover.landrover_rr_camera_progress = false;
 
-  if (safety.landrover.landrover_rr2017) {
-    safety_config config = BUILD_SAFETY_CFG(landrover_rr_rx_checks, LANDROVER_TX_MSGS);
-    config.mads_button_only = safety.landrover.landrover_rr_mads && GET_FLAG(param, (1U << 11));
-    if (!safety.landrover.landrover_rr_mads) {
-      config.rx_checks_len -= 1;  // The final CANCEL check belongs to the RR MADS profile.
+    if (safety.landrover.landrover_rr2017) {
+      ret = BUILD_SAFETY_CFG(landrover_rr_rx_checks, LANDROVER_TX_MSGS);
+      ret.mads_button_only = safety.landrover.landrover_rr_mads && GET_FLAG(param, ((uint16_t)1U << 11));
+      if (!safety.landrover.landrover_rr_mads) {
+        ret.rx_checks_len -= 1;  // The final CANCEL check belongs to the RR MADS profile.
+      }
+      mads_set_alternative_experience(&safety_setup.alternative_experience);
+      if (safety.landrover.landrover_rr_mads) {
+        // Require a new host heartbeat after entering this safety profile.
+        safety.heartbeat_engaged_mads = false;
+        safety.heartbeat_engaged_mads_mismatches = 0U;
+      }
+    } else if (safety.landrover.landrover_flexray_harness) {
+      ret = BUILD_SAFETY_CFG(landrover_flexray_rx_checks, LANDROVER_FLEXRAY_TX_MSGS);
+      ret.mads_button_only = safety.landrover.landrover_cruise_hud_bench;
+      if (!safety.landrover.landrover_cruise_hud_bench) {
+        ret.rx_checks_len--;  // The final HUD check belongs only to the bench mode.
+      }
+    } else {
+      // No configured harness or RR profile: leave all message permissions empty.
     }
-    mads_set_alternative_experience(&safety_setup.alternative_experience);
-    if (safety.landrover.landrover_rr_mads) {
-      // Require a new host heartbeat after entering this safety profile.
-      safety.heartbeat_engaged_mads = false;
-      safety.heartbeat_engaged_mads_mismatches = 0U;
-    }
-    return config;
-  }
-  if (!safety.landrover.landrover_flexray_harness) {
-    return (safety_config){0};
-  }
-
-  safety_config ret;
-  ret = BUILD_SAFETY_CFG(landrover_flexray_rx_checks, LANDROVER_FLEXRAY_TX_MSGS);
-  ret.mads_button_only = safety.landrover.landrover_cruise_hud_bench;
-  if (!safety.landrover.landrover_cruise_hud_bench) {
-    ret.rx_checks_len--;  // The final HUD check belongs only to the bench mode.
   }
   return ret;
 }
