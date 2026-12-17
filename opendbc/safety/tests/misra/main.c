@@ -23,5 +23,7 @@ int main(void) {
   SAFETY_UNUSED(safety_param_sp);
   SAFETY_UNUSED(safety_mads_alternative_experience);
   SAFETY_UNUSED(safety_heartbeat_mads);
+  SAFETY_UNUSED(landrover_get_lateral_ready);
+  SAFETY_UNUSED(landrover_safety_heartbeat);
   return 0;
 }

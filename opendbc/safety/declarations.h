@@ -8,6 +8,12 @@
 #include "opendbc/safety/sunnypilot/mads_declarations.h"
 #include "opendbc/safety/modes/landrover_declarations.h"
 
+// Shared RX counter limit and internal entry points used by brand safety hooks.
+static const int MAX_WRONG_COUNTERS = 5;
+static void exit_controls(void);
+static bool safety_states_equal(void);
+static bool safety_redundancy_check(bool same);
+
 // from cereal.car.CarParams.SafetyModel
 #define SAFETY_SILENT 0U
 #define SAFETY_HONDA_NIDEC 1U

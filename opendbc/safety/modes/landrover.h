@@ -689,7 +689,7 @@ static safety_config landrover_init(uint16_t param) {
   return ret;
 }
 
-const safety_hooks landrover_hooks = {
+static const safety_hooks landrover_hooks = {
   .init = landrover_init,
   .rx = landrover_rx_hook,
   .tx = landrover_tx_hook,

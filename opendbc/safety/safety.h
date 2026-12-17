@@ -34,6 +34,7 @@
 #include "opendbc/safety/modes/psa.h"
 #include "opendbc/safety/modes/byd.h"
 #include "opendbc/safety/modes/hyundai_canfd.h"
+#include "opendbc/safety/modes/landrover.h"
 
 static bool GET_BIT(const CANPacket_t *msg, uint32_t b) {
   return ((msg->data[b / 8U] >> (b % 8U)) & 0x1U) != 0U;
@@ -66,14 +67,6 @@ static uint64_t GET_BYTES_64_LE(const CANPacket_t *msg, int start, int len) {
   }
   return ret;
 }
-
-static const int MAX_WRONG_COUNTERS = 5;
-
-static void exit_controls(void);
-static bool safety_states_equal(void);
-static bool safety_redundancy_check(bool same);
-
-#include "opendbc/safety/modes/landrover.h"
 
 // UM2331 CPU_SM_2 and RAM_SM_3: rx, tx, fwd and tick run on two copies of the state and config and compare the decisions, the tick also compares the copies
 SafetyCopy safety_a = {.setup = {.current_hooks = &nooutput_hooks}};
