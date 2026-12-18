@@ -1,14 +1,19 @@
 # Defender direct-JTAG firmware assets
 
 The supplied Defender firmware is included as `defender.bin` with a schema-2
-`manifest.json`: version 2.0.0/build 2, 1,541,500 bytes, offset 0 and erase end
+`manifest.json`: version 2.0.0/build 3, 1,542,508 bytes, offset 0 and erase end
 0x180000. The expected full-image SHA-256 is
-`ddbd005e4d6b08360d9a99b6dc00e8ea9dfd916d3d563b8592351a46a7f1aa7f`.
-Build 2 preserves the build 1 H/display-unit pairing in CAN1 0x1FB format 1.
-It includes the delivered internal timing/DRC cleanup and reports identity
-`2F 02 00 00 02 00 00 00`; external board I/O remains unvalidated.
+`6f9101d75a3f4114589ba00635d2236555443a3233709138882b49fa370ce49b`.
+Build 3 preserves the H/display-unit pairing in CAN1 0x1FB format 1. It
+invalidates expired HUD commands after the existing nominal 200 ms watchdog
+and returns CAN-origin lane overrides to the original data. Fresh standby HUD,
+first recovery and in-progress payload/CRC completion are preserved. It reports
+identity `2F 02 00 00 03 00 00 00`; external board I/O remains unvalidated.
+Source commit: `fe1d12378831a1622be7ae8d77bf904e0d5d10bd` (local to the FPGA
+build owner, not published). The shared build3 delivery provides the image and
+provenance; its manual build number is not a source or binary attestation.
 The compatible host and actual Panda firmware must be installed first. The
-earlier build 0 and build 1 images are preserved in the shared firmware delivery for recovery.
+earlier build 0, build 1 and build 2 images are preserved in the shared firmware delivery for recovery.
 Local integration checks and actual C3 programming/hardware validation are
 recorded separately; the image is not evidence of a tested vehicle setup.
 
