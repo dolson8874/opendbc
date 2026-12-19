@@ -3,14 +3,14 @@ import pytest
 
 from opendbc.car.landrover.values import LandroverFlags
 from opendbc.safety import ALTERNATIVE_EXPERIENCE as AE
-from opendbc.safety.tests.test_landrover_acc_linked import linked, arm, ON, BRAKE  # noqa: F401
+from opendbc.safety.tests.test_landrover_acc_linked import linked as linked, arm, ON, BRAKE
 from opendbc.safety.tests.test_landrover_cruise_hud import feed, hud
 
 
 @pytest.mark.parametrize('flags', (0x50, 0xB0))
 @pytest.mark.parametrize('mode', (0, 1, 2))
 @pytest.mark.parametrize('uem', (False, True))
-def test_hold_retains_session_but_honors_brake_and_explicit_button_off(linked, flags, mode, uem):
+def test_override_and_gray_hold_honor_brake_and_explicit_button_off(linked, flags, mode, uem):
   interface, safety = linked
   alt = AE.ENABLE_MADS | (AE.MADS_PAUSE_LATERAL_ON_BRAKE if mode == 1 else
                          AE.MADS_DISENGAGE_LATERAL_ON_BRAKE if mode == 2 else 0)
@@ -30,26 +30,32 @@ def test_hold_retains_session_but_honors_brake_and_explicit_button_off(linked, f
     feed(linked, 10_001, 0x24, 0, ON)
     feed(linked, 50_001, 0x1FB, 1, hud(1, 0x30, 3))
   feed(linked, 60_001, 0x1FB, 1, hud(2, flags, 6))
-  assert interface.CS.cruise_hud.lateral_hold
-  assert not interface.CS.out.cruiseState.enabled
+  assert interface.CS.cruise_hud.lateral_hold == (flags == 0x50)
+  assert interface.CS.out.cruiseState.enabled == (flags == 0xB0)
   assert safety.get_controls_allowed_lateral()
-  assert not safety.get_controls_allowed()  # No ACC permission is inferred.
+  assert bool(safety.get_controls_allowed()) == (flags == 0xB0)
   feed(linked, 70_001, 0x84, 0, BRAKE)
   assert bool(safety.get_controls_allowed_lateral()) == (mode == 0)
   feed(linked, 80_001, 0x84, 0, bytes(8))
   assert bool(safety.get_controls_allowed_lateral()) == (mode != 2)
-  feed(linked, 90_001, 0x24, 0, bytes(8))
+  if flags == 0xB0 and mode == 2:
+    # Braking already disabled steering. A valid button toggle in active ACC
+    # now enables it; toggle once more to exercise an actual explicit OFF.
+    feed(linked, 85_001, 0x24, 0, bytes(8))
+    assert safety.get_controls_allowed_lateral()
+    feed(linked, 90_001, 0x24, 0, ON)
+  else:
+    feed(linked, 90_001, 0x24, 0, bytes(8))
   assert not safety.get_controls_allowed_lateral()
-  feed(linked, 100_001, 0x24, 0, ON)
-  assert not safety.get_controls_allowed_lateral()  # HOLD cannot start a new session.
   feed(linked, 110_001, 0x1FB, 1, hud(3, 0x30, 3))
-  assert not safety.get_controls_allowed_lateral()  # Nor can recovery already ON.
+  assert not safety.get_controls_allowed_lateral()  # Normal return cannot undo explicit OFF.
 
 
 @pytest.mark.parametrize('flags', (0x50, 0xB0))
-def test_first_hold_and_recovery_on_do_not_create_a_request(linked, flags):
+def test_startup_hold_or_override_and_recovery_on_do_not_create_a_request(linked, flags):
   feed(linked, 1, 0x1FB, 1, hud(0, flags, 6))
-  feed(linked, 5_001, 0x24, 0, bytes(8))
+  # The first button observation is initialization, not an explicit toggle.
+  feed(linked, 5_001, 0x24, 0, ON)
   feed(linked, 10_001, 0x24, 0, ON)
   feed(linked, 50_001, 0x1FB, 1, hud(1, 0x30, 3))
   assert not linked[1].get_controls_allowed_lateral()

@@ -129,11 +129,11 @@ class CruiseHud:
     green = self.signals["GREEN"].get_raw_value(data)
     gray = self.signals["GRAY"].get_raw_value(data)
     mode = self.signals["MODE_RAW"].get_raw_value(data)
-    # Observed acceleration/transition combinations are not evidence of ACC
-    # activation. Only an existing, separately authorized lateral session may
-    # be retained by safety; no OEM override meaning is inferred here.
-    self.lateral_hold = (on, off, green, gray, mode) in ((1, 1, 1, 0, 6), (1, 0, 0, 1, 6))
-    if (on, off, green, gray, mode) == (1, 0, 1, 0, 3):
+    # The observed green override report belongs to the same active ACC
+    # session as normal green. Returning from override is not a new enable.
+    # Gray mode 6 can retain only a separately authorized lateral session.
+    self.lateral_hold = (on, off, green, gray, mode) == (1, 0, 0, 1, 6)
+    if (on, off, green, gray, mode) in ((1, 0, 1, 0, 3), (1, 1, 1, 0, 6)):
       self.active = True
     elif (on, off, green, gray, mode) in ((0, 1, 0, 0, 0), (0, 1, 0, 1, 0), (0, 1, 0, 1, 6)):
       # Off+Gray mode 0 precedes the first SET; mode 6 follows cancellation.

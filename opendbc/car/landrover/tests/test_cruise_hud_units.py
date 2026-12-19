@@ -145,12 +145,12 @@ def test_unit_decoder_uses_dbc_signal_position_and_address(tmp_path):
 
 @pytest.mark.parametrize('flags', range(0, 256, 16))
 @pytest.mark.parametrize('mode', range(8))
-def test_lateral_hold_is_exact_and_never_claims_acc_activation(flags, mode):
+def test_active_override_and_gray_hold_require_exact_known_combinations(flags, mode):
   state = CruiseHud(DBC)
   state.receive(report(flags=flags, mode=mode), START)
   assert state.transport_valid
-  assert state.lateral_hold == ((flags, mode) in ((0x50, 6), (0xB0, 6)))
-  expected_active = (True if (flags, mode) == (0x30, 3) else
+  assert state.lateral_hold == ((flags, mode) == (0x50, 6))
+  expected_active = (True if (flags, mode) in ((0x30, 3), (0xB0, 6)) else
                      False if (flags, mode) in ((0x80, 0), (0xC0, 0), (0xC0, 6)) else None)
   assert state.active is expected_active
   if state.lateral_hold:

@@ -382,7 +382,9 @@ static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
       safety.landrover.landrover_hud_received = now;
       const uint8_t flags = msg->data[1] & 0xF0U;
       const uint8_t mode = msg->data[2] & 7U;
-      if ((flags == 0x30U) && (mode == 3U)) {
+      // Normal green and the observed green driver override are one active
+      // ACC session. Switching between them must not create another request.
+      if (((flags == 0x30U) && (mode == 3U)) || ((flags == 0xB0U) && (mode == 6U))) {
         if ((safety.landrover.landrover_hud_state == LANDROVER_HUD_UNKNOWN) || (safety.landrover.landrover_hud_state == LANDROVER_HUD_LATERAL_HOLD)) {
           // Recovery already in ON is not evidence of a new enable edge.
           safety.cruise_engaged_prev = true;
@@ -399,9 +401,9 @@ static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
         // Known inactive cruise leaves the independent LKAS button state intact.
         safety.landrover.landrover_hud_state = LANDROVER_HUD_OFF;
         pcm_cruise_check(false);
-      } else if (safety.landrover.landrover_defender_acc_linked && ((flags == 0xB0U) || (flags == 0x50U)) && (mode == 6U)) {
-        // 001c acceleration/transition reports: retain only the existing
-        // lateral session. Never infer ACC activation or a new driver request.
+      } else if (safety.landrover.landrover_defender_acc_linked && (flags == 0x50U) && (mode == 6U)) {
+        // Gray transition reports retain only an existing lateral session;
+        // they do not establish ACC activation or a new driver request.
         // CRC/counter/freshness, brake mode and explicit button OFF still gate it.
         safety.landrover.landrover_hud_state = LANDROVER_HUD_LATERAL_HOLD;
         pcm_cruise_check(false);
