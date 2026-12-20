@@ -30,6 +30,7 @@ class RadarLayout:
                                "RadarHeader_192", "RadarHeader_194", "RadarHeader_195"))
     self.scan_header = self.header_order[0]
     self.publication_tail = dbc.name_to_msg["RadarHeader_196"].address
+    self.alignment_headers = tuple(dbc.name_to_msg[name].address for name in ("RadarHeader_191", "RadarHeader_194"))
     self.slots = tuple(
       tuple(dbc.name_to_msg[f"RadarSlot_{slot:02d}_M{member}"].address for member in range(6))
       for slot in range(RADAR_SLOT_COUNT)
@@ -40,6 +41,11 @@ class RadarLayout:
 
   def publication_counter(self, payloads: dict[int, bytes]) -> int:
     return self._raw(payloads, self.publication_tail, "PUBLICATION_COUNTER_U8_RAW")
+
+  def alignment_raw(self, payloads: dict[int, bytes]) -> tuple[int, int]:
+    """Observed CCM-related codes; these are not calibrated angle signals."""
+    return tuple(self._raw(payloads, address, signal) for address, signal in zip(
+      self.alignment_headers, ("ALIGNMENT_Y_RAW", "ALIGNMENT_V_RAW"), strict=True))
 
   def slot_index(self, payloads: dict[int, bytes], slot: int) -> int:
     return self._raw(payloads, self.slots[slot][4], "SLOT_INDEX_RAW")

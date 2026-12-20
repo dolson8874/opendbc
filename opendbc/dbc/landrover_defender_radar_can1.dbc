@@ -19,6 +19,7 @@ BO_ 400 RadarHeader_190: 8 Radar
  SG_ NONZERO_SLOT_INDEX_COUNT_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 401 RadarHeader_191: 8 Radar
+ SG_ ALIGNMENT_Y_RAW : 35|18@1+ (1,0) [0|262143] "raw" Observer
  SG_ BIT61_UNKNOWN_RAW : 61|1@1+ (1,0) [0|1] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
@@ -56,6 +57,7 @@ BO_ 403 RadarHeader_193: 8 Radar
  SG_ BYTE_7_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
 
 BO_ 404 RadarHeader_194: 8 Radar
+ SG_ ALIGNMENT_V_RAW : 7|25@1+ (1,0) [0|33554431] "raw" Observer
  SG_ COUNTER_LOW4_RAW : 0|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE0_HIGH4_RAW : 4|4@1+ (1,0) [0|15] "raw" Observer
  SG_ BYTE_1_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
@@ -4225,3 +4227,6 @@ CM_ SG_ 1141 INTERNAL_CRC16_RAW "Observed internal CRC16. Additional validation 
 CM_ "PATTERN raw fields preserve observed display reinitialization comparisons. Additional validation required.";
 
 CM_ "F/Q/R semantics and range, speed and lateral geometry require additional validation.";
+
+CM_ SG_ 401 ALIGNMENT_Y_RAW "Observed CCM horizontal alignment-related raw code; further validation required.";
+CM_ SG_ 404 ALIGNMENT_V_RAW "Observed CCM vertical alignment-related raw code; further validation required.";
