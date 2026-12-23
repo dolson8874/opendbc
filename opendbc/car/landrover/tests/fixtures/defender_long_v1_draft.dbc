@@ -1,0 +1,38 @@
+VERSION "Draft revision 0.3 section 9/22; PC fixtures only; no operational profiles"
+
+NS_ :
+BS_:
+BU_: HOST_FIXTURE FPGA_FIXTURE
+
+BO_ 497 DRAFT_LONG_REQUEST: 8 HOST_FIXTURE
+ SG_ PROTOCOL_VERSION : 6|2@1+ (1,0) [0|3] "" FPGA_FIXTURE
+ SG_ REQUEST_KIND : 4|2@1+ (1,0) [0|3] "" FPGA_FIXTURE
+ SG_ REQUEST_SEQ : 0|4@1+ (1,0) [0|15] "" FPGA_FIXTURE
+ SG_ SESSION_ID : 8|32@1+ (1,0) [0|4294967295] "" FPGA_FIXTURE
+ SG_ ACCEL_REQUEST_MPS2 : 40|16@1- (0.001,0) [-32.768|32.767] "m/s2" FPGA_FIXTURE
+ SG_ FRAME_CRC : 56|8@1+ (1,0) [0|255] "" FPGA_FIXTURE
+
+CM_ BO_ 497 "TEST ONLY. Not installed in the operational DBC registry or any CAN sender. Representation bounds are not vehicle limits. SESSION/STATUS wire and OEM profile remain unresolved.";
+
+BO_ 499 DRAFT_LONG_STATUS: 8 FPGA_FIXTURE
+ SG_ PROTOCOL_VERSION : 6|2@1+ (1,0) [0|3] "" HOST_FIXTURE
+ SG_ STATUS_STATE : 4|2@1+ (1,0) [0|3] "" HOST_FIXTURE
+ SG_ SESSION_SEQ_REF : 0|4@1+ (1,0) [0|15] "" HOST_FIXTURE
+ SG_ SESSION_ID : 8|32@1+ (1,0) [0|4294967295] "" HOST_FIXTURE
+ SG_ SUPPORTED_PROFILE_ID : 40|8@1+ (1,0) [0|255] "" HOST_FIXTURE
+ SG_ STATUS_REASON_RAW : 48|7@1+ (1,0) [0|127] "" HOST_FIXTURE
+ SG_ EXTERNAL_SELECTED : 55|1@1+ (1,0) [0|1] "" HOST_FIXTURE
+ SG_ FRAME_CRC : 56|8@1+ (1,0) [0|255] "" HOST_FIXTURE
+
+CM_ BO_ 499 "TEST ONLY. Candidate namespace from draft sections 10/14/16/22, not an operational message registration. All profile/reason values are structurally representable, with no invented reason meaning or supported operational profile. Reported selected is not proof of ECU acceptance or output retirement.";
+
+BO_ 498 DRAFT_LONG_SESSION: 8 HOST_FIXTURE
+ SG_ PROTOCOL_VERSION : 6|2@1+ (1,0) [0|3] "" FPGA_FIXTURE
+ SG_ SESSION_OPCODE : 4|2@1+ (1,0) [0|3] "" FPGA_FIXTURE
+ SG_ BASELINE_SEQ : 0|4@1+ (1,0) [0|15] "" FPGA_FIXTURE
+ SG_ SESSION_ID : 8|32@1+ (1,0) [0|4294967295] "" FPGA_FIXTURE
+ SG_ REQUESTED_PROFILE_ID : 40|8@1+ (1,0) [0|255] "" FPGA_FIXTURE
+ SG_ RESERVED_ZERO : 48|8@1+ (1,0) [0|255] "" FPGA_FIXTURE
+ SG_ FRAME_CRC : 56|8@1+ (1,0) [0|255] "" FPGA_FIXTURE
+
+CM_ BO_ 498 "TEST ONLY. Structural session envelope, not a sender or session owner. PROBE alone permits SID zero. Profile zero remains structurally representable and operationally unsupported. OPEN is not permission, and this codec does not prove a reset barrier or driver request.";
