@@ -8,12 +8,12 @@ from opendbc.car.landrover.firmware_bundle import ASSET_NAMES, BUNDLE_DIR, SECTO
 
 
 class TestFirmwareBundle(unittest.TestCase):
-  def test_delivered_build4_and_rollback_build3_assets_match_release_metadata(self):
-    releases = ((BUNDLE_DIR, 4, 1544652, 'de665b3deb042319d9afe3f979a85525ba993881',
-                 '7100a6393fa743abf63416b824dcd3b431a0890a5ecec6c13117db071dd8395c'),
+  def test_delivered_build5_and_rollback_build3_assets_match_release_metadata(self):
+    releases = ((BUNDLE_DIR, 5, 1456984, 'faf833239bc8382bdade462ec0ba7224f360a521',
+                 '93b2b6c2445df69e11a719d0d8100893a82e2a108ad1a9fe3185f621300b645d', 0x170000),
                 (BUNDLE_DIR / 'build3', 3, 1542508, 'fe1d12378831a1622be7ae8d77bf904e0d5d10bd',
-                 '6f9101d75a3f4114589ba00635d2236555443a3233709138882b49fa370ce49b'))
-    for directory, build, size, commit, fingerprint in releases:
+                 '6f9101d75a3f4114589ba00635d2236555443a3233709138882b49fa370ce49b', 0x180000))
+    for directory, build, size, commit, fingerprint, end in releases:
       with self.subTest(build=build):
         assets = verify_bundle(directory, fingerprint)
         release = bundle_manifest(assets)
@@ -22,8 +22,8 @@ class TestFirmwareBundle(unittest.TestCase):
         self.assertEqual(len(assets[1]), size)
         self.assertEqual(release['source_commit'], commit)
         self.assertEqual(release['image_sha256'], fingerprint)
-        self.assertEqual(release['write_region'], [0, 0x180000])
-        self.assertEqual((size + SECTOR_BYTES - 1) // SECTOR_BYTES * SECTOR_BYTES, 0x180000)
+        self.assertEqual(release['write_region'], [0, end])
+        self.assertEqual((size + SECTOR_BYTES - 1) // SECTOR_BYTES * SECTOR_BYTES, end)
         self.assertEqual((release['fpga_part'], release['flash_part'], release['boot_interface']),
                          ('xa7s50csga324-1Q', 'MT25QL128', 'SPIx4'))
 
