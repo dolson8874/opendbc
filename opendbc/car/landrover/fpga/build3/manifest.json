@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "platform": "LANDROVER_DEFENDER_2023",
+  "image_type": "jtag-flash-bin",
+  "board_model": "flexrayGateway",
+  "board_revision": null,
+  "fpga_part": "xa7s50csga324-1Q",
+  "flash_layout": "mt25ql128-single-image-zero-v1",
+  "protocol_version": 1,
+  "firmware_version": "2.0.0",
+  "build_id": 3,
+  "source_commit": "fe1d12378831a1622be7ae8d77bf904e0d5d10bd",
+  "image_bytes": 1542508,
+  "image_sha256": "6f9101d75a3f4114589ba00635d2236555443a3233709138882b49fa370ce49b",
+  "image_offset": 0,
+  "flash_bytes": 16777216,
+  "erase_sector_bytes": 65536,
+  "flash_part": "MT25QL128",
+  "boot_interface": "SPIx4",
+  "write_region": [
+    0,
+    1572864
+  ],
+  "programmer_profile": "flexrayGateway-xa7s50-mt25ql128-v1",
+  "validation_status": "host-software-validated-device-validation-pending",
+  "board_revision_note": "PCB revision not supplied; runtime probes check configured FPGA IDCODE and flash JEDEC, not PCB authenticity."
+}

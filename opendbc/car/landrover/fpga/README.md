@@ -1,21 +1,28 @@
 # Defender direct-JTAG firmware assets
 
-The supplied Defender firmware is included as `defender.bin` with a schema-2
-`manifest.json`: version 2.0.0/build 3, 1,542,508 bytes, offset 0 and erase end
-0x180000. The expected full-image SHA-256 is
-`6f9101d75a3f4114589ba00635d2236555443a3233709138882b49fa370ce49b`.
-Build 3 preserves the H/display-unit pairing in CAN1 0x1FB format 1. It
-invalidates expired HUD commands after the existing nominal 200 ms watchdog
-and returns CAN-origin lane overrides to the original data. Fresh standby HUD,
-first recovery and in-progress payload/CRC completion are preserved. It reports
-identity `2F 02 00 00 03 00 00 00`; external board I/O remains unvalidated.
-Source commit: `fe1d12378831a1622be7ae8d77bf904e0d5d10bd` (local to the FPGA
-build owner, not published). The shared build3 delivery provides the image and
-provenance; its manual build number is not a source or binary attestation.
-The compatible host and actual Panda firmware must be installed first. The
-earlier build 0, build 1 and build 2 images are preserved in the shared firmware delivery for recovery.
-Local integration checks and actual C3 programming/hardware validation are
-recorded separately; the image is not evidence of a tested vehicle setup.
+The default `defender.bin` and schema-2 `manifest.json` contain version
+2.0.0/build 4 (P6_ALIGN7_C1): 1,544,652 bytes, offset 0, erase end 0x180000.
+SHA-256: `7100a6393fa743abf63416b824dcd3b431a0890a5ecec6c13117db071dd8395c`.
+Source: `de665b3deb042319d9afe3f979a85525ba993881` (FPGA owner's local source,
+not published). Build 4 aligns the existing class0 C=1 p6 selection condition
+with p7. It preserves C=0, CAN/SPI formats, source4/5/6, periods, relay and
+existing HUD command expiry. Its identity is `2F 02 00 00 04 00 00 00`.
+
+The `build3/` directory preserves the previous BIN and manifest byte for byte:
+2.0.0/build 3, 1,542,508 bytes, SHA-256
+`6f9101d75a3f4114589ba00635d2236555443a3233709138882b49fa370ce49b`,
+source `fe1d12378831a1622be7ae8d77bf904e0d5d10bd`. Its identity is
+`2F 02 00 00 03 00 00 00`. Select build 3 explicitly in the Defender updater
+to restore it; this erases and rewrites the single-image flash. There is no
+automatic rollback or second boot slot. Older build0/1/2 deliveries remain in
+the shared firmware archive, outside the two approved runtime choices.
+
+Both releases target XA7S50/MT25QL128, compressed SPIx4 boot, and the same
+0..0x180000 exclusive erase region. The app pins each choice independently
+in its Land Rover `fpga/releases.py`; it never trusts only the manifest's hash.
+CAN firmware identity is a board report, not cryptographic attestation or proof
+that the binary matches the cited source. Actual programming, ECU behavior
+and vehicle validation remain separate from host and FPGA build checks.
 
 The host uses SHA-256 integrity verification without release signatures, as
 requested on 2026-12-10. No public key, private key or signature is needed.
