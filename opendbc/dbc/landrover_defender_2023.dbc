@@ -176,6 +176,8 @@ BO_ 496 LKAS_OP_TO_FLEXRAY: 8 comma
 BO_ 505 HUD_OP_TO_FLEXRAY: 8 comma
  SG_ Lkas_checksum : 7|8@0+ (1,0) [0|255] "" XXX
  SG_ counter : 15|8@0+ (1,0) [0|255] "" XXX
+ SG_ WARNING_TEST_COMMAND : 23|8@0+ (1,0) [0|255] "" XXX
+ SG_ WARNING_TEST_REQUEST : 39|8@0+ (1,0) [0|255] "" XXX
  SG_ EnAngle : 31|1@0+ (1,0) [0|1] "" XXX
  SG_ lane_left : 50|3@0+ (1,0) [0|7] "" XXX
  SG_ lane_right : 51|3@1+ (1,0) [0|7] "" XXX
@@ -238,3 +240,24 @@ VAL_ 655 FrontLeftDoor_Driver 0 "opened" 1 "closed";
 CM_ SG_ 258 CruiseOn "Not equivalent to the CAN1 cruise HUD state. Additional validation required.";
 
 CM_ SG_ 397 GEAR_CODE_CANDIDATE_RAW "Additional validation required.";
+
+VAL_ 505 WARNING_TEST_COMMAND 0 "LEGACY_IDLE_CANCEL" 16 "FORMAT1_CANCEL" 17 "FORMAT1_HANDS_WARNING_TEST";
+CM_ SG_ 505 WARNING_TEST_COMMAND "Requires explicitly supported FPGA firmware. Existing build3/5 do not support this test.";
+CM_ SG_ 505 WARNING_TEST_REQUEST "One-shot menu request number, distinct from the periodic transmission counter. Additional validation required.";
+
+BO_ 49 OEM_STEERING_WARNING_FLEXRAY: 31 XXX
+ SG_ HEADER_FLAGS_RAW : 7|8@0+ (1,0) [0|31] "raw" XXX
+ SG_ HEADER_NFI_RAW : 2|1@1+ (1,0) [0|1] "raw" XXX
+ SG_ CYCLE_COUNTER_RAW : 15|8@0+ (1,0) [0|63] "raw" XXX
+ SG_ CYCLE_MOD8 M : 8|3@1+ (1,0) [0|7] "raw" XXX
+ SG_ DRIVER_HANDLE_WARNING_REQUEST_RAW m1 : 70|1@0+ (1,0) [0|1] "raw" XXX
+ SG_ WARNING_C2_M94_RAW m2 : 94|1@0+ (1,0) [0|1] "raw" XXX
+ SG_ WARNING_C2_M95_RAW m2 : 95|1@0+ (1,0) [0|1] "raw" XXX
+ SG_ WARNING_C2_M97_RAW m2 : 97|1@0+ (1,0) [0|1] "raw" XXX
+ SG_ FRAME_CRC24_RAW : 231|24@0+ (1,0) [0|16777215] "raw" XXX
+
+CM_ BO_ 49 "Read-only FlexRay source6 observation: original ID0x31, flags/cycle/payload/CRC envelope. Not a physical CAN0/1 receive requirement. Multiplexed fields require explicit cycle validity in the host reader. Additional validation is required.";
+CM_ SG_ 49 DRIVER_HANDLE_WARNING_REQUEST_RAW "OEM steering warning request candidate. Does not establish physical hand contact, steering intervention or a steering fault. Additional validation is required.";
+CM_ SG_ 49 WARNING_C2_M94_RAW "Correlated warning-state candidate; audible request and stage meaning are unconfirmed. Additional validation is required.";
+CM_ SG_ 49 WARNING_C2_M95_RAW "Correlated warning-state candidate. Additional validation is required.";
+CM_ SG_ 49 WARNING_C2_M97_RAW "Correlated warning-state candidate. Additional validation is required.";

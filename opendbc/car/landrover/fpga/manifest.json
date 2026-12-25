@@ -8,10 +8,10 @@
   "flash_layout": "mt25ql128-single-image-zero-v1",
   "protocol_version": 1,
   "firmware_version": "2.0.0",
-  "build_id": 5,
-  "source_commit": "faf833239bc8382bdade462ec0ba7224f360a521",
-  "image_bytes": 1456984,
-  "image_sha256": "93b2b6c2445df69e11a719d0d8100893a82e2a108ad1a9fe3185f621300b645d",
+  "build_id": 6,
+  "source_commit": "27b2d23e017c3d4d175a5578bd6331f9b8cf3dd0",
+  "image_bytes": 1460968,
+  "image_sha256": "1f9c119464004828460cd3b141cb38f7d6ece7a4f27140709ae63287f688c370",
   "image_offset": 0,
   "flash_bytes": 16777216,
   "erase_sector_bytes": 65536,
@@ -21,7 +21,7 @@
     0,
     1507328
   ],
-  "programmer_profile": "flexrayGateway-xa7s50-mt25ql128-build5-v1",
+  "programmer_profile": "flexrayGateway-xa7s50-mt25ql128-build6-v1",
   "validation_status": "host-software-validated-device-validation-pending",
   "board_revision_note": "PCB revision not supplied; runtime probes check configured FPGA IDCODE and flash JEDEC, not PCB authenticity."
 }

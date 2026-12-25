@@ -1,6 +1,6 @@
 from opendbc.can.packer import CANPacker
 from opendbc.car.can_definitions import CanData
-from opendbc.car import Bus
+from opendbc.car import Bus, structs
 from opendbc.car.lateral import apply_steer_angle_limits_vm, apply_driver_steer_torque_limits
 from opendbc.car.interfaces import CarControllerBase
 from opendbc.car.landrover.landrovercan import create_lkas_command_defender, create_hud_command_defender, create_rr_lkas_command, create_lkas_hud
@@ -95,9 +95,16 @@ class CarController(CarControllerBase, MadsCarController):
     self.rr_last_tx_data = None
     self.rr_last_tx_ns = 0
     self.rr_tx_accepted = False
+    self.warning_test = None
+    self.warning_test_until = 0
 
     # Vehicle model used for lateral limiting
     self.VM = VehicleModel(CP)
+
+  def set_warning_test(self, command, now_ns):
+    from opendbc.car.landrover.oem_warning_test import WarningTestCommand
+    self.warning_test = command if isinstance(command, WarningTestCommand) else None
+    self.warning_test_until = now_ns + 100_000_000
 
   def update_rr_tx_feedback(self, can_packets):
     # pandad tags successful bus-0 TX with 128 and safety rejections with 192.
@@ -223,13 +230,18 @@ class CarController(CarControllerBase, MadsCarController):
       if self.frame % 4 == 0:
         # HUD control
         left_lane, right_lane = process_hud(main_on, lat_active, CS.out.leftBlindspot, CS.out.rightBlindspot, hud_control)
+        warning_test = self.warning_test if (0 <= now_nanos < self.warning_test_until and
+          CS.out.canValid and CS.out.standstill and abs(CS.out.vEgo) <= .05 and
+          CS.out.gearShifter == structs.CarState.GearShifter.park and
+          not (CS.out.cruiseState.enabled or CC.enabled or CC.latActive or CC.longActive)) else None
         # HUD msg
         can_sends.append(
             create_hud_command_defender(
             self.packer,
             main_on, lat_active,
             self.frame % 255,
-            left_lane, right_lane))
+            left_lane, right_lane,
+            warning_test=warning_test, warning_test_supported=warning_test is not None))
 
     new_actuators = actuators.as_builder()
     new_actuators.steeringAngleDeg = self.apply_angle_last

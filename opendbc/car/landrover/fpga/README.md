@@ -1,34 +1,21 @@
 # Defender direct-JTAG firmware assets
 
 The default `defender.bin` and schema-2 `manifest.json` contain version
-2.0.0/build 5: 1,456,984 bytes, offset 0, exclusive erase end 0x170000.
-SHA-256: `93b2b6c2445df69e11a719d0d8100893a82e2a108ad1a9fe3185f621300b645d`.
-Source: `faf833239bc8382bdade462ec0ba7224f360a521` (FPGA owner's local source,
-not published). Build 5 uses CRC-qualified receive banks and banked logging
-copies while retaining existing steering/HUD/relay, source4/5/6 and CAN/SPI
-formats. Logging startup/cross-source interleaving can differ. Its identity is
-`2F 02 00 00 05 00 00 00`. The new longitudinal request observation does not
-enable operational acceleration/braking control.
+2.0.0/build 6: 1,460,968 bytes, offset 0, exclusive erase end 0x170000.
+SHA-256: `1f9c119464004828460cd3b141cb38f7d6ece7a4f27140709ae63287f688c370`.
+Source: `27b2d23e017c3d4d175a5578bd6331f9b8cf3dd0` (FPGA owner's local-only source).
+Identity: `2F 02 00 00 06 00 00 00`. This adds the bounded CAN1 HUD warning test
+while retaining steering, ACC, source4/5/6 logging and existing wire formats.
 
-The `build3/` directory preserves the previous BIN and manifest byte for byte:
-2.0.0/build 3, 1,542,508 bytes, SHA-256
-`6f9101d75a3f4114589ba00635d2236555443a3233709138882b49fa370ce49b`,
-source `fe1d12378831a1622be7ae8d77bf904e0d5d10bd`. Its identity is
-`2F 02 00 00 03 00 00 00`. Select build 3 explicitly in the Defender updater
-to restore it; this erases and rewrites the single-image flash. There is no
-automatic rollback or second boot slot. Build4 is replaced in the runtime
-choices; previous images remain in source history/shared release archives.
-
-Both releases target XA7S50/MT25QL128 and compressed SPIx4 boot. Each has an
-independently approved host profile and erase region: build5 uses
-`flexrayGateway-xa7s50-mt25ql128-build5-v1` / 0..0x170000; build3 retains
-`flexrayGateway-xa7s50-mt25ql128-v1` / 0..0x180000 (exclusive ends).
-The app pins each choice independently in its Land Rover `fpga/releases.py`;
-it never trusts only the manifest's hash. Existing saved build4 choices resolve
-to build5; saved build3 choices remain unchanged. Choosing a file never starts
-programming. CAN identity is a board report, not cryptographic attestation or
-proof that the binary matches the cited source. Actual programming, boot and
-vehicle validation remain separate from host and FPGA build checks.
+The `build5/` directory preserves the previous image/manifest byte for byte:
+1,456,984 bytes, SHA-256 `93b2b6c2445df69e11a719d0d8100893a82e2a108ad1a9fe3185f621300b645d`,
+source `faf833239bc8382bdade462ec0ba7224f360a521`. Build5 does not support the warning test.
+The runtime choices are build6 update / build5 restore; build3 is retired.
+Both exact host profiles use erase end 0x170000, with independently pinned metadata.
+Explicit restoration is a full single-image rewrite, never automatic rollback.
+Old build4/build5 update selections resolve to build6; old build3 restoration
+resolves to build5. New build5 restoration uses a distinct saved choice.
+Identity is a board report, not cryptographic source/bitstream attestation.
 
 The host uses SHA-256 integrity verification without release signatures, as
 requested on 2026-12-10. No public key, private key or signature is needed.

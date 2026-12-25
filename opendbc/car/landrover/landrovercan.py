@@ -104,7 +104,8 @@ def create_adas_mode2(packer, cnt):
   candat = binascii.hexlify(bytearray(dat))
   return CanData(0x203,  codecs.decode(candat, 'hex'), CanBus.CAM)
 
-def create_hud_command_defender(packer, enable, latActive, cnt, left_lane, right_lane):
+def create_hud_command_defender(packer, enable, latActive, cnt, left_lane, right_lane,
+                                *, warning_test=None, warning_test_supported=False):
 
   values = {
     "Lkas_checksum": 0,
@@ -114,6 +115,16 @@ def create_hud_command_defender(packer, enable, latActive, cnt, left_lane, right
     "lane_right": right_lane,
     "Engaged": enable,
   }
+
+  # No runtime caller supplies these fields before a supported FPGA is known.
+  # Default calls preserve every legacy HUD byte, including the reserved area.
+  if type(warning_test_supported) is not bool:
+    raise ValueError('Expected explicit warning test support')
+  if warning_test_supported and warning_test is not None:
+    from opendbc.car.landrover.oem_warning_test import WarningTestCommand
+    if not isinstance(warning_test, WarningTestCommand):
+      raise ValueError('Expected a validated warning test command')
+    values.update(warning_test.dbc_values())
 
   dat = packer.make_can_msg("HUD_OP_TO_FLEXRAY", CanBus.CAN2FLEXRAY, values)[1]
   values["Lkas_checksum"] = defender_crc(dat[1:5])
