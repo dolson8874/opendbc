@@ -1,7 +1,8 @@
 """Warning menu identities, shared with offline fixtures; not wire opcodes.
 
-Exact build6 supports M70; exact build7 is the separate no-log twelve-mode
-trial contract. Registration does not establish board or vehicle validation.
+Exact build6 supports M70; exact build7 is the no-log twelve-mode trial.
+Exact build9 restores logging and reconstructs the prior qualified C2 region.
+Registration does not establish board or vehicle validation.
 """
 from enum import Enum
 from functools import cache
@@ -28,6 +29,8 @@ def build6_mode_supported(mode):
 
 BUILD6 = (2, 0, 0, 6)
 BUILD7_TRIAL = (2, 0, 0, 7)
+BUILD9_TRIAL = (2, 0, 0, 9)
+TRIAL_FIRMWARE = frozenset((BUILD7_TRIAL, BUILD9_TRIAL))
 
 
 def firmware_key(value):
@@ -40,9 +43,17 @@ def firmware_key(value):
 
 def supported_modes(firmware):
   key = firmware_key(firmware)
-  if key == BUILD7_TRIAL:
+  if key in TRIAL_FIRMWARE:
     return tuple(Mode)
   return (Mode.HANDS_DISPLAY,) if key == BUILD6 else ()
+
+
+def raw_logging_supported(firmware):
+  """Exact profile evidence only; unknown is not permission to undo a pause."""
+  key = firmware_key(firmware)
+  if key == BUILD7_TRIAL:
+    return False
+  return True if key in ((2, 0, 0, 5), BUILD6, BUILD9_TRIAL) else None
 
 
 def mode_supported(mode, firmware):

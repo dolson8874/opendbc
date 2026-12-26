@@ -35,3 +35,25 @@ portable firmware bytes and pure checker. Schema 1 slot images and MCS are not
 accepted. No A/B rollback or resume is added. The backend uses x1 flash writes,
 separately from SPIx4 boot, and validates its configured target/erase region.
 All physical program/Verify/reboot/relay/vehicle validation remains outstanding.
+
+
+## Explicit warning trial choices
+
+`build7-warning-test-nolog/` retains the previously published no-log trial.
+Its whole-DADC 4 us delay has not been qualified for vehicle inline use.
+`build9-warning-cache-logging/` is the explicit 2.0.0/build9 logging trial,
+source `4dc8f1d2bb9f0415c3754309078968956b0c4aef`, BIN 1,502,020 bytes,
+SHA-256 `2b70db849f9be859cb2d1590690817dfa330308ec6f235f4a8cb45a799ff7a8c`.
+It uses SPIx4 boot at offset0, independent erase end0x170000 and its own host
+profile. Both trials expose twelve manually selected warning operations;
+normal build6/default and build5/restore behavior remain as above.
+
+Build9 restores source4/5/6 and diagnostics, removes the whole-direction
+4 us delay and replays the complete prior qualified C2 protected region,
+including counter/state/unknown bits. Counter repetition/skips and ECU
+acceptance remain unverified. Regenerated internal CRC8 may hide errors in
+the replaced current region or cache storage; outer CRC24 syndrome checking
+is separate. Source5 current input and source6 reconstructed output need not
+match byte for byte. These are FPGA-owner digital results, not board or
+vehicle validation. No source tree, BIT/MCS/ZIP or generated build report is
+bundled here; the exact delivered BIN and curated manifest are retained.
