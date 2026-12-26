@@ -9,6 +9,7 @@ SOURCE = 6
 # Host display freshness budget, not an OEM timeout or hands-on specification.
 TIMEOUT_NS = 200_000_000
 VERSION = 1
+C2_RAW_VERSION = 1
 
 
 @lru_cache(maxsize=2)
@@ -57,6 +58,7 @@ class OemSteeringWarning:
     self.message = DBC(dbc_name).name_to_msg[MESSAGE]
     self.signals = self.message.sigs
     self.address = self.message.address
+    self.c2_raw_version = C2_RAW_VERSION if 'WARNING_C2_M96_RAW' in self.signals else 0
     self.epoch = 0
     self.reset()
 
@@ -100,6 +102,8 @@ class OemSteeringWarning:
       return False
     names = ('DRIVER_HANDLE_WARNING_REQUEST_RAW',) if selector == 1 else (
       'WARNING_C2_M94_RAW', 'WARNING_C2_M95_RAW', 'WARNING_C2_M97_RAW')
+    if selector == 2 and self.c2_raw_version == C2_RAW_VERSION:
+      names += ('WARNING_C2_M96_RAW',)
     values = tuple(bool(self._value(n, data)) for n in names)
     if cycle == previous.cycle and previous.stamp is not None and stamp - previous.stamp < TIMEOUT_NS:
       # Other fields in a CRC-valid frame may change without changing this
@@ -119,4 +123,6 @@ class OemSteeringWarning:
             'c2ObservedMonoTime': c2.stamp or 0, 'c2Valid': fresh2,
             'c2M94': bool(c2.values and c2.values[0]), 'c2M95': bool(c2.values and c2.values[1]),
             'c2M97': bool(c2.values and c2.values[2]), 'reason': reason,
+            'c2M96': bool(self.c2_raw_version and c2.values and c2.values[3]),
+            'c2RawVersion': self.c2_raw_version,
             'cycle': max(0, c1.cycle), 'c2Cycle': max(0, c2.cycle), 'source': SOURCE}

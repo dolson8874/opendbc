@@ -1,0 +1,31 @@
+VERSION "Read-only observation format 1"
+NS_ :
+BS_:
+BU_: Observer
+
+BO_ 42 BCM_CRUISE_STATE_CANDIDATES: 31 Observer
+ SG_ FLAGS_RAW : 0|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ HEADER_NFI_RAW : 2|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ CYCLE_COUNTER_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ CYCLE_CLASS M : 8|2@1+ (1,0) [0|3] "raw" Observer
+ SG_ CRUISE_STATE_M164_RAW m0 : 164|1@0+ (1,0) [0|1] "raw" Observer
+ SG_ OVERRIDE_RELATED_M170_RAW m0 : 170|1@0+ (1,0) [0|1] "raw" Observer
+ SG_ CRUISE_STATE_M171_RAW m0 : 171|1@0+ (1,0) [0|1] "raw" Observer
+ SG_ CRUISE_STATE_M174_RAW m0 : 174|1@0+ (1,0) [0|1] "raw" Observer
+
+BO_ 49 HUD_RESTART_OBSERVATION: 31 Observer
+ SG_ FLAGS_RAW : 0|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ HEADER_NFI_RAW : 2|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ CYCLE_COUNTER_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ CYCLE_CLASS M : 8|3@1+ (1,0) [0|7] "raw" Observer
+ SG_ HUD_MSG_M160_RAW m1 : 160|1@0+ (1,0) [0|1] "raw" Observer
+ SG_ HUD_MSG_M162_RAW m1 : 162|1@0+ (1,0) [0|1] "raw" Observer
+
+BO_ 50 BCM_SWITCH_REQUEST_CANDIDATE: 31 Observer
+ SG_ FLAGS_RAW : 0|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ HEADER_NFI_RAW : 2|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ CYCLE_COUNTER_RAW : 8|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ CYCLE_CLASS M : 8|2@1+ (1,0) [0|3] "raw" Observer
+ SG_ SWITCH_REQUEST_CODE_RAW m1 : 159|4@0+ (1,0) [0|15] "raw" Observer
+
+CM_ "Private FlexRay observation layout. Not the vehicle CAN or radar DBC. Sources are checked separately; ID50 must never replace CAN0 PSCM_Out. Raw candidates need additional validation. No control or launch/brake permission.";

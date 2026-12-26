@@ -12,12 +12,13 @@ def poly(value, width, polynomial):
   return value
 
 
-def frame(cycle=1, requested=True, *, flags=4, c2=(False, False, False)):
+def frame(cycle=1, requested=True, *, flags=4, c2=(False, False, False), c2_m96=False):
   dbc = DBC('landrover_defender_2023')
   msg = dbc.name_to_msg[MESSAGE]
   values = {'HEADER_FLAGS_RAW': flags, 'CYCLE_COUNTER_RAW': cycle,
             'DRIVER_HANDLE_WARNING_REQUEST_RAW': requested,
-            'WARNING_C2_M94_RAW': c2[0], 'WARNING_C2_M95_RAW': c2[1], 'WARNING_C2_M97_RAW': c2[2]}
+            'WARNING_C2_M94_RAW': c2[0], 'WARNING_C2_M95_RAW': c2[1], 'WARNING_C2_M97_RAW': c2[2],
+            'WARNING_C2_M96_RAW': c2_m96}
   data = bytearray(CANPacker('landrover_defender_2023').make_can_msg(MESSAGE, SOURCE, values)[1])
   words = (msg.size - 5) // 2
   h = poly(((((flags & 3) << 18) | (msg.address << 7) | words) << 11) ^ (0x1a << 20), 11, 0x385)
@@ -51,6 +52,54 @@ def test_c1_clear_and_c2_state_are_separate():
   assert w.receive(w.address, SOURCE, frame(9, False), 12)
   state = w.snapshot(12)
   assert state['valid'] and not state['requested'] and state['c2Valid']
+
+
+def test_m96_is_a_versioned_raw_observation_not_a_c1_warning_request():
+  w = OemSteeringWarning()
+  initial = w.snapshot(10)
+  assert initial['version'] == 1 and initial['c2RawVersion'] == 1
+  assert not initial['c2Valid'] and not initial['c2M96']
+  assert w.receive(w.address, SOURCE, frame(requested=False), 10)
+  assert w.receive(w.address, SOURCE, frame(2, c2=(False, True, False), c2_m96=True), 11)
+  state = w.snapshot(11)
+  assert state['c2Valid'] and state['c2M96'] and state['c2M95'] and not state['c2M97']
+  assert state['valid'] and not state['requested'] and state['observedMonoTime'] == 10
+  assert w.receive(w.address, SOURCE, frame(10, c2_m96=False), 12)
+  state = w.snapshot(12)
+  assert state['c2Valid'] and not state['c2M96'] and state['c2RawVersion'] == 1
+  assert not state['requested']
+
+
+def test_m96_duplicate_conflict_wrap_expiry_and_restart_preserve_c1():
+  w = OemSteeringWarning()
+  assert w.receive(w.address, SOURCE, frame(), 100)
+  assert w.receive(w.address, SOURCE, frame(58, c2_m96=True), 101)
+  assert not w.receive(w.address, SOURCE, frame(58, c2_m96=True), 110)
+  assert w.snapshot(110)['c2ObservedMonoTime'] == 101
+  assert not w.receive(w.address, SOURCE, frame(58, c2_m96=False), 120)
+  assert not w.snapshot(120)['c2Valid'] and w.snapshot(120)['requested']
+  assert w.receive(w.address, SOURCE, frame(2, c2_m96=True), 130)
+  assert not w.snapshot(130 + TIMEOUT_NS)['c2Valid']
+  w.reset(130 + TIMEOUT_NS)
+  state = w.snapshot(131 + TIMEOUT_NS)
+  assert state['c2RawVersion'] == 1 and not state['c2Valid'] and not state['c2M96']
+  assert not w.receive(w.address, SOURCE, frame(10, c2_m96=True), 129 + TIMEOUT_NS)
+
+
+def test_old_dbc_without_m96_keeps_old_observations_and_marks_m96_unknown(tmp_path):
+  from opendbc import DBC_PATH
+  from pathlib import Path
+  text = (Path(DBC_PATH) / 'landrover_defender_2023.dbc').read_text()
+  text = '\n'.join(line for line in text.splitlines() if 'WARNING_C2_M96_RAW' not in line)
+  path = tmp_path / 'old_warning.dbc'
+  path.write_text(text)
+  w = OemSteeringWarning(str(path))
+  assert w.receive(w.address, SOURCE, frame(), 10)
+  assert w.receive(w.address, SOURCE, frame(2, c2=(True, True, True), c2_m96=True), 11)
+  state = w.snapshot(11)
+  assert state['valid'] and state['requested'] and state['c2Valid']
+  assert state['c2M94'] and state['c2M95'] and state['c2M97']
+  assert state['c2RawVersion'] == 0 and not state['c2M96']  # Unknown, not an observed zero.
 
 
 def test_other_classes_wrong_bus_and_address_cannot_clear_warning():

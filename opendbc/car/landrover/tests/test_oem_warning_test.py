@@ -53,7 +53,7 @@ def test_wire_layout_crc_and_unrelated_fields(operation, request_number):
     assert msg.sigs[name].get_raw_value(data) == (operation if name.endswith('COMMAND') else request_number)
 
 
-@pytest.mark.parametrize('operation,request_number', [(1, 0), (0x12, 0), (0x21, 0), (True, 0), (START, -1), (START, 256), (START, True), (START, 1.0)])
+@pytest.mark.parametrize('operation,request_number', [(1, 0), (0x1D, 0), (0x21, 0), (True, 0), (START, -1), (START, 256), (START, True), (START, 1.0)])
 def test_bad_fields_rejected(operation, request_number):
   with pytest.raises(ValueError):
     WarningTestCommand(operation, request_number)

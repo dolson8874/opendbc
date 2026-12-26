@@ -67,7 +67,7 @@ BO_ 50 PSCM_Out: 8 pt
 BO_ 54 GasPedal: 8 pt
  SG_ CheckSum : 7|8@0+ (1,0) [0|255] "" XXX
  SG_ Counter : 11|4@0+ (1,0) [0|15] "" XXX
- SG_ GasPedalPos : 22|7@0+ (1,0) [0|63] "" XXX
+ SG_ GasPedalPos : 23|8@0+ (1,0) [0|255] "raw" XXX
 
 BO_ 58 PSCM_Out2: 8 pt
  SG_ AngleTorque : 21|14@0+ (0.09,-810) [-500|500] "deg" XXX
@@ -237,12 +237,15 @@ VAL_ 399 RightBS 4 "detect Right BS" 3 "Normal Standby" 2 "Normal";
 VAL_ 399 LeftBS 4 "Detect LeftBS" 3 "Normal Standby" 2 "Normal";
 VAL_ 655 FrontLeftDoor_Driver 0 "opened" 1 "closed";
 
+CM_ SG_ 54 GasPedalPos "Raw pedal-related value. Physical scaling and invalid values require additional validation.";
+CM_ SG_ 132 Status "Legacy value labels. Additional validation required.";
+CM_ SG_ 258 GasPedalPos "Legacy label for a raw cruise-related value. Additional validation required.";
 CM_ SG_ 258 CruiseOn "Not equivalent to the CAN1 cruise HUD state. Additional validation required.";
 
 CM_ SG_ 397 GEAR_CODE_CANDIDATE_RAW "Additional validation required.";
 
-VAL_ 505 WARNING_TEST_COMMAND 0 "LEGACY_IDLE_CANCEL" 16 "FORMAT1_CANCEL" 17 "FORMAT1_HANDS_WARNING_TEST";
-CM_ SG_ 505 WARNING_TEST_COMMAND "Requires explicitly supported FPGA firmware. Existing build3/5 do not support this test.";
+VAL_ 505 WARNING_TEST_COMMAND 0 "LEGACY_IDLE_CANCEL" 16 "FORMAT1_CANCEL" 17 "FORMAT1_HANDS_WARNING_TEST" 18 "FORMAT1_COMMON_ONLY" 19 "FORMAT1_HANDS_KIND" 20 "FORMAT1_COMMON_HANDS" 21 "FORMAT1_HANDS_FULL" 22 "FORMAT1_FRONT_DISPLAY" 23 "FORMAT1_FRONT_KIND" 24 "FORMAT1_COMMON_FRONT" 25 "FORMAT1_FRONT_FULL" 26 "FORMAT1_HANDS_END_WITH_M94" 27 "FORMAT1_HANDS_END_WITHOUT_M94" 28 "FORMAT1_CLEAR_ONLY";
+CM_ SG_ 505 WARNING_TEST_COMMAND "Requires exact supported FPGA firmware: build6 M70 only; build7 warning_test_nolog supports the twelve named tests. Earlier builds are unsupported.";
 CM_ SG_ 505 WARNING_TEST_REQUEST "One-shot menu request number, distinct from the periodic transmission counter. Additional validation required.";
 
 BO_ 49 OEM_STEERING_WARNING_FLEXRAY: 31 XXX
@@ -251,8 +254,11 @@ BO_ 49 OEM_STEERING_WARNING_FLEXRAY: 31 XXX
  SG_ CYCLE_COUNTER_RAW : 15|8@0+ (1,0) [0|63] "raw" XXX
  SG_ CYCLE_MOD8 M : 8|3@1+ (1,0) [0|7] "raw" XXX
  SG_ DRIVER_HANDLE_WARNING_REQUEST_RAW m1 : 70|1@0+ (1,0) [0|1] "raw" XXX
+ SG_ WARNING_C1_M120_RAW m1 : 120|1@0+ (1,0) [0|1] "raw" XXX
+ SG_ WARNING_C2_PDU_CRC_RAW m2 : 87|8@0+ (1,0) [0|255] "raw" XXX
  SG_ WARNING_C2_M94_RAW m2 : 94|1@0+ (1,0) [0|1] "raw" XXX
  SG_ WARNING_C2_M95_RAW m2 : 95|1@0+ (1,0) [0|1] "raw" XXX
+ SG_ WARNING_C2_M96_RAW m2 : 96|1@0+ (1,0) [0|1] "raw" XXX
  SG_ WARNING_C2_M97_RAW m2 : 97|1@0+ (1,0) [0|1] "raw" XXX
  SG_ FRAME_CRC24_RAW : 231|24@0+ (1,0) [0|16777215] "raw" XXX
 
@@ -260,4 +266,8 @@ CM_ BO_ 49 "Read-only FlexRay source6 observation: original ID0x31, flags/cycle/
 CM_ SG_ 49 DRIVER_HANDLE_WARNING_REQUEST_RAW "OEM steering warning request candidate. Does not establish physical hand contact, steering intervention or a steering fault. Additional validation is required.";
 CM_ SG_ 49 WARNING_C2_M94_RAW "Correlated warning-state candidate; audible request and stage meaning are unconfirmed. Additional validation is required.";
 CM_ SG_ 49 WARNING_C2_M95_RAW "Correlated warning-state candidate. Additional validation is required.";
+CM_ SG_ 49 WARNING_C2_M96_RAW "Correlated warning-state candidate. Additional validation is required.";
 CM_ SG_ 49 WARNING_C2_M97_RAW "Correlated warning-state candidate. Additional validation is required.";
+
+CM_ SG_ 49 WARNING_C1_M120_RAW "Forward-warning display candidate. Additional validation required.";
+CM_ SG_ 49 WARNING_C2_PDU_CRC_RAW "Fixed seven-byte inner CRC observation for cycle class 2; no warning semantics inferred.";

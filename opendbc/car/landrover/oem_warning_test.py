@@ -1,5 +1,6 @@
 """Validated one-shot state and fields for the existing Defender HUD publisher."""
 from dataclasses import dataclass
+from opendbc.car.landrover.warning_test_modes import Mode, operation_for_mode, wire_operations
 
 LEGACY_IDLE = 0x00
 CANCEL = 0x10
@@ -13,7 +14,7 @@ class WarningTestCommand:
   request: int = 0
 
   def __post_init__(self):
-    if type(self.operation) is not int or self.operation not in (LEGACY_IDLE, CANCEL, START):
+    if type(self.operation) is not int or self.operation not in (LEGACY_IDLE, CANCEL, *wire_operations().values()):
       raise ValueError('Unsupported warning test operation')
     if type(self.request) is not int or not 0 <= self.request <= 255:
       raise ValueError('Warning test request must be uint8')
@@ -31,6 +32,7 @@ class WarningTestRequest:
   """
   def __init__(self):
     self.request = 0
+    self.mode = Mode.HANDS_DISPLAY
     self.deadline = None
     self.last_time = None
     self.reason = 'IDLE'
@@ -61,7 +63,8 @@ class WarningTestRequest:
       self.cancel('EXPIRED')
     return True
 
-  def start(self, now_ns, *, supported=False, allowed=False, request_number=None, deadline_ns=None):
+  def start(self, now_ns, *, supported=False, allowed=False, request_number=None, deadline_ns=None, mode=Mode.HANDS_DISPLAY):
+    selected = Mode(mode)
     if not self._update(now_ns, supported, allowed):
       return False
     if self.deadline is not None:
@@ -71,6 +74,7 @@ class WarningTestRequest:
     if deadline_ns is not None and (type(deadline_ns) is not int or not now_ns < deadline_ns <= now_ns + MAX_DURATION_NS):
       raise ValueError('Warning test deadline exceeds the one-shot bound')
     self.request = (self.request + 1) & 255 if request_number is None else request_number
+    self.mode = selected
     self.deadline = now_ns + MAX_DURATION_NS if deadline_ns is None else deadline_ns
     self.reason = 'ACTIVE'
     return True
@@ -79,4 +83,4 @@ class WarningTestRequest:
     eligible = self._update(now_ns, supported, allowed)
     if not supported:
       return WarningTestCommand()  # Legacy packets remain exactly zero-filled.
-    return WarningTestCommand(START if eligible and self.deadline is not None else CANCEL, self.request)
+    return WarningTestCommand(operation_for_mode(self.mode) if eligible and self.deadline is not None else CANCEL, self.request)
