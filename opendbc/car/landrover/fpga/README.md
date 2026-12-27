@@ -7,15 +7,13 @@ Source: `27b2d23e017c3d4d175a5578bd6331f9b8cf3dd0` (FPGA owner's local-only sour
 Identity: `2F 02 00 00 06 00 00 00`. This adds the bounded CAN1 HUD warning test
 while retaining steering, ACC, source4/5/6 logging and existing wire formats.
 
-The `build5/` directory preserves the previous image/manifest byte for byte:
-1,456,984 bytes, SHA-256 `93b2b6c2445df69e11a719d0d8100893a82e2a108ad1a9fe3185f621300b645d`,
-source `faf833239bc8382bdade462ec0ba7224f360a521`. Build5 does not support the warning test.
-The runtime choices are build6 update / build5 restore; build3 is retired.
-Both exact host profiles use erase end 0x170000, with independently pinned metadata.
-Explicit restoration is a full single-image rewrite, never automatic rollback.
-Old build4/build5 update selections resolve to build6; old build3 restoration
-resolves to build5. New build5 restoration uses a distinct saved choice.
-Identity is a board report, not cryptographic source/bitstream attestation.
+The runtime choices are build6 default/restoration and the separate build10
+counter trial. Old saved build3/4/5/7/9 choices resolve to build6 without
+rewriting settings or starting a job. Retired job IDs are rejected.
+Historical build5/build7 files remain archived, byte-identical and unregistered;
+they cannot be selected or execute trials through the current release registry.
+The build9 bundle is removed from the current tree. Identity is a board report,
+not cryptographic source/bitstream attestation.
 
 The host uses SHA-256 integrity verification without release signatures, as
 requested on 2026-12-10. No public key, private key or signature is needed.
@@ -37,23 +35,27 @@ separately from SPIx4 boot, and validates its configured target/erase region.
 All physical program/Verify/reboot/relay/vehicle validation remains outstanding.
 
 
-## Explicit warning trial choices
+## Build10 independent-counter trial
 
-`build7-warning-test-nolog/` retains the previously published no-log trial.
-Its whole-DADC 4 us delay has not been qualified for vehicle inline use.
-`build9-warning-cache-logging/` is the explicit 2.0.0/build9 logging trial,
-source `4dc8f1d2bb9f0415c3754309078968956b0c4aef`, BIN 1,502,020 bytes,
-SHA-256 `2b70db849f9be859cb2d1590690817dfa330308ec6f235f4a8cb45a799ff7a8c`.
-It uses SPIx4 boot at offset0, independent erase end0x170000 and its own host
-profile. Both trials expose twelve manually selected warning operations;
-normal build6/default and build5/restore behavior remain as above.
+`build10-warning-counter-logging/` contains the explicit2.0.0/build10 trial,
+source `ea053a8b2e47228e9f7d32352c81fc75b8c11ea6`, BIN1,457,180 bytes,
+SHA-256 `0958fda6038ac23cca5e53f61a645557983dc26ba754bbcbe8dd19576775e6af`.
+SPIx4 boot at offset0, independent erase-end0x170000 and build10 host profile
+are pinned. Build6 remains both default and restoration, with M70-only support;
+exact10 enables twelve individually requested modes. Retired7/9 grant no trial
+permission, although their read-only logging capability remains recognized.
 
-Build9 restores source4/5/6 and diagnostics, removes the whole-direction
-4 us delay and replays the complete prior qualified C2 protected region,
-including counter/state/unknown bits. Counter repetition/skips and ECU
-acceptance remain unverified. Regenerated internal CRC8 may hide errors in
-the replaced current region or cache storage; outer CRC24 syndrome checking
-is separate. Source5 current input and source6 reconstructed output need not
-match byte for byte. These are FPGA-owner digital results, not board or
-vehicle validation. No source tree, BIT/MCS/ZIP or generated build report is
-bundled here; the exact delivered BIN and curated manifest are retained.
+Build10 learns C2 independently from two qualified originals, predicts K+2
+for cycle+8, and uses the prior body for the other protected fields. Every normal
+completion is checked; errors/unexpected counter/expiry invalidate confidence
+and require relearning. A sudden phase jump at normal spacing can mispredict
+once BEFORE completion reveals it. The next-frame fallback cannot undo that
+frame. New-counter/old-body ECU acceptance and physical vehicle effects are
+unverified. There is no whole-DADC4us delay; raw4/5/6 and diagnostics remain.
+
+Regenerated internal CRC8 can hide current replaced-region errors or later
+storage faults; outer CRC24 syndrome preservation is separate. Source5 current
+input and source6 predicted-counter/prior-body output need not match bytes.
+No new confidence/application ACK, unique frame ID or cache-age stamp is added.
+Only the delivered BIN and curated manifest are bundled; FPGA source, BIT/MCS,
+ZIP and generated build reports are excluded.

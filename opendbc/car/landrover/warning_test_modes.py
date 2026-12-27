@@ -1,7 +1,8 @@
 """Warning menu identities, shared with offline fixtures; not wire opcodes.
 
-Exact build6 supports M70; exact build7 is the no-log twelve-mode trial.
-Exact build9 restores logging and reconstructs the prior qualified C2 region.
+Exact build6 supports M70; exact build10 is the twelve-mode counter trial.
+Retired build7/build9 identities remain recognizable for raw-capture policy,
+without granting permission to execute a retired warning trial.
 Registration does not establish board or vehicle validation.
 """
 from enum import Enum
@@ -29,8 +30,9 @@ def build6_mode_supported(mode):
 
 BUILD6 = (2, 0, 0, 6)
 BUILD7_TRIAL = (2, 0, 0, 7)
-BUILD9_TRIAL = (2, 0, 0, 9)
-TRIAL_FIRMWARE = frozenset((BUILD7_TRIAL, BUILD9_TRIAL))
+BUILD9_LEGACY = (2, 0, 0, 9)
+BUILD10_TRIAL = (2, 0, 0, 10)
+TRIAL_FIRMWARE = frozenset((BUILD10_TRIAL,))
 
 
 def firmware_key(value):
@@ -53,7 +55,7 @@ def raw_logging_supported(firmware):
   key = firmware_key(firmware)
   if key == BUILD7_TRIAL:
     return False
-  return True if key in ((2, 0, 0, 5), BUILD6, BUILD9_TRIAL) else None
+  return True if key in ((2, 0, 0, 5), BUILD6, BUILD9_LEGACY, BUILD10_TRIAL) else None
 
 
 def mode_supported(mode, firmware):
