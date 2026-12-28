@@ -1,7 +1,8 @@
 """ADAS release/press and M63 semantic trial preparation; no wire or sender.
 
 M63 is a restart-context hypothesis, not an established launch permission.
-No current firmware is registered. PC fixture opt-in cannot enable a runtime
+This historical one-shot policy is unregistered. Build13 uses adas_hold instead.
+PC fixture opt-in cannot enable a runtime
 controller or replace the original ADAS/LKAS button handling.
 """
 from dataclasses import dataclass
@@ -12,7 +13,7 @@ from opendbc.car.landrover.values import CanBus
 
 
 def restart_supported(firmware):
-  return False  # Wire, vehicle gates, frame count/deadline and identity pending.
+  return False  # Historical one-frame fixture only; never a build13 hold permission.
 
 
 @dataclass(frozen=True)

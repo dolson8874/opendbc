@@ -420,21 +420,109 @@ static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
   }
 }
 
+static bool landrover_adas_context_valid(void) {
+  bool fresh = safety.landrover.adas_input_mask == 0x7FU;
+  for (uint8_t i = 0U; i < 7U; i++) {
+    const uint32_t limit = (i == 6U) ? 3000000U : LANDROVER_HUD_TIMEOUT_US;
+    fresh = fresh && (safety_get_ts_elapsed(safety_ts, safety.landrover.adas_input_ts[i]) < limit);
+  }
+  return fresh && safety.landrover.adas_build13 && safety.landrover.adas_drive &&
+         safety.landrover.adas_wheels_stopped[0] && safety.landrover.adas_wheels_stopped[1] &&
+         safety.landrover.landrover_hud_transport_valid &&
+         (safety.landrover.landrover_hud_state == LANDROVER_HUD_ON) &&
+         !safety.vehicle_moving && !safety.gas_pressed && !safety.brake_pressed &&
+         !safety.controls_allowed_lateral && !safety.safety_rx_checks_invalid;
+}
+
+static void landrover_adas_withdraw(void) {
+  safety.landrover.adas_active = false;
+  safety.landrover.adas_pressed = false;
+  safety.landrover.adas_released = false;
+  safety.landrover.adas_neutral = false;
+}
+
+static void landrover_adas_observe(const CANPacket_t *msg) {
+  if (safety.landrover.landrover_cruise_hud_bench) {
+    int index = -1;
+    if (msg->bus == 0U) {
+      if (msg->addr == 0x108U) { index = 0; }
+      if (msg->addr == 0xEDU) { index = 1; }
+      if (msg->addr == 0xF0U) { index = 2; }
+      if (msg->addr == 0x189U) { index = 3; }
+      if (msg->addr == 0x84U) { index = 4; }
+      if (msg->addr == 0x203U) { index = 5; }
+    } else if ((msg->bus == 1U) && (msg->addr == 0x1FAU) && (msg->data[0] == 0x2FU)) {
+      index = 6;
+    } else {
+      // Other messages do not refresh optional ADAS inputs.
+    }
+    if (index >= 0) {
+      const uint8_t mask = (uint8_t)(1U << (unsigned int)index);
+      bool valid = !msg->extended && (GET_LEN(msg) == 8U);
+      if ((index == 5) && valid) {
+        uint8_t crc = msg->data[1];
+        for (uint8_t bit = 0U; bit < 8U; bit++) {
+          crc = (uint8_t)((crc << 1U) ^ (((crc & 0x80U) != 0U) ? 0x1DU : 0U));
+        }
+        valid = (crc ^ 0x37U) == msg->data[0];
+      }
+      if (valid) {
+        safety.landrover.adas_input_ts[index] = safety_ts;
+        safety.landrover.adas_input_mask |= mask;
+        if (index == 0) { safety.landrover.adas_drive = (msg->data[5] & 3U) == 3U; }
+        if ((index == 1) || (index == 2)) {
+          safety.landrover.adas_wheels_stopped[index - 1] =
+            ((msg->data[2] & 0x7FU) == 0U) && (msg->data[3] == 0U) &&
+            ((msg->data[4] & 0x7FU) == 0U) && (msg->data[5] == 0U);
+        }
+        if (index == 6) {
+          safety.landrover.adas_build13 = (msg->data[1] == 2U) && (msg->data[2] == 0U) &&
+            (msg->data[3] == 0U) && (msg->data[4] == 13U) && (msg->data[5] == 0U) &&
+            (msg->data[6] == 0U) && (msg->data[7] == 0U);
+        }
+        if ((index == 5) && safety.landrover.adas_neutral && !safety.landrover.adas_active) {
+          if (!GET_BIT(msg, 13U)) {
+            safety.landrover.adas_released = true;
+          } else if (safety.landrover.adas_released) {
+            safety.landrover.adas_released = false;
+            safety.landrover.adas_pressed = true;
+            safety.landrover.adas_press_ts = safety_ts;
+          } else {
+            // A held button is not another driver request.
+          }
+        }
+      } else {
+        safety.landrover.adas_input_mask &= (uint8_t)~mask;
+        landrover_adas_withdraw();
+      }
+    }
+    if (safety.landrover.adas_active && !landrover_adas_context_valid()) { landrover_adas_withdraw(); }
+  }
+}
+
 static bool landrover_warning_runtime_tx(const CANPacket_t *msg) {
   const uint8_t kind = msg->data[2];
+  uint8_t crc = 0U;
+  for (uint8_t i = 1U; i <= 4U; i++) {
+    crc ^= msg->data[i];
+    for (uint8_t bit = 0U; bit < 8U; bit++) {
+      crc = (uint8_t)((crc << 1U) ^ (((crc & 0x80U) != 0U) ? 0x1DU : 0U));
+    }
+  }
+  const bool valid = (GET_LEN(msg) == 8U) && !msg->extended && ((crc ^ 0xCCU) == msg->data[0]);
+  if ((kind == 0U) || (kind == 0x10U) || (kind == 0x20U) || (kind == 0x30U) || (kind == 0x21U) || (kind == 0x22U)) {
+    if (safety.landrover.adas_active) { landrover_adas_withdraw(); }
+    if (valid && ((kind == 0U) || (kind == 0x10U) || (kind == 0x20U))) {
+      safety.landrover.adas_neutral = true;
+      safety.landrover.adas_counter_seen = true;
+      safety.landrover.adas_counter = msg->data[1];
+    }
+  }
   // Existing zero/cancel and historical old-image requests retain their behavior.
   // The production host no longer generates the historical manual starts.
   bool allowed = kind < 0x20U;
   if (kind >= 0x20U) {
-    uint8_t crc = 0U;
-    for (uint8_t i = 1U; i <= 4U; i++) {
-      crc ^= msg->data[i];
-      for (uint8_t bit = 0U; bit < 8U; bit++) {
-        crc = (uint8_t)((crc << 1U) ^ (((crc & 0x80U) != 0U) ? 0x1DU : 0U));
-      }
-    }
     const uint8_t flags = msg->data[3] & 0x7FU;
-    const bool valid = (GET_LEN(msg) == 8U) && !msg->extended && ((crc ^ 0xCCU) == msg->data[0]);
     const bool live = safety.landrover.landrover_cruise_hud_bench && safety.landrover.landrover_hud_transport_valid &&
                       (safety_get_ts_elapsed(safety_ts, safety.landrover.landrover_hud_received) < LANDROVER_HUD_TIMEOUT_US) &&
                       !safety.safety_rx_checks_invalid;
@@ -445,9 +533,36 @@ static bool landrover_warning_runtime_tx(const CANPacket_t *msg) {
       } else if ((kind == 0x21U) || (kind == 0x22U)) {
         allowed = (flags == 0x08U) && !safety.vehicle_moving && !safety.gas_pressed && !safety.brake_pressed &&
                   !safety.controls_allowed && !safety.controls_allowed_lateral;
+      } else if (kind == 0x40U) {
+        const uint8_t token_step = (uint8_t)(msg->data[4] - safety.landrover.runtime_token);
+        const uint8_t counter_step = (uint8_t)(msg->data[1] - safety.landrover.adas_counter);
+        const bool new_token = !safety.landrover.runtime_token_seen || ((token_step > 0U) && (token_step < 128U));
+        const bool forward = !safety.landrover.adas_counter_seen || ((counter_step > 0U) && (counter_step < 128U));
+        const bool requested = safety.landrover.adas_active ? ((msg->data[4] == safety.landrover.adas_token) &&
+          (safety_get_ts_elapsed(safety_ts, safety.landrover.adas_tx_ts) < LANDROVER_HUD_TIMEOUT_US)) :
+          (safety.landrover.adas_neutral && new_token && safety.landrover.adas_pressed &&
+           (safety_get_ts_elapsed(safety_ts, safety.landrover.adas_press_ts) < LANDROVER_HUD_TIMEOUT_US));
+        allowed = (flags == 9U) && !GET_BIT(msg, 31U) && forward && requested && landrover_adas_context_valid();
+        if (allowed) {
+          safety.landrover.adas_active = true;
+          safety.landrover.adas_token = msg->data[4];
+          safety.landrover.adas_counter_seen = true;
+          safety.landrover.adas_counter = msg->data[1];
+          safety.landrover.adas_tx_ts = safety_ts;
+        } else {
+          landrover_adas_withdraw();
+        }
       } else {
-        // Type40 (ADAS) and unknown types are not enabled by build11.
+        // Unknown types remain disabled.
       }
+    }
+  }
+  if ((kind == 0x40U) && !allowed) { landrover_adas_withdraw(); }
+  if (allowed && valid && ((kind == 0x21U) || (kind == 0x22U) || (kind == 0x30U) || (kind == 0x40U))) {
+    const uint8_t step = (uint8_t)(msg->data[4] - safety.landrover.runtime_token);
+    if (!safety.landrover.runtime_token_seen || ((step > 0U) && (step < 128U))) {
+      safety.landrover.runtime_token_seen = true;
+      safety.landrover.runtime_token = msg->data[4];
     }
   }
   return allowed;
@@ -555,6 +670,7 @@ static void landrover_rx_hook(const CANPacket_t *msg) {
     } else {
 
     }
+    if (safety.landrover.adas_active && !landrover_adas_context_valid()) { landrover_adas_withdraw(); }
     landrover_defender_link_gate();
   }
 }
@@ -698,6 +814,9 @@ static safety_config landrover_init(uint16_t param) {
     safety.landrover.landrover_hud_counter_valid = false;
     safety.landrover.landrover_hud_transport_valid = false;
     safety.landrover.landrover_lkas_button_received = 0U;
+    safety.landrover.adas_input_mask = 0U;
+    safety.landrover.adas_counter_seen = false;
+    landrover_adas_withdraw();
     landrover_reset_lkas_button();
 
     safety.landrover.landrover_rr_mads = (param == rr_mads_param) || (param == (rr_mads_param | ((uint16_t)1U << 11)));
@@ -741,6 +860,7 @@ static safety_config landrover_init(uint16_t param) {
 static const safety_hooks landrover_hooks = {
   .init = landrover_init,
   .rx = landrover_rx_hook,
+  .rx_observer = landrover_adas_observe,
   .tx = landrover_tx_hook,
   .get_checksum = landrover_get_checksum,
   .compute_checksum = landrover_compute_checksum,

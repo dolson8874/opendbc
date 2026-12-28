@@ -8,11 +8,11 @@ from opendbc.car.landrover.firmware_bundle import ASSET_NAMES, BUNDLE_DIR, SECTO
 
 
 class TestFirmwareBundle(unittest.TestCase):
-  def test_delivered_build6_and_restore_build5_assets_match_release_metadata(self):
+  def test_delivered_build6_and_build13_assets_match_release_metadata(self):
     releases = ((BUNDLE_DIR, 6, 1460968, '27b2d23e017c3d4d175a5578bd6331f9b8cf3dd0',
                  '1f9c119464004828460cd3b141cb38f7d6ece7a4f27140709ae63287f688c370', 0x170000),
-                (BUNDLE_DIR / 'build5', 5, 1456984, 'faf833239bc8382bdade462ec0ba7224f360a521',
-                 '93b2b6c2445df69e11a719d0d8100893a82e2a108ad1a9fe3185f621300b645d', 0x170000))
+                (BUNDLE_DIR / 'build13-warning-adas-hold', 13, 1490908, 'f99ccab7acf53748765264efa22366eca084ecc4',
+                 'f34ca0ca753477c064fb201e40e6cf7f9c7e9d2e97e17a40095b82470646c77f', 0x170000))
     for directory, build, size, commit, fingerprint, end in releases:
       with self.subTest(build=build):
         assets = verify_bundle(directory, fingerprint)

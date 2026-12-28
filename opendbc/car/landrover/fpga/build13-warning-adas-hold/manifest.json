@@ -8,10 +8,10 @@
   "flash_layout": "mt25ql128-single-image-zero-v1",
   "protocol_version": 1,
   "firmware_version": "2.0.0",
-  "build_id": 11,
-  "source_commit": "5be935e20b44dae461fe3f5a54fcd4e307172d7f",
+  "build_id": 13,
+  "source_commit": "f99ccab7acf53748765264efa22366eca084ecc4",
   "image_bytes": 1490908,
-  "image_sha256": "c6aa064a5620a2824a19e025099f228110d3d92e11fb33699d07a04d27e6e297",
+  "image_sha256": "f34ca0ca753477c064fb201e40e6cf7f9c7e9d2e97e17a40095b82470646c77f",
   "image_offset": 0,
   "flash_bytes": 16777216,
   "erase_sector_bytes": 65536,
@@ -21,10 +21,10 @@
     0,
     1507328
   ],
-  "programmer_profile": "flexrayGateway-xa7s50-mt25ql128-build11-trial-v1",
+  "programmer_profile": "flexrayGateway-xa7s50-mt25ql128-build13-trial-v1",
   "validation_status": "fpga-digital-validated-board-vehicle-validation-pending",
   "board_revision_note": "PCB revision not supplied; runtime probes check configured FPGA IDCODE and flash JEDEC, not PCB authenticity.",
-  "profile": "warning_runtime_prototype",
+  "profile": "warning_runtime_adas_hold",
   "trial_only": true,
   "raw_logging": true,
   "raw_sources": [
@@ -34,7 +34,7 @@
   ],
   "c2_replay_enabled": true,
   "c2_counter_policy": "independent_next_cycle_prediction",
-  "adas_enabled": false,
+  "adas_enabled": true,
   "settings": {
     "tick_ms": 10,
     "event_budget_ms": 2000,
@@ -45,5 +45,9 @@
     "repeat_cap": 3
   },
   "source_lease_ms": 200,
-  "destination_lease_ms": 200
+  "destination_lease_ms": 200,
+  "adas_hold": true,
+  "original_m63_zero_precheck": false,
+  "warm_reset_history_retained": true,
+  "transport_counter_policy": "modulo256 forward1..127 only; duplicate/backward/half-wrap never refresh lease"
 }

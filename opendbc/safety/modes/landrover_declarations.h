@@ -35,6 +35,22 @@ typedef struct {
   uint32_t landrover_hud_received;
   bool landrover_lkas_button_armed;
   uint32_t landrover_lkas_button_received;
+  uint32_t adas_input_ts[7];
+  uint32_t adas_press_ts;
+  uint32_t adas_tx_ts;
+  uint8_t adas_input_mask;
+  bool adas_drive;
+  bool adas_wheels_stopped[2];
+  bool adas_build13;
+  bool adas_neutral;
+  bool adas_released;
+  bool adas_pressed;
+  bool adas_active;
+  uint8_t adas_token;
+  bool runtime_token_seen;
+  uint8_t runtime_token;
+  bool adas_counter_seen;
+  uint8_t adas_counter;
 } LandroverSafetyState;
 
 #endif

@@ -100,9 +100,9 @@ def test_other_visual_steering_or_collision_alerts_are_not_implicitly_mapped(ale
   assert evaluate(policy(), 10, selected_type=alert) is None
 
 
-@pytest.mark.parametrize('firmware', [(2, 0, 0, n) for n in range(12)] + [None, (9, 9, 9, 99)])
-def test_only_exact_new_build11_admits_runtime_proposal(firmware):
-  assert runtime_supported(firmware) == (firmware == (2, 0, 0, 11))
+@pytest.mark.parametrize('firmware', [(2, 0, 0, n) for n in range(15)] + [None, (9, 9, 9, 99)])
+def test_only_exact_new_build13_admits_runtime_proposal(firmware):
+  assert runtime_supported(firmware) == (firmware == (2, 0, 0, 13))
 
 
 @pytest.mark.parametrize('timing', [0, -1, True, 1.0, None])

@@ -250,7 +250,7 @@ CM_ SG_ 258 CruiseOn "Not equivalent to the CAN1 cruise HUD state. Additional va
 CM_ SG_ 397 GEAR_CODE_CANDIDATE_RAW "Additional validation required.";
 
 VAL_ 505 WARNING_TEST_COMMAND 0 "LEGACY_IDLE_CANCEL" 16 "FORMAT1_CANCEL" 17 "FORMAT1_HANDS_WARNING_TEST" 18 "FORMAT1_COMMON_ONLY" 19 "FORMAT1_HANDS_KIND" 20 "FORMAT1_COMMON_HANDS" 21 "FORMAT1_HANDS_FULL" 22 "FORMAT1_FRONT_DISPLAY" 23 "FORMAT1_FRONT_KIND" 24 "FORMAT1_COMMON_FRONT" 25 "FORMAT1_FRONT_FULL" 26 "FORMAT1_HANDS_END_WITH_M94" 27 "FORMAT1_HANDS_END_WITHOUT_M94" 28 "FORMAT1_CLEAR_ONLY";
-CM_ SG_ 505 WARNING_TEST_COMMAND "Historical field name. Exact build11 uses 0x21/22 C1 and 0x30 runtime with named flags; legacy 0x11..1C is retired in the host. ADAS 0x40 is disabled in build11.";
+CM_ SG_ 505 WARNING_TEST_COMMAND "Historical field name. Exact build11 uses 0x21/22 C1 and 0x30 runtime with named flags; legacy 0x11..1C is retired in the host. Build13 adds same-token 0x40/flags0x09 ADAS context hold; bit0 is HOLD for type0x40. ECU launch permission is unconfirmed.";
 CM_ SG_ 505 WARNING_TEST_REQUEST "One-shot menu request number, distinct from the periodic transmission counter. Additional validation required.";
 
 BO_ 49 OEM_STEERING_WARNING_FLEXRAY: 31 XXX
