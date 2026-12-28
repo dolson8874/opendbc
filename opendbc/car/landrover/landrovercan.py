@@ -122,7 +122,8 @@ def create_hud_command_defender(packer, enable, latActive, cnt, left_lane, right
     raise ValueError('Expected explicit warning test support')
   if warning_test_supported and warning_test is not None:
     from opendbc.car.landrover.oem_warning_test import WarningTestCommand
-    if not isinstance(warning_test, WarningTestCommand):
+    from opendbc.car.landrover.warning_runtime_can import RuntimeCommand
+    if not isinstance(warning_test, (WarningTestCommand, RuntimeCommand)):
       raise ValueError('Expected a validated warning test command')
     values.update(warning_test.dbc_values())
 

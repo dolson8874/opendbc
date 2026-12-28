@@ -103,7 +103,8 @@ class CarController(CarControllerBase, MadsCarController):
 
   def set_warning_test(self, command, now_ns):
     from opendbc.car.landrover.oem_warning_test import WarningTestCommand
-    self.warning_test = command if isinstance(command, WarningTestCommand) else None
+    from opendbc.car.landrover.warning_runtime_can import RuntimeCommand
+    self.warning_test = command if isinstance(command, (WarningTestCommand, RuntimeCommand)) else None
     self.warning_test_until = now_ns + 100_000_000
 
   def update_rr_tx_feedback(self, can_packets):

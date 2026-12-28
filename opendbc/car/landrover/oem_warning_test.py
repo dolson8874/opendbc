@@ -67,6 +67,9 @@ class WarningTestRequest:
     selected = Mode(mode)
     if not self._update(now_ns, supported, allowed):
       return False
+    if selected not in wire_operations():
+      self.cancel('UNASSIGNED_WIRE')
+      return False
     if self.deadline is not None:
       return False  # Repeated clicks must not extend or queue another test.
     if request_number is not None and (type(request_number) is not int or not 0 <= request_number <= 255):

@@ -11,6 +11,7 @@
 //#define FLEXRAY_USE_PSCM_OUT 1
 
 enum { LANDROVER_HUD_UNKNOWN, LANDROVER_HUD_OFF, LANDROVER_HUD_ON, LANDROVER_HUD_LATERAL_HOLD };
+static const uint32_t LANDROVER_HUD_TIMEOUT_US = 200000U;
 // The host normally sends a heartbeat every 100 ms.
 static const uint32_t LANDROVER_RR_HEARTBEAT_TIMEOUT_US = 500000U;
 // Match the RR2017 host button parser. Hold the first CANCEL in the ACC domain.
@@ -291,7 +292,6 @@ static void landrover_hud_input_fault(void) {
 }
 
 static void landrover_check_input_timeouts(uint32_t now) {
-  const uint32_t LANDROVER_HUD_TIMEOUT_US = 200000U;
   const uint32_t LANDROVER_LKAS_BUTTON_TIMEOUT_US = 300000U;  // 0x24 is expected at 15 Hz.
   if (safety.landrover.landrover_hud_counter_valid && (safety_get_ts_elapsed(now, safety.landrover.landrover_hud_received) >= LANDROVER_HUD_TIMEOUT_US)) {
     safety.landrover.landrover_hud_counter_valid = false;
@@ -418,6 +418,39 @@ static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
       // A duplicate or out-of-order counter cannot refresh the state.
     }
   }
+}
+
+static bool landrover_warning_runtime_tx(const CANPacket_t *msg) {
+  const uint8_t kind = msg->data[2];
+  // Existing zero/cancel and historical old-image requests retain their behavior.
+  // The production host no longer generates the historical manual starts.
+  bool allowed = kind < 0x20U;
+  if (kind >= 0x20U) {
+    uint8_t crc = 0U;
+    for (uint8_t i = 1U; i <= 4U; i++) {
+      crc ^= msg->data[i];
+      for (uint8_t bit = 0U; bit < 8U; bit++) {
+        crc = (uint8_t)((crc << 1U) ^ (((crc & 0x80U) != 0U) ? 0x1DU : 0U));
+      }
+    }
+    const uint8_t flags = msg->data[3] & 0x7FU;
+    const bool valid = (GET_LEN(msg) == 8U) && !msg->extended && ((crc ^ 0xCCU) == msg->data[0]);
+    const bool live = safety.landrover.landrover_cruise_hud_bench && safety.landrover.landrover_hud_transport_valid &&
+                      (safety_get_ts_elapsed(safety_ts, safety.landrover.landrover_hud_received) < LANDROVER_HUD_TIMEOUT_US) &&
+                      !safety.safety_rx_checks_invalid;
+    allowed = valid && (kind == 0x20U) && (flags == 0U);  // Cancellation remains available.
+    if (valid && live) {
+      if (kind == 0x30U) {
+        allowed = ((flags & 0x68U) == 0x08U);  // ARM set; reserved bits5/6 clear.
+      } else if ((kind == 0x21U) || (kind == 0x22U)) {
+        allowed = (flags == 0x08U) && !safety.vehicle_moving && !safety.gas_pressed && !safety.brake_pressed &&
+                  !safety.controls_allowed && !safety.controls_allowed_lateral;
+      } else {
+        // Type40 (ADAS) and unknown types are not enabled by build11.
+      }
+    }
+  }
+  return allowed;
 }
 
 static void landrover_rx_hook(const CANPacket_t *msg) {
@@ -603,6 +636,9 @@ static bool landrover_tx_hook(const CANPacket_t *msg) {
     }
   }
 
+  if (!safety.landrover.landrover_rr2017 && (msg->addr == 0x1F9U)) {
+    tx = tx && landrover_warning_runtime_tx(msg);
+  }
   return tx;
 }
 

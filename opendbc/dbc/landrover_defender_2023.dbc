@@ -174,6 +174,11 @@ BO_ 496 LKAS_OP_TO_FLEXRAY: 8 comma
  SG_ Engaged : 55|1@0+ (1,0) [0|1] "" XXX
 
 BO_ 505 HUD_OP_TO_FLEXRAY: 8 comma
+ SG_ WARNING_RUNTIME_SHOW : 24|1@0+ (1,0) [0|1] "" XXX
+ SG_ WARNING_RUNTIME_AUDIO : 26|2@0+ (1,0) [0|3] "" XXX
+ SG_ WARNING_RUNTIME_ARM : 27|1@0+ (1,0) [0|1] "" XXX
+ SG_ WARNING_RUNTIME_LEVEL : 28|1@0+ (1,0) [0|1] "" XXX
+ SG_ WARNING_RUNTIME_RESERVED : 30|2@0+ (1,0) [0|3] "" XXX
  SG_ Lkas_checksum : 7|8@0+ (1,0) [0|255] "" XXX
  SG_ counter : 15|8@0+ (1,0) [0|255] "" XXX
  SG_ WARNING_TEST_COMMAND : 23|8@0+ (1,0) [0|255] "" XXX
@@ -245,7 +250,7 @@ CM_ SG_ 258 CruiseOn "Not equivalent to the CAN1 cruise HUD state. Additional va
 CM_ SG_ 397 GEAR_CODE_CANDIDATE_RAW "Additional validation required.";
 
 VAL_ 505 WARNING_TEST_COMMAND 0 "LEGACY_IDLE_CANCEL" 16 "FORMAT1_CANCEL" 17 "FORMAT1_HANDS_WARNING_TEST" 18 "FORMAT1_COMMON_ONLY" 19 "FORMAT1_HANDS_KIND" 20 "FORMAT1_COMMON_HANDS" 21 "FORMAT1_HANDS_FULL" 22 "FORMAT1_FRONT_DISPLAY" 23 "FORMAT1_FRONT_KIND" 24 "FORMAT1_COMMON_FRONT" 25 "FORMAT1_FRONT_FULL" 26 "FORMAT1_HANDS_END_WITH_M94" 27 "FORMAT1_HANDS_END_WITHOUT_M94" 28 "FORMAT1_CLEAR_ONLY";
-CM_ SG_ 505 WARNING_TEST_COMMAND "Requires exact supported FPGA firmware: build6 M70 only; build7 warning_test_nolog supports the twelve named tests. Earlier builds are unsupported.";
+CM_ SG_ 505 WARNING_TEST_COMMAND "Historical field name. Exact build11 uses 0x21/22 C1 and 0x30 runtime with named flags; legacy 0x11..1C is retired in the host. ADAS 0x40 is disabled in build11.";
 CM_ SG_ 505 WARNING_TEST_REQUEST "One-shot menu request number, distinct from the periodic transmission counter. Additional validation required.";
 
 BO_ 49 OEM_STEERING_WARNING_FLEXRAY: 31 XXX
@@ -254,6 +259,8 @@ BO_ 49 OEM_STEERING_WARNING_FLEXRAY: 31 XXX
  SG_ CYCLE_COUNTER_RAW : 15|8@0+ (1,0) [0|63] "raw" XXX
  SG_ CYCLE_MOD8 M : 8|3@1+ (1,0) [0|7] "raw" XXX
  SG_ DRIVER_HANDLE_WARNING_REQUEST_RAW m1 : 70|1@0+ (1,0) [0|1] "raw" XXX
+ SG_ Hud_Warn_Icon2 m1 : 62|1@0+ (1,0) [0|1] "raw" XXX
+ SG_ Hud_Warn_Icon m1 : 63|1@0+ (1,0) [0|1] "raw" XXX
  SG_ WARNING_C1_M120_RAW m1 : 120|1@0+ (1,0) [0|1] "raw" XXX
  SG_ WARNING_C2_PDU_CRC_RAW m2 : 87|8@0+ (1,0) [0|255] "raw" XXX
  SG_ WARNING_C2_M94_RAW m2 : 94|1@0+ (1,0) [0|1] "raw" XXX
@@ -264,6 +271,8 @@ BO_ 49 OEM_STEERING_WARNING_FLEXRAY: 31 XXX
 
 CM_ BO_ 49 "Read-only FlexRay source6 observation: original ID0x31, flags/cycle/payload/CRC envelope. Not a physical CAN0/1 receive requirement. Multiplexed fields require explicit cycle validity in the host reader. Additional validation is required.";
 CM_ SG_ 49 DRIVER_HANDLE_WARNING_REQUEST_RAW "OEM steering warning request candidate. Does not establish physical hand contact, steering intervention or a steering fault. Additional validation is required.";
+CM_ SG_ 49 Hud_Warn_Icon2 "Legacy warning-icon candidate. Additional validation required.";
+CM_ SG_ 49 Hud_Warn_Icon "Legacy warning-icon candidate. Additional validation required.";
 CM_ SG_ 49 WARNING_C2_M94_RAW "Correlated warning-state candidate; audible request and stage meaning are unconfirmed. Additional validation is required.";
 CM_ SG_ 49 WARNING_C2_M95_RAW "Correlated warning-state candidate. Additional validation is required.";
 CM_ SG_ 49 WARNING_C2_M96_RAW "Correlated warning-state candidate. Additional validation is required.";

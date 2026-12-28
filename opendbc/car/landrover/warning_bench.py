@@ -19,8 +19,10 @@ CLEAR = 'WARNING_C2_M94_RAW'
 COMMON = 'WARNING_C2_M95_RAW'
 FRONT_KIND = 'WARNING_C2_M96_RAW'
 HANDS_KIND = 'WARNING_C2_M97_RAW'
+ICON2 = 'Hud_Warn_Icon2'
+ICON = 'Hud_Warn_Icon'
 INNER_CRC = 'WARNING_C2_PDU_CRC_RAW'
-FIELDS = {1: (HANDS, FRONT), 2: (CLEAR, COMMON, FRONT_KIND, HANDS_KIND)}
+FIELDS = {1: (HANDS, FRONT, ICON2, ICON), 2: (CLEAR, COMMON, FRONT_KIND, HANDS_KIND)}
 
 
 # Immutable selected fields; no numeric ID/bit/scale duplication.
@@ -37,6 +39,8 @@ _SELECTIONS = {
   Mode.HANDS_END_WITH_M94: (HANDS, COMMON, HANDS_KIND),
   Mode.HANDS_END_WITHOUT_M94: (HANDS, COMMON, HANDS_KIND),
   Mode.CLEAR_ONLY: (CLEAR,),
+  Mode.HUD_WARN_ICON2: (ICON2,),
+  Mode.HUD_WARN_ICON: (ICON,),
 }
 
 
@@ -78,7 +82,7 @@ class WarningBenchTrial:
     self.signals = self.message.sigs
     if self.message.size != 31:
       raise ValueError('unsupported_framing_length')
-    for name in (HANDS, FRONT, CLEAR, COMMON, FRONT_KIND, HANDS_KIND):
+    for name in (HANDS, FRONT, CLEAR, COMMON, FRONT_KIND, HANDS_KIND, ICON2, ICON):
       sig = self.signals[name]
       if (sig.size, sig.factor, sig.offset, sig.is_signed) != (1, 1, 0, False):
         raise ValueError('incompatible_named_field')

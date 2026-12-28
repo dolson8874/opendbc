@@ -1,0 +1,23 @@
+VERSION "PC/RTL warning prototype v1; no operational firmware registered"
+
+NS_ :
+  CM_
+BS_:
+BU_: comma fpga
+
+BO_ 505 HUD_RUNTIME_PROTOTYPE: 8 comma
+ SG_ Lkas_checksum : 7|8@0+ (1,0) [0|255] "" fpga
+ SG_ counter : 15|8@0+ (1,0) [0|255] "" fpga
+ SG_ PROTOTYPE_TYPE : 23|8@0+ (1,0) [0|255] "" fpga
+ SG_ SHOW : 24|1@1+ (1,0) [0|1] "" fpga
+ SG_ AUDIO : 25|2@1+ (1,0) [0|3] "" fpga
+ SG_ ARM : 27|1@1+ (1,0) [0|1] "" fpga
+ SG_ LEVEL : 28|1@1+ (1,0) [0|1] "" fpga
+ SG_ RESERVED : 29|2@1+ (1,0) [0|3] "" fpga
+ SG_ EnAngle : 31|1@1+ (1,0) [0|1] "" fpga
+ SG_ EVENT_TOKEN : 39|8@0+ (1,0) [0|255] "" fpga
+ SG_ BYTE5_RAW : 47|8@0+ (1,0) [0|255] "" fpga
+ SG_ BYTE6_RAW : 55|8@0+ (1,0) [0|255] "" fpga
+ SG_ BYTE7_RAW : 63|8@0+ (1,0) [0|255] "" fpga
+
+CM_ BO_ 505 "PC/RTL prototype only. Preserve EnAngle and bytes5..7; CRC covers bytes1..4. Not a production DBC registration, transmitter or firmware capability.";

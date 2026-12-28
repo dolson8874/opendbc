@@ -6,7 +6,7 @@ from opendbc.can.dbc import DBC
 from opendbc.can.packer import set_value
 from opendbc.car.landrover.warning_bench import (
   WarningBenchTrial, Mode, mode_catalog, FIELDS, HANDS, FRONT, CLEAR, COMMON,
-  HANDS_KIND, FRONT_KIND, INNER_CRC,
+  HANDS_KIND, FRONT_KIND, INNER_CRC, ICON2, ICON,
 )
 from opendbc.car.landrover.oem_warning import MESSAGE, TIMEOUT_NS
 from opendbc.car.landrover.oem_warning_test import MAX_DURATION_NS
@@ -14,7 +14,7 @@ from opendbc.car.landrover.oem_warning_test import MAX_DURATION_NS
 
 MSG = DBC('landrover_defender_2023').name_to_msg[MESSAGE]
 S = MSG.sigs
-BITS = {HANDS: 70, FRONT: 120, CLEAR: 94, COMMON: 95, FRONT_KIND: 96, HANDS_KIND: 97}
+BITS = {HANDS: 70, FRONT: 120, CLEAR: 94, COMMON: 95, FRONT_KIND: 96, HANDS_KIND: 97, ICON2: 62, ICON: 63}
 EXPECTED = {
   Mode.HANDS_DISPLAY: (HANDS,), Mode.COMMON_ONLY: (COMMON,), Mode.HANDS_KIND: (HANDS_KIND,),
   Mode.COMMON_HANDS: (COMMON, HANDS_KIND), Mode.HANDS_FULL: (HANDS, COMMON, HANDS_KIND),
@@ -23,6 +23,8 @@ EXPECTED = {
   Mode.HANDS_END_WITH_M94: (HANDS, COMMON, HANDS_KIND),
   Mode.HANDS_END_WITHOUT_M94: (HANDS, COMMON, HANDS_KIND),
   Mode.CLEAR_ONLY: (CLEAR,),
+  Mode.HUD_WARN_ICON2: (ICON2,),
+  Mode.HUD_WARN_ICON: (ICON,),
 }
 
 

@@ -59,3 +59,16 @@ input and source6 predicted-counter/prior-body output need not match bytes.
 No new confidence/application ACK, unique frame ID or cache-age stamp is added.
 Only the delivered BIN and curated manifest are bundled; FPGA source, BIT/MCS,
 ZIP and generated build reports are excluded.
+
+## Build11 warning runtime trial
+
+`build11-warning-runtime-prototype/` is a separate2.0.0/build11 choice, source
+`5be935e20b44dae461fe3f5a54fcd4e307172d7f` (FPGA owner local-only).
+BIN1,490,908 bytes/SHA256
+`c6aa064a5620a2824a19e025099f228110d3d92e11fb33699d07a04d27e6e297`;
+SPIx4/address0/erase-end0x170000. Explicit trial display/event/manual2s,
+pulse30ms/quiet20ms/cap3 describe OR windows, not physical tone validation.
+LEVEL follows fresh SHOW. ADAS is OFF and legacy12 starts are unsupported by
+this successor. Raw4/5/6 and diagnostics are preserved. Build6 is still both
+default and restoration; build10 remains independently selectable. Current
+image/container hashes were checked on PC; actual Flash/ECU/audio is unverified.

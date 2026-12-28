@@ -22,6 +22,14 @@ class Mode(str, Enum):
   HANDS_END_WITH_M94 = 'hands_end_with_m94'
   HANDS_END_WITHOUT_M94 = 'hands_end_without_m94'
   CLEAR_ONLY = 'clear_only'
+  HUD_WARN_ICON2 = 'hud_warn_icon2'
+  HUD_WARN_ICON = 'hud_warn_icon'
+
+
+# A menu/PC fixture entry is not a wire assignment. Internal FPGA modes 13/14
+# already serve cleanup; no external opcode or supporting identity is agreed.
+PENDING_MODES = (Mode.HUD_WARN_ICON2, Mode.HUD_WARN_ICON)
+BUILD10_MODES = tuple(mode for mode in Mode if mode not in PENDING_MODES)
 
 
 def build6_mode_supported(mode):
@@ -46,7 +54,7 @@ def firmware_key(value):
 def supported_modes(firmware):
   key = firmware_key(firmware)
   if key in TRIAL_FIRMWARE:
-    return tuple(Mode)
+    return BUILD10_MODES
   return (Mode.HANDS_DISPLAY,) if key == BUILD6 else ()
 
 
@@ -55,7 +63,7 @@ def raw_logging_supported(firmware):
   key = firmware_key(firmware)
   if key == BUILD7_TRIAL:
     return False
-  return True if key in ((2, 0, 0, 5), BUILD6, BUILD9_LEGACY, BUILD10_TRIAL) else None
+  return True if key in ((2, 0, 0, 5), BUILD6, BUILD9_LEGACY, BUILD10_TRIAL, (2, 0, 0, 11)) else None
 
 
 def mode_supported(mode, firmware):
@@ -74,8 +82,11 @@ def wire_operations():
     'FORMAT1_FRONT_KIND', 'FORMAT1_COMMON_FRONT', 'FORMAT1_FRONT_FULL',
     'FORMAT1_HANDS_END_WITH_M94', 'FORMAT1_HANDS_END_WITHOUT_M94', 'FORMAT1_CLEAR_ONLY',
   )
-  return {mode: names[label] for mode, label in zip(Mode, labels, strict=True)}
+  return {mode: names[label] for mode, label in zip(BUILD10_MODES, labels, strict=True)}
 
 
 def operation_for_mode(mode):
-  return wire_operations()[Mode(mode)]
+  selected = Mode(mode)
+  if selected not in wire_operations():
+    raise ValueError('FPGA wire operation not assigned')
+  return wire_operations()[selected]
