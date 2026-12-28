@@ -8,6 +8,7 @@ from opendbc.car.common.conversions import Conversions as CV
 from opendbc.car.interfaces import CarInterfaceBase
 from opendbc.car.landrover.carcontroller import CarController
 from opendbc.car.landrover.carstate import CarState
+from opendbc.car.landrover.diagnostic_query import get_fw_query_policy
 from opendbc.car.landrover.radar_interface import RadarInterface
 from opendbc.car.landrover.rr2017_cruise import RR2017StockCruise, rr2017_can_time_ns, rr2017_cluster_set_speed_kph
 from opendbc.car.landrover.values import CAR, LandroverFlags
@@ -18,6 +19,7 @@ class CarInterface(CarInterfaceBase):
   CarState = CarState
   CarController = CarController
   RadarInterface = RadarInterface
+  get_fw_query_policy = staticmethod(get_fw_query_policy)
 
   def __init__(self, CP, CP_SP):
     super().__init__(CP, CP_SP)

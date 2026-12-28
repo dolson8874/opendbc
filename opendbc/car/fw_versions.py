@@ -10,7 +10,9 @@ from opendbc.car.carlog import carlog
 from opendbc.car.structs import CarParams
 from opendbc.car.ecu_addrs import get_ecu_addrs
 from opendbc.car.fingerprints import FW_VERSIONS
-from opendbc.car.fw_query_definitions import ESSENTIAL_ECUS, AddrType, EcuAddrBusType, FwQueryConfig, LiveFwVersions, OfflineFwVersions
+from opendbc.car.fw_query_definitions import (
+  DEFAULT_DIAGNOSTIC_QUERY_POLICY, ESSENTIAL_ECUS, DiagnosticQueryPolicy, AddrType, EcuAddrBusType, FwQueryConfig, LiveFwVersions, OfflineFwVersions,
+)
 from opendbc.car.interfaces import get_interface_attr
 from opendbc.car.isotp_parallel_query import IsoTpParallelQuery
 
@@ -170,24 +172,29 @@ def match_fw_to_car(fw_versions: list[CarParams.CarFw], vin: str, allow_exact: b
   return True, set()
 
 
-def get_present_ecus(can_recv: CanRecvCallable, can_send: CanSendCallable, set_obd_multiplexing: ObdCallback) -> set[EcuAddrBusType]:
+def get_present_ecus(can_recv: CanRecvCallable, can_send: CanSendCallable, set_obd_multiplexing: ObdCallback,
+                     query_policy: DiagnosticQueryPolicy = DEFAULT_DIAGNOSTIC_QUERY_POLICY) -> set[EcuAddrBusType]:
   # queries are split by OBD multiplexing mode
-  queries: dict[bool, list[list[EcuAddrBusType]]] = {True: [], False: []}
-  parallel_queries: dict[bool, list[EcuAddrBusType]] = {True: [], False: []}
+  modes = (True, False) if query_policy.obd_multiplexing is None else (query_policy.obd_multiplexing,)
+  queries: dict[bool, list[list[EcuAddrBusType]]] = {mode: [] for mode in modes}
+  parallel_queries: dict[bool, list[EcuAddrBusType]] = {mode: [] for mode in modes}
   responses: set[EcuAddrBusType] = set()
 
   for brand, config, r in REQUESTS:
+    if not query_policy.allows_bus(r.bus):
+      continue
+    mode = query_policy.mode(r.obd_multiplexing)
     for ecu_type, addr, sub_addr in config.get_all_ecus(VERSIONS[brand]):
       # Only query ecus in whitelist if whitelist is not empty
       if len(r.whitelist_ecus) == 0 or ecu_type in r.whitelist_ecus:
         a = (addr, sub_addr, r.bus)
         # Build set of queries
         if sub_addr is None:
-          if a not in parallel_queries[r.obd_multiplexing]:
-            parallel_queries[r.obd_multiplexing].append(a)
+          if a not in parallel_queries[mode]:
+            parallel_queries[mode].append(a)
         else:  # subaddresses must be queried one by one
-          if [a] not in queries[r.obd_multiplexing]:
-            queries[r.obd_multiplexing].append([a])
+          if [a] not in queries[mode]:
+            queries[mode].append([a])
 
         # Build set of expected responses to filter
         response_addr = uds.get_rx_addr_for_tx_addr(addr, r.rx_offset)
@@ -225,7 +232,8 @@ def get_brand_ecu_matches(ecu_rx_addrs: set[EcuAddrBusType]) -> dict[str, list[b
 
 
 def get_fw_versions_ordered(can_recv: CanRecvCallable, can_send: CanSendCallable, set_obd_multiplexing: ObdCallback, vin: str,
-                            ecu_rx_addrs: set[EcuAddrBusType], timeout: float = 0.1, progress: bool = False) -> list[CarParams.CarFw]:
+                            ecu_rx_addrs: set[EcuAddrBusType], timeout: float = 0.1, progress: bool = False,
+                            query_policy: DiagnosticQueryPolicy = DEFAULT_DIAGNOSTIC_QUERY_POLICY) -> list[CarParams.CarFw]:
   """Queries for FW versions ordering brands by likelihood, breaks when exact match is found"""
 
   all_car_fw = []
@@ -238,7 +246,8 @@ def get_fw_versions_ordered(can_recv: CanRecvCallable, can_send: CanSendCallable
     if True not in brand_matches[brand]:
       continue
 
-    car_fw = get_fw_versions(can_recv, can_send, set_obd_multiplexing, query_brand=brand, timeout=timeout, progress=progress)
+    car_fw = get_fw_versions(can_recv, can_send, set_obd_multiplexing, query_brand=brand, timeout=timeout, progress=progress,
+                              query_policy=query_policy)
     all_car_fw.extend(car_fw)
 
     # If there is a match using this brand's FW alone, finish querying early
@@ -250,7 +259,10 @@ def get_fw_versions_ordered(can_recv: CanRecvCallable, can_send: CanSendCallable
 
 
 def get_fw_versions(can_recv: CanRecvCallable, can_send: CanSendCallable, set_obd_multiplexing: ObdCallback, query_brand: str | None = None,
-                    extra: dict[str, OfflineFwVersions] | None = None, timeout: float = 0.1, progress: bool = False) -> list[CarParams.CarFw]:
+                    extra: dict[str, OfflineFwVersions] | None = None, timeout: float = 0.1, progress: bool = False,
+                    query_policy: DiagnosticQueryPolicy = DEFAULT_DIAGNOSTIC_QUERY_POLICY) -> list[CarParams.CarFw]:
+  if query_policy.obd_multiplexing is not None:
+    set_obd_multiplexing(query_policy.obd_multiplexing)
   versions = VERSIONS.copy()
 
   if query_brand is not None:
@@ -283,13 +295,13 @@ def get_fw_versions(can_recv: CanRecvCallable, can_send: CanSendCallable, set_ob
 
   # Get versions and build capnp list to put into CarParams
   car_fw = []
-  requests = [(brand, config, r) for brand, config, r in REQUESTS if is_brand(brand, query_brand)]
+  requests = [(brand, config, r) for brand, config, r in REQUESTS if is_brand(brand, query_brand) and query_policy.allows_bus(r.bus)]
   for addr_group in tqdm(addrs, disable=not progress):  # split by subaddr, if any
     for addr_chunk in chunks(addr_group):
       for brand, config, r in requests:
         # Toggle OBD multiplexing for each request
         if r.bus % 4 == 1:
-          set_obd_multiplexing(r.obd_multiplexing)
+          set_obd_multiplexing(query_policy.mode(r.obd_multiplexing))
 
         try:
           query_addrs = [(a, s) for (b, a, s) in addr_chunk if b in (brand, 'any') and
@@ -308,7 +320,7 @@ def get_fw_versions(can_recv: CanRecvCallable, can_send: CanSendCallable, set_ob
               f.brand = brand
               f.bus = r.bus
               f.logging = r.logging or (f.ecu, tx_addr, sub_addr) in config.extra_ecus
-              f.obdMultiplexing = r.obd_multiplexing
+              f.obdMultiplexing = query_policy.mode(r.obd_multiplexing)
 
               if sub_addr is not None:
                 f.subAddress = sub_addr

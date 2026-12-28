@@ -82,6 +82,22 @@ class StdQueries:
   KWP_VIN_RESPONSE = b'\x61\x81'
 
 
+@dataclass(frozen=True)
+class DiagnosticQueryPolicy:
+  """Physical-port constraints for a currently selected platform, not a cached identity."""
+  blocked_buses: frozenset[int] = frozenset()
+  obd_multiplexing: bool | None = None
+
+  def allows_bus(self, bus: int) -> bool:
+    return bus not in self.blocked_buses
+
+  def mode(self, requested: bool) -> bool:
+    return requested if self.obd_multiplexing is None else self.obd_multiplexing
+
+
+DEFAULT_DIAGNOSTIC_QUERY_POLICY = DiagnosticQueryPolicy()
+
+
 @dataclass
 class Request:
   request: list[bytes]

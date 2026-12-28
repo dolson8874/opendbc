@@ -2,10 +2,11 @@ import os
 import time
 
 from opendbc.car import gen_empty_fingerprint
-from opendbc.car.can_definitions import CanRecvCallable, CanSendCallable
+from opendbc.car.can_definitions import CanData, CanRecvCallable, CanSendCallable
 from opendbc.car.carlog import carlog
 from opendbc.car.structs import CarParams, CarParamsT
 from opendbc.car.fingerprints import eliminate_incompatible_cars, all_legacy_fingerprint_cars
+from opendbc.car.fw_query_definitions import DiagnosticQueryPolicy
 from opendbc.car.fw_versions import ObdCallback, get_fw_versions_ordered, get_present_ecus, match_fw_to_car
 from opendbc.car.mock.values import CAR as MOCK
 from opendbc.car.values import BRANDS
@@ -39,6 +40,22 @@ def _get_interface_names() -> dict[str, list[str]]:
 # imports from directory opendbc/car/<name>/
 interface_names = _get_interface_names()
 interfaces = load_interfaces(interface_names)
+
+
+def get_fw_query_policy(fixed_fingerprint: str | None) -> DiagnosticQueryPolicy:
+  candidate = fixed_fingerprint or os.environ.get('FINGERPRINT', "")
+  interface = interfaces.get(candidate)
+  policy = getattr(interface, "get_fw_query_policy", None)
+  return policy(candidate) if policy is not None else DiagnosticQueryPolicy()
+
+
+def diagnostic_can_send(can_send: CanSendCallable, policy: DiagnosticQueryPolicy) -> CanSendCallable:
+  def send(msgs: list[CanData]) -> None:
+    # Reject the entire batch before sending a prefix; this guard is query-local.
+    if any(not policy.allows_bus(msg.src) for msg in msgs):
+      raise ValueError("Diagnostic request targets a reserved CAN bus")
+    can_send(msgs)
+  return send
 
 
 def can_fingerprint(can_recv: CanRecvCallable) -> tuple[str | None, dict[int, dict]]:
@@ -91,7 +108,12 @@ def fingerprint(can_recv: CanRecvCallable, can_send: CanSendCallable, set_obd_mu
   disable_fw_cache = os.environ.get('DISABLE_FW_CACHE', False)
   ecu_rx_addrs = set()
 
+  query_policy = get_fw_query_policy(fixed_fingerprint)
+  query_send = diagnostic_can_send(can_send, query_policy)
   start_time = time.monotonic()
+  if query_policy.obd_multiplexing is not None:
+    # Also verify the physical mode when using cached FW or SKIP_FW_QUERY.
+    set_obd_multiplexing(query_policy.obd_multiplexing)
   if not skip_fw_query:
     if cached_params is not None and cached_params.brand != "mock" and len(cached_params.carFw) > 0 and \
        (cached_params.carVin != VIN_UNKNOWN or os.environ.get("REPLAY")) and not disable_fw_cache:
@@ -101,13 +123,19 @@ def fingerprint(can_recv: CanRecvCallable, can_send: CanSendCallable, set_obd_mu
       cached = True
     else:
       carlog.warning("Getting VIN & FW versions")
-      # enable OBD multiplexing for VIN query
-      # NOTE: this takes ~0.1s and is relied on to allow sendcan subscriber to connect in time
-      set_obd_multiplexing(True)
-      # VIN query only reliably works through OBDII
-      vin_rx_addr, vin_rx_bus, vin = get_vin(can_recv, can_send, (0, 1))
-      ecu_rx_addrs = get_present_ecus(can_recv, can_send, set_obd_multiplexing)
-      car_fw = get_fw_versions_ordered(can_recv, can_send, set_obd_multiplexing, vin, ecu_rx_addrs)
+      # Confirm the requested physical mode before VIN; a reserved bus keeps its normal route.
+      # NOTE: this handshake also allows the sendcan subscriber to connect in time.
+      try:
+        set_obd_multiplexing(query_policy.mode(True))
+        # Preserve the VIN API's supported buses; do not invent a CAN2 VIN route.
+        vin_buses = tuple(bus for bus in (0, 1) if query_policy.allows_bus(bus))
+        vin_rx_addr, vin_rx_bus, vin = get_vin(can_recv, query_send, vin_buses)
+        ecu_rx_addrs = get_present_ecus(can_recv, query_send, set_obd_multiplexing, query_policy=query_policy)
+        car_fw = get_fw_versions_ordered(can_recv, query_send, set_obd_multiplexing, vin, ecu_rx_addrs,
+                                         query_policy=query_policy)
+      finally:
+        if query_policy.obd_multiplexing is not None:
+          set_obd_multiplexing(query_policy.obd_multiplexing)
       cached = False
 
     exact_fw_match, fw_candidates = match_fw_to_car(car_fw, vin)
