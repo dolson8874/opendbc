@@ -5,11 +5,12 @@ BUILD11 = (2, 0, 0, 11)
 BUILD11_IMAGE_SHA256 = 'c6aa064a5620a2824a19e025099f228110d3d92e11fb33699d07a04d27e6e297'
 BUILD13 = (2, 0, 0, 13)
 BUILD13_IMAGE_SHA256 = 'f34ca0ca753477c064fb201e40e6cf7f9c7e9d2e97e17a40095b82470646c77f'
+BUILD14 = (2, 0, 0, 14)
 BOUND_NS = 2_000_000_000  # C1/audio profile only; ADAS uses its independent heartbeat lease.
 
 
 def supported(identity):
-  return type(identity) is tuple and identity == BUILD13
+  return type(identity) is tuple and identity in (BUILD13, BUILD14)
 
 
 @dataclass(frozen=True)

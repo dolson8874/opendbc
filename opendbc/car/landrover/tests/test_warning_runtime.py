@@ -101,8 +101,8 @@ def test_other_visual_steering_or_collision_alerts_are_not_implicitly_mapped(ale
 
 
 @pytest.mark.parametrize('firmware', [(2, 0, 0, n) for n in range(15)] + [None, (9, 9, 9, 99)])
-def test_only_exact_new_build13_admits_runtime_proposal(firmware):
-  assert runtime_supported(firmware) == (firmware == (2, 0, 0, 13))
+def test_only_exact_build13_and_14_admit_runtime_proposal(firmware):
+  assert runtime_supported(firmware) == (firmware in ((2, 0, 0, 13), (2, 0, 0, 14)))
 
 
 @pytest.mark.parametrize('timing', [0, -1, True, 1.0, None])

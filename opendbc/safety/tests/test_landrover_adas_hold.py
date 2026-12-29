@@ -51,7 +51,7 @@ def test_fresh_release_press_and_same_token_forward_heartbeat(safety):
   assert safety.safety_tx_hook(frame(0x40, 9, token=2, counter=15))
 
 
-@pytest.mark.parametrize('build', [6, 10, 11, 12, 14])
+@pytest.mark.parametrize('build', [6, 10, 11, 12, 15])
 def test_other_images_never_admit_hold(safety, build):
   prepared(safety, build)
   assert not safety.safety_tx_hook(frame(0x40, 9))
@@ -143,3 +143,8 @@ def test_warning_events_advance_the_shared_token_history(safety):
   button(safety, False)
   button(safety, True)
   assert safety.safety_tx_hook(frame(0x40, 9, token=201, counter=7))
+
+
+def test_build14_preserves_legacy_hold_profile(safety):
+  prepared(safety, 14)
+  assert safety.safety_tx_hook(frame(0x40, 9, token=1, counter=250))

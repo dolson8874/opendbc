@@ -176,3 +176,17 @@ def test_fw_queries_preserve_can0_can2(monkeypatch, requests, ordered):
   assert modes == [False]
   assert {f.bus for f in result} == {0, 2}
   assert not any(f.obdMultiplexing for f in result)
+
+
+def test_live_port_policy_does_not_force_a_vehicle_identity(monkeypatch):
+  for key in ('FINGERPRINT','SKIP_FW_QUERY','DISABLE_FW_CACHE'):
+    monkeypatch.delenv(key,raising=False)
+  modes=[]
+  monkeypatch.setattr(car_helpers,'get_vin',Mock(return_value=(-1,-1,VIN_UNKNOWN)))
+  monkeypatch.setattr(car_helpers,'get_present_ecus',Mock(return_value=set()))
+  monkeypatch.setattr(car_helpers,'get_fw_versions_ordered',Mock(return_value=[]))
+  monkeypatch.setattr(car_helpers,'match_fw_to_car',lambda *a:(True,set()))
+  monkeypatch.setattr(car_helpers,'can_fingerprint',lambda recv:(None,{}))
+  result=car_helpers.fingerprint(Mock(),Mock(),modes.append,None,None,query_policy=POLICY)
+  assert result[0] is None and modes and not any(modes)
+  assert car_helpers.get_vin.call_args.args[2]==(0,)

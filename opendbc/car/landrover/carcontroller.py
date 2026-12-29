@@ -97,6 +97,9 @@ class CarController(CarControllerBase, MadsCarController):
     self.rr_tx_accepted = False
     self.warning_test = None
     self.warning_test_until = 0
+    self.byte_test = None
+    self.byte_test_codec = None
+    self.byte_test_counter = 0
 
     # Vehicle model used for lateral limiting
     self.VM = VehicleModel(CP)
@@ -104,6 +107,13 @@ class CarController(CarControllerBase, MadsCarController):
   def set_warning_test(self, command, now_ns):
     from opendbc.car.landrover.oem_warning_test import WarningTestCommand
     from opendbc.car.landrover.warning_runtime_can import RuntimeCommand
+    from opendbc.car.landrover.warning_byte_can import VehicleTrialCommands, ByteRequest
+    self.byte_test = None
+    if isinstance(command, VehicleTrialCommands):
+      request = command.byte
+      if isinstance(request, ByteRequest) and request.created_ns <= now_ns < request.valid_until_ns:
+        self.byte_test = request
+      command = command.hud
     self.warning_test = command if isinstance(command, (WarningTestCommand, RuntimeCommand)) else None
     self.warning_test_until = now_ns + 100_000_000
 
@@ -240,6 +250,14 @@ class CarController(CarControllerBase, MadsCarController):
             self.frame % 255,
             left_lane, right_lane,
             warning_test=warning_test, warning_test_supported=warning_test is not None))
+        if self.byte_test is not None and self.byte_test.created_ns <= now_nanos < self.byte_test.valid_until_ns:
+          if self.byte_test_codec is None:
+            from opendbc.car.landrover.warning_byte_wire import ByteWireCodec
+            self.byte_test_codec = ByteWireCodec(self.packer, 'WARNING_BYTE_COMMAND')
+          addr, data, bus = self.byte_test_codec.encode(counter=self.byte_test_counter,
+                                                       trial=self.byte_test.trial, token=self.byte_test.token)
+          can_sends.append(CanData(addr, data, bus))
+          self.byte_test_counter = (self.byte_test_counter + 1) % 256
 
     new_actuators = actuators.as_builder()
     new_actuators.steeringAngleDeg = self.apply_angle_last

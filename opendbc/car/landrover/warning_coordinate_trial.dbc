@@ -1,0 +1,60 @@
+VERSION "PC fixtures only; no supported firmware or runtime registration"
+NS_ :
+BS_:
+BU_: Observer
+
+BO_ 49 FR31_COORDINATE_FIXTURE: 31 Observer
+ SG_ HEADER_FLAGS_RAW : 7|8@0+ (1,0) [0|31] "raw" Observer
+ SG_ HEADER_NFI_RAW : 2|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ CYCLE_COUNTER_RAW : 15|8@0+ (1,0) [0|63] "raw" Observer
+ SG_ CYCLE_MOD8 M : 8|3@1+ (1,0) [0|7] "raw" Observer
+ SG_ PAYLOAD_BYTE_00 : 16|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_01 : 24|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_02 : 32|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_03 : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_04 : 48|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_05 : 56|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_06 : 64|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_07 : 72|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_08 : 80|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_09 : 88|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_10 : 96|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_11 : 104|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_12 : 112|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_13 : 120|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_14 : 128|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_15 : 136|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_16 : 144|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_17 : 152|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_18 : 160|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_19 : 168|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_20 : 176|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_21 : 184|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_22 : 192|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_23 : 200|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_24 : 208|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ PAYLOAD_BYTE_25 : 216|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ C2_PDU_CRC_RAW m2 : 87|8@0+ (1,0) [0|255] "raw" Observer
+ SG_ C2_COUNTER_RAW m2 : 91|4@0+ (1,0) [0|15] "raw" Observer
+ SG_ FRAME_CRC24_RAW : 231|24@0+ (1,0) [0|16777215] "raw" Observer
+ SG_ WARNING_C1_M121_RAW m1 : 121|1@0+ (1,0) [0|1] "raw" Observer
+ SG_ WARNING_C1_M160_RAW m1 : 160|1@0+ (1,0) [0|1] "raw" Observer
+ SG_ WARNING_C1_M161_RAW m1 : 161|1@0+ (1,0) [0|1] "raw" Observer
+ SG_ WARNING_C1_M162_RAW m1 : 162|1@0+ (1,0) [0|1] "raw" Observer
+ SG_ WARNING_C1_M164_RAW m1 : 164|1@0+ (1,0) [0|1] "raw" Observer
+
+CM_ BO_ 49 "PC-only raw byte view. Envelope includes flags/cycle before 26-byte payload. Only cycle mod8=1/2; protected metadata, checksum and counter remain immutable user targets. Not an executable CAN format.";
+
+BO_ 508 FR31_BYTE_TRIAL_V1_FIXTURE: 8 Observer
+ SG_ PACKET_CRC : 0|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ TRANSPORT_COUNTER : 8|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ COMMAND_KIND : 16|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ EVENT_TOKEN : 24|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ CLASS2 : 32|1@1+ (1,0) [0|1] "raw" Observer
+ SG_ PAYLOAD_INDEX : 33|5@1+ (1,0) [0|31] "raw" Observer
+ SG_ COORD_RESERVED : 38|2@1+ (1,0) [0|3] "raw" Observer
+ SG_ TARGET_MASK : 40|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ TARGET_VALUE : 48|8@1+ (1,0) [0|255] "raw" Observer
+ SG_ OPERATION_RAW : 56|8@1+ (1,0) [0|255] "raw" Observer
+
+CM_ BO_ 508 "FPGA wire-v1 candidate 2026-12-29, PC fixture only. Not registered for CarState or CarController, not Panda permission or installed firmware support.";

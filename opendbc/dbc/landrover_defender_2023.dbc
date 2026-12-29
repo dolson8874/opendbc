@@ -258,6 +258,7 @@ BO_ 49 OEM_STEERING_WARNING_FLEXRAY: 31 XXX
  SG_ HEADER_NFI_RAW : 2|1@1+ (1,0) [0|1] "raw" XXX
  SG_ CYCLE_COUNTER_RAW : 15|8@0+ (1,0) [0|63] "raw" XXX
  SG_ CYCLE_MOD8 M : 8|3@1+ (1,0) [0|7] "raw" XXX
+ SG_ WARNING_C1_M69_RAW m1 : 69|1@0+ (1,0) [0|1] "raw" XXX
  SG_ DRIVER_HANDLE_WARNING_REQUEST_RAW m1 : 70|1@0+ (1,0) [0|1] "raw" XXX
  SG_ Hud_Warn_Icon2 m1 : 62|1@0+ (1,0) [0|1] "raw" XXX
  SG_ Hud_Warn_Icon m1 : 63|1@0+ (1,0) [0|1] "raw" XXX
@@ -280,3 +281,19 @@ CM_ SG_ 49 WARNING_C2_M97_RAW "Correlated warning-state candidate. Additional va
 
 CM_ SG_ 49 WARNING_C1_M120_RAW "Forward-warning display candidate. Additional validation required.";
 CM_ SG_ 49 WARNING_C2_PDU_CRC_RAW "Fixed seven-byte inner CRC observation for cycle class 2; no warning semantics inferred.";
+
+CM_ SG_ 49 WARNING_C1_M69_RAW "Legacy WarnDriverHandleBoth candidate. Additional validation required.";
+
+BO_ 508 WARNING_BYTE_COMMAND: 8 XXX
+ SG_ PACKET_CRC : 0|8@1+ (1,0) [0|255] "raw" XXX
+ SG_ TRANSPORT_COUNTER : 8|8@1+ (1,0) [0|255] "raw" XXX
+ SG_ COMMAND_KIND : 16|8@1+ (1,0) [0|255] "raw" XXX
+ SG_ EVENT_TOKEN : 24|8@1+ (1,0) [0|255] "raw" XXX
+ SG_ CLASS2 : 32|1@1+ (1,0) [0|1] "raw" XXX
+ SG_ PAYLOAD_INDEX : 33|5@1+ (1,0) [0|31] "raw" XXX
+ SG_ COORD_RESERVED : 38|2@1+ (1,0) [0|3] "raw" XXX
+ SG_ TARGET_MASK : 40|8@1+ (1,0) [0|255] "raw" XXX
+ SG_ TARGET_VALUE : 48|8@1+ (1,0) [0|255] "raw" XXX
+ SG_ OPERATION_RAW : 56|8@1+ (1,0) [0|255] "raw" XXX
+
+CM_ BO_ 508 "Defender build14 trial-only byte request; CRC bytes1..7. Requires verified current firmware, parked/disengaged context, finite hold and explicit local start. No control permission implied.";

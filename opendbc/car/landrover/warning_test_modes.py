@@ -63,7 +63,7 @@ def raw_logging_supported(firmware):
   key = firmware_key(firmware)
   if key == BUILD7_TRIAL:
     return False
-  return True if key in ((2, 0, 0, 5), BUILD6, BUILD9_LEGACY, BUILD10_TRIAL, (2, 0, 0, 11), (2, 0, 0, 13)) else None
+  return True if key in ((2, 0, 0, 5), BUILD6, BUILD9_LEGACY, BUILD10_TRIAL, (2, 0, 0, 11), (2, 0, 0, 13), (2, 0, 0, 14)) else None
 
 
 def mode_supported(mode, firmware):

@@ -51,6 +51,20 @@ typedef struct {
   uint8_t runtime_token;
   bool adas_counter_seen;
   uint8_t adas_counter;
+  bool byte_build14;
+  bool byte_park;
+  bool byte_gas;
+  bool byte_brake;
+  bool byte_counter_seen;
+  uint8_t byte_counter;
+  uint32_t byte_received_ts;
+  bool byte_token_seen;
+  uint8_t byte_token;
+  bool byte_active;
+  uint32_t byte_active_ts;
+  uint32_t byte_settings;
+  bool byte_neutral;
+  uint32_t byte_neutral_ts;
 } LandroverSafetyState;
 
 #endif

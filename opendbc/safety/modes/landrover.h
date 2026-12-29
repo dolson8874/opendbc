@@ -441,6 +441,8 @@ static void landrover_adas_withdraw(void) {
   safety.landrover.adas_neutral = false;
 }
 
+#include "opendbc/safety/modes/landrover_byte_trial.h"
+
 static void landrover_adas_observe(const CANPacket_t *msg) {
   if (safety.landrover.landrover_cruise_hud_bench) {
     int index = -1;
@@ -469,7 +471,12 @@ static void landrover_adas_observe(const CANPacket_t *msg) {
       if (valid) {
         safety.landrover.adas_input_ts[index] = safety_ts;
         safety.landrover.adas_input_mask |= mask;
-        if (index == 0) { safety.landrover.adas_drive = (msg->data[5] & 3U) == 3U; }
+        if (index == 0) {
+          safety.landrover.adas_drive = (msg->data[5] & 3U) == 3U;
+          safety.landrover.byte_park = (msg->data[5] & 3U) == 0U;
+        }
+        if (index == 3) { safety.landrover.byte_gas = GET_BIT(msg, 58U); }
+        if (index == 4) { safety.landrover.byte_brake = GET_BIT(msg, 22U); }
         if ((index == 1) || (index == 2)) {
           safety.landrover.adas_wheels_stopped[index - 1] =
             ((msg->data[2] & 0x7FU) == 0U) && (msg->data[3] == 0U) &&
@@ -477,8 +484,11 @@ static void landrover_adas_observe(const CANPacket_t *msg) {
         }
         if (index == 6) {
           safety.landrover.adas_build13 = (msg->data[1] == 2U) && (msg->data[2] == 0U) &&
-            (msg->data[3] == 0U) && (msg->data[4] == 13U) && (msg->data[5] == 0U) &&
+            (msg->data[3] == 0U) && ((msg->data[4] == 13U) || (msg->data[4] == 14U)) && (msg->data[5] == 0U) &&
             (msg->data[6] == 0U) && (msg->data[7] == 0U);
+          const bool byte_build14 = safety.landrover.adas_build13 && (msg->data[4] == 14U);
+          if (byte_build14 != safety.landrover.byte_build14) { landrover_byte_withdraw(); }
+          safety.landrover.byte_build14 = byte_build14;
         }
         if ((index == 5) && safety.landrover.adas_neutral && !safety.landrover.adas_active) {
           if (!GET_BIT(msg, 13U)) {
@@ -497,11 +507,15 @@ static void landrover_adas_observe(const CANPacket_t *msg) {
       }
     }
     if (safety.landrover.adas_active && !landrover_adas_context_valid()) { landrover_adas_withdraw(); }
+    if ((safety.landrover.byte_active || safety.landrover.byte_neutral) && !landrover_byte_context()) {
+      landrover_byte_withdraw();
+    }
   }
 }
 
 static bool landrover_warning_runtime_tx(const CANPacket_t *msg) {
   const uint8_t kind = msg->data[2];
+  if ((kind == 0x21U) || (kind == 0x22U) || (kind == 0x30U) || (kind == 0x40U)) { landrover_byte_withdraw(); }
   uint8_t crc = 0U;
   for (uint8_t i = 1U; i <= 4U; i++) {
     crc ^= msg->data[i];
@@ -672,6 +686,9 @@ static void landrover_rx_hook(const CANPacket_t *msg) {
     }
     if (safety.landrover.adas_active && !landrover_adas_context_valid()) { landrover_adas_withdraw(); }
     landrover_defender_link_gate();
+    if ((safety.landrover.byte_active || safety.landrover.byte_neutral) && !landrover_byte_context()) {
+      landrover_byte_withdraw();
+    }
   }
 }
 
@@ -755,6 +772,9 @@ static bool landrover_tx_hook(const CANPacket_t *msg) {
   if (!safety.landrover.landrover_rr2017 && (msg->addr == 0x1F9U)) {
     tx = tx && landrover_warning_runtime_tx(msg);
   }
+  if (!safety.landrover.landrover_rr2017 && (msg->addr == 0x1FCU)) {
+    tx = tx && landrover_byte_tx(msg);
+  }
   return tx;
 }
 
@@ -780,6 +800,7 @@ static safety_config landrover_init(uint16_t param) {
   static const CanMsg LANDROVER_FLEXRAY_TX_MSGS[] = {
      {0x1F0, 1, 8, .check_relay = false},
      {0x1F9, 1, 8, .check_relay = false},
+     {0x1FC, 1, 8, .check_relay = false},
      {0x1BE, 0, 8, .check_relay = true, .disable_static_blocking = true}, // check for relay
   };
 
@@ -816,6 +837,19 @@ static safety_config landrover_init(uint16_t param) {
     safety.landrover.landrover_lkas_button_received = 0U;
     safety.landrover.adas_input_mask = 0U;
     safety.landrover.adas_counter_seen = false;
+    safety.landrover.byte_build14 = false;
+    safety.landrover.byte_park = false;
+    safety.landrover.byte_gas = true;
+    safety.landrover.byte_brake = true;
+    safety.landrover.byte_counter_seen = false;
+    safety.landrover.byte_counter = 0U;
+    safety.landrover.byte_received_ts = 0U;
+    safety.landrover.byte_token_seen = false;
+    safety.landrover.byte_token = 0U;
+    safety.landrover.byte_active_ts = 0U;
+    safety.landrover.byte_neutral_ts = 0U;
+    safety.landrover.byte_settings = 0U;
+    landrover_byte_withdraw();
     landrover_adas_withdraw();
     landrover_reset_lkas_button();
 
