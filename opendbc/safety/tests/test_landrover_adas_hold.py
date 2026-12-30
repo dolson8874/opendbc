@@ -63,7 +63,7 @@ def test_only_09_is_permitted_with_all_other_conditions_valid(safety, flags):
   assert bool(safety.safety_tx_hook(frame(0x40, flags))) == (flags == 9)
 
 
-@pytest.mark.parametrize('change', ['gear', 'front', 'rear', 'gas', 'brake', 'lateral', 'stale', 'cancel', 'warning'])
+@pytest.mark.parametrize('change', ['gear', 'front', 'rear', 'gas', 'brake', 'stale', 'cancel', 'warning'])
 def test_invalid_conditions_and_preemption_retire_request(safety, change):
   prepared(safety)
   assert safety.safety_tx_hook(frame(0x40, 9, token=1))
@@ -72,11 +72,37 @@ def test_invalid_conditions_and_preemption_retire_request(safety, change):
   elif change == 'rear': receive(safety, 'WheelSpeedRear', {'SpeedRight': 1})
   elif change == 'gas': receive(safety, 'GasPedal_ON', {'GasPedalDriver': 1})
   elif change == 'brake': receive(safety, 'StopAndGo', {'BrakeDriver': 1})
-  elif change == 'lateral': safety.set_controls_allowed_lateral(True)
   elif change == 'stale': safety.set_timer(200100)
   elif change == 'cancel': assert safety.safety_tx_hook(frame(0x20, 0))
   elif change == 'warning': assert safety.safety_tx_hook(frame(0x30, 9, token=2))
   assert not safety.safety_tx_hook(frame(0x40, 9, token=1, counter=5))
+
+
+@pytest.mark.parametrize('lateral', [False, True])
+def test_adas_admission_and_withdrawal_preserve_existing_lateral_permission(safety, lateral):
+  prepared(safety)
+  safety.set_controls_allowed_lateral(lateral)
+  assert safety.safety_tx_hook(frame(0x40, 9, token=1, counter=250))
+  assert bool(safety.get_controls_allowed_lateral()) == lateral
+  assert safety.safety_tx_hook(frame(0x40, 9, token=1, counter=254))
+  assert bool(safety.get_controls_allowed_lateral()) == lateral
+  receive(safety, 'StopAndGo', {'BrakeDriver': 1})
+  assert not safety.safety_tx_hook(frame(0x40, 9, token=1, counter=3))
+  # Brake/MADS policy may independently withdraw lateral authorization.
+  after_brake = safety.get_controls_allowed_lateral()
+  assert safety.safety_tx_hook(frame(0x20, 0, counter=7))
+  assert safety.get_controls_allowed_lateral() == after_brake
+
+
+@pytest.mark.parametrize('lateral,enable_angle', [(False, False), (True, False), (True, True), (False, True)])
+def test_shared_hud_steering_bit_requires_existing_permission(safety, lateral, enable_angle):
+  from opendbc.car.landrover.landrovercan import defender_crc
+  prepared(safety)
+  safety.set_controls_allowed_lateral(lateral)
+  data = bytes([250, 0x40, 9 | (0x80 if enable_angle else 0), 1, 0, 0, 0])
+  allowed = safety.safety_tx_hook(packet(0x1f9, 1, bytes([defender_crc(data[:4])]) + data))
+  assert bool(allowed) == (not enable_angle or lateral)
+  assert bool(safety.get_controls_allowed_lateral()) == lateral
 
 
 def test_counter_half_wrap_or_backwards_cannot_renew(safety):

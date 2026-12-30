@@ -99,15 +99,20 @@ def test_inconsistent_alternative_experience_never_opens_lateral(linked, setting
 
 
 @pytest.mark.parametrize(('flags', 'mode'), [(0x00, 6), (0x50, 5), (0xB0, 5), (0xD0, 6), (0xC0, 1)])
-def test_unknown_semantics_preserve_lkas_but_need_a_new_valid_acc_edge(linked, flags, mode):
+def test_unknown_acc_semantics_only_preserve_an_existing_lateral_session(linked, flags, mode):
   arm(linked)
   interface, safety = linked
   feed(linked, 60_001, 0x1FB, 1, hud(2, flags, mode))
   assert interface.CS.out.cruiseState.available
   assert not interface.CS.out.cruiseState.enabled
+  assert not safety.get_controls_allowed()
+  assert bool(safety.get_controls_allowed_lateral()) == (flags == 0x00 and mode == 6)
+  # Unknown ACC is not a new ACC enable, but a fresh button action still
+  # switches the established LKAS session off. Another action cannot rearm it.
+  feed(linked, 65_001, 0x24, 0, bytes(8))
   assert not safety.get_controls_allowed_lateral()
-  # A held button and recovery directly into ON cannot restore the cancelled request.
-  feed(linked, 65_001, 0x24, 0, ON)
+  feed(linked, 66_001, 0x24, 0, ON)
+  assert not safety.get_controls_allowed_lateral()
   feed(linked, 70_001, 0x1FB, 1, hud(3, 0x30, 3))
   feed(linked, 80_001, 0x1FB, 1, hud(4, 0x30, 3))
   assert interface.CS.out.cruiseState.available and interface.CS.out.blockPcmEnable
@@ -302,3 +307,41 @@ def test_first_set_after_mode0_off_gray_still_requires_valid_transport(linked, f
     # A rejected ON did not consume or refresh the last valid inactive report.
     feed(linked, 60_001, 0x1FB, 1, hud(1, 0x30, 3))
     assert linked[1].get_controls_allowed_lateral()
+
+
+@pytest.mark.parametrize('mode', (0, 1, 2))
+@pytest.mark.parametrize('uem', (False, True))
+def test_explicit_stopped_request_respects_the_selected_brake_mode(linked, mode, uem):
+  interface, safety = linked
+  param = 7 if uem else 15
+  assert safety.set_safety_hooks(interface.CP.safetyConfigs[0].safetyModel.raw, param) == 0
+  safety.init_tests()
+  alt = AE.ENABLE_MADS | (AE.MADS_PAUSE_LATERAL_ON_BRAKE if mode == 1 else
+                          AE.MADS_DISENGAGE_LATERAL_ON_BRAKE if mode == 2 else 0)
+  safety.mads_apply_alternative_experience(alt)
+  feed(linked, 1, 0x1FB, 1, hud(0, 0xC0, 6))
+  feed(linked, 5_001, 0x24, 0, bytes(8))
+  feed(linked, 10_001, 0x84, 0, BRAKE)
+  assert not safety.get_controls_allowed_lateral()  # Brake alone is never a request.
+  feed(linked, 20_001, 0x24, 0, ON)
+  assert bool(safety.get_controls_allowed_lateral()) == (mode == 0)
+  feed(linked, 25_001, 0x84, 0, bytes(8))
+  assert bool(safety.get_controls_allowed_lateral()) == (mode == 0)
+  feed(linked, 30_001, 0x24, 0, bytes(8))
+  assert bool(safety.get_controls_allowed_lateral()) == (mode != 0)
+  feed(linked, 35_001, 0x24, 0, ON)
+  assert bool(safety.get_controls_allowed_lateral()) == (mode == 0)
+
+
+@pytest.mark.parametrize('mode', (0, 1, 2))
+def test_braked_acc_edge_does_not_create_a_new_session_even_in_remain_active(linked, mode):
+  interface, safety = linked
+  alt = AE.ENABLE_MADS | (AE.MADS_PAUSE_LATERAL_ON_BRAKE if mode == 1 else
+                          AE.MADS_DISENGAGE_LATERAL_ON_BRAKE if mode == 2 else 0)
+  safety.mads_apply_alternative_experience(alt)
+  feed(linked, 1, 0x1FB, 1, hud(0, 0xC0, 6))
+  feed(linked, 5_001, 0x24, 0, ON)
+  feed(linked, 10_001, 0x84, 0, BRAKE)
+  feed(linked, 20_001, 0x1FB, 1, hud(1, 0x30, 3))
+  feed(linked, 30_001, 0x84, 0, bytes(8))
+  assert not safety.get_controls_allowed_lateral()

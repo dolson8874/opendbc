@@ -132,7 +132,9 @@ class CruiseHud:
     # The observed green override report belongs to the same active ACC
     # session as normal green. Returning from override is not a new enable.
     # Gray mode 6 can retain only a separately authorized lateral session.
-    self.lateral_hold = (on, off, green, gray, mode) == (1, 0, 0, 1, 6)
+    # Observed 00/mode6 is non-enabling (ASL-related), not ACC ON/OFF.
+    # It may retain only separately established LKAS, never start a session.
+    self.lateral_hold = (on, off, green, gray, mode) in ((1, 0, 0, 1, 6), (0, 0, 0, 0, 6))
     if (on, off, green, gray, mode) in ((1, 0, 1, 0, 3), (1, 1, 1, 0, 6)):
       self.active = True
     elif (on, off, green, gray, mode) in ((0, 1, 0, 0, 0), (0, 1, 0, 1, 0), (0, 1, 0, 1, 6)):

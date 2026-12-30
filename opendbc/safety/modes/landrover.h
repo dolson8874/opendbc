@@ -314,9 +314,10 @@ static bool landrover_defender_link_inputs_valid(void) {
          (safety.landrover.landrover_hud_state != LANDROVER_HUD_UNKNOWN) && safety.landrover.landrover_lkas_button_armed && !safety.steering_disengage;
 }
 
-static bool landrover_defender_link_request_valid(void) {
+static bool landrover_defender_link_request_valid(bool button_request) {
+  const bool brake_blocks = !button_request || safety.m_mads_state.disengage_lateral_on_brake || safety.m_mads_state.pause_lateral_on_brake;
   return landrover_defender_link_inputs_valid() && (safety.landrover.landrover_hud_state != LANDROVER_HUD_LATERAL_HOLD) &&
-         !safety.brake_pressed && !safety.regen_braking;
+         (!brake_blocks || (!safety.brake_pressed && !safety.regen_braking));
 }
 
 static void landrover_defender_link_gate(void) {
@@ -392,7 +393,7 @@ static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
         const bool acc_rising = safety.landrover.landrover_hud_state == LANDROVER_HUD_OFF;
         safety.landrover.landrover_hud_state = LANDROVER_HUD_ON;
         pcm_cruise_check(true);
-        if (safety.landrover.landrover_defender_acc_linked && safety.landrover.landrover_defender_uem && acc_rising && landrover_defender_link_request_valid()) {
+        if (safety.landrover.landrover_defender_acc_linked && safety.landrover.landrover_defender_uem && acc_rising && landrover_defender_link_request_valid(false)) {
           safety.landrover.landrover_defender_link_session = true;
           safety.m_mads_state.controls_requested_lateral = true;
         }
@@ -401,15 +402,15 @@ static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
         // Known inactive cruise leaves the independent LKAS button state intact.
         safety.landrover.landrover_hud_state = LANDROVER_HUD_OFF;
         pcm_cruise_check(false);
-      } else if (safety.landrover.landrover_defender_acc_linked && (flags == 0x50U) && (mode == 6U)) {
-        // Gray transition reports retain only an existing lateral session;
-        // they do not establish ACC activation or a new driver request.
+      } else if (safety.landrover.landrover_defender_acc_linked && ((flags == 0x50U) || (flags == 0x00U)) && (mode == 6U)) {
+        // Gray transition and observed 00/mode6 (ASL-related) reports retain
+        // only an existing lateral session; ACC meaning remains unconfirmed.
+        // They do not establish ACC activation or a new driver request.
         // CRC/counter/freshness, brake mode and explicit button OFF still gate it.
         safety.landrover.landrover_hud_state = LANDROVER_HUD_LATERAL_HOLD;
         pcm_cruise_check(false);
       } else {
-        // Keep a fresh LKAS authorization. The linked gate below cancels lateral
-        // controls and pending requests while ACC semantics are unknown.
+        // Other unrecognized combinations still revoke lateral authorization.
         // Recovery already in ON cannot create a new ACC enable edge.
         safety.landrover.landrover_hud_state = LANDROVER_HUD_UNKNOWN;
         pcm_cruise_check(false);
@@ -431,7 +432,7 @@ static bool landrover_adas_context_valid(void) {
          safety.landrover.landrover_hud_transport_valid &&
          (safety.landrover.landrover_hud_state == LANDROVER_HUD_ON) &&
          !safety.vehicle_moving && !safety.gas_pressed && !safety.brake_pressed &&
-         !safety.controls_allowed_lateral && !safety.safety_rx_checks_invalid;
+         !safety.safety_rx_checks_invalid;
 }
 
 static void landrover_adas_withdraw(void) {
@@ -562,7 +563,10 @@ static bool landrover_warning_runtime_tx(const CANPacket_t *msg) {
           (safety_get_ts_elapsed(safety_ts, safety.landrover.adas_tx_ts) < LANDROVER_HUD_TIMEOUT_US)) :
           (safety.landrover.adas_neutral && new_token && safety.landrover.adas_pressed &&
            (safety_get_ts_elapsed(safety_ts, safety.landrover.adas_press_ts) < LANDROVER_HUD_TIMEOUT_US));
-        allowed = (flags == 9U) && !GET_BIT(msg, 31U) && forward && requested && landrover_adas_context_valid();
+        // Preserve the existing HUD steering bit only when lateral controls
+        // are already authorized; an ADAS request cannot grant LKAS permission.
+        const bool lateral_bit_valid = !GET_BIT(msg, 31U) || safety.controls_allowed_lateral;
+        allowed = (flags == 9U) && lateral_bit_valid && forward && requested && landrover_adas_context_valid();
         if (allowed) {
           safety.landrover.adas_active = true;
           safety.landrover.adas_token = msg->data[4];
@@ -657,7 +661,7 @@ static void landrover_rx_hook(const CANPacket_t *msg) {
                 safety.landrover.landrover_defender_link_session = false;
                 mads_exit_controls(MADS_DISENGAGE_REASON_BUTTON);
                 safety.m_mads_state.controls_requested_lateral = false;
-              } else if (landrover_defender_link_request_valid()) {
+              } else if (landrover_defender_link_request_valid(true)) {
                 safety.landrover.landrover_defender_link_session = true;
                 safety.m_mads_state.controls_requested_lateral = true;
               } else {
