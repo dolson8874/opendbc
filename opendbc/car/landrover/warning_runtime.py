@@ -13,6 +13,9 @@ class Sound(str, Enum):
   A_ONCE = 'a_once'
   A_THREE = 'a_three'
   A_REPEAT_BOUNDED = 'a_repeat_bounded'
+  A_LONG = 'a_long'
+  B_SHORT = 'b_short'
+  B_LONG = 'b_long'
 
 
 LOW_SPEED = 'belowSteerSpeed'
@@ -24,6 +27,38 @@ STAGES = {
   'driverUnresponsive2': Sound.A_THREE,
   'driverUnresponsive3': Sound.A_REPEAT_BOUNDED,
 }
+
+
+@dataclass(frozen=True)
+class WarningRule:
+  sound: Sound
+  display: str = 'M70'
+  alert_type: str = 'permanent'
+  repeat: bool = False
+  pulse: bool = False
+
+
+LEGACY_RULES = {LOW_SPEED: WarningRule(Sound.A_ONCE, alert_type='warning', pulse=True),
+                **{name: WarningRule(sound) for name, sound in STAGES.items()}}
+# Desired host policy. This is not a firmware capability or a wire assignment.
+AUTOMATIC_RULES = {
+  **LEGACY_RULES,
+  **{name: WarningRule(Sound.A_LONG, repeat=True) for name in STAGES
+     if STAGES[name] in (Sound.A_THREE, Sound.A_REPEAT_BOUNDED)},
+  'sleepWarning': WarningRule(Sound.A_ONCE),
+  'steerSaturated': WarningRule(Sound.A_LONG, alert_type='warning', repeat=True),
+  'fcw': WarningRule(Sound.B_LONG, display='M120', alert_type='permanent', repeat=True),
+}
+# Existing firmware can express the same short A/icon for this additional event.
+SHORT_A_RULES = {**LEGACY_RULES, 'sleepWarning': AUTOMATIC_RULES['sleepWarning']}
+
+
+def desired_rule(selected_type):
+  if not isinstance(selected_type, str):
+    return None
+  name, _, kind = selected_type.partition('/')
+  rule = AUTOMATIC_RULES.get(name)
+  return rule if rule is not None and kind == rule.alert_type else None
 
 
 def runtime_supported(firmware):
@@ -49,12 +84,16 @@ class WarningProposal:
   `present` is the complete, fresh event-name set, not just the selected alert.
   Thus hiding a warning behind a higher-priority alert does not rearm its sound.
   A downstream receiver must consume sound_event once; heartbeat repeats are
-  not additional chimes. That receiver is not implemented by this proposal.
+  not additional chimes. Wire/firmware support is decided separately by the runtime bridge.
   """
-  def __init__(self, *, low_pulse_ns, repeat_bound_ns):
+  def __init__(self, *, low_pulse_ns, repeat_bound_ns, rules=None, repeat_interval_ns=None):
     if any(type(n) is not int or n <= 0 for n in (low_pulse_ns, repeat_bound_ns)):
       raise ValueError('explicit_positive_PC_timing_required')
     self.low_pulse_ns, self.repeat_bound_ns = low_pulse_ns, repeat_bound_ns
+    self.rules = dict(LEGACY_RULES if rules is None else rules)
+    if repeat_interval_ns is not None and (type(repeat_interval_ns) is not int or repeat_interval_ns <= 0):
+      raise ValueError('positive_repeat_interval_required')
+    self.repeat_interval_ns = repeat_interval_ns
     self.epoch = None
     self.last_now = None
     self.last_stamp = None
@@ -116,7 +155,7 @@ class WarningProposal:
       return None
     if restart or self.blocked:
       # Recovery never interprets a still-present warning as a new episode.
-      self.consumed = {name: None for name in present if name == LOW_SPEED or name in STAGES}
+      self.consumed = {name: None for name in present if name in self.rules}
       self.present = present
       self.blocked = False
     self.epoch, self.last_stamp = source_epoch, observed_ns
@@ -131,24 +170,31 @@ class WarningProposal:
     self.present = present
     parts = selected_type.split('/')
     name = parts[0]
-    if (len(parts) != 2 or name not in present
-        or (name == LOW_SPEED and parts[1] != 'warning')
-        or (name in STAGES and parts[1] != 'permanent')
-        or (name != LOW_SPEED and name not in STAGES)):
+    rule = self.rules.get(name)
+    if len(parts) != 2 or name not in present or rule is None or parts[1] != rule.alert_type:
       self.reason = 'NOT_SELECTED_ALLOWLIST'
       return None
     if name not in self.consumed:
       self.serial += 1
-      sound = Sound.A_ONCE if name == LOW_SPEED else STAGES[name]
+      sound = rule.sound
       if name == LOW_SPEED:
         self.episode += 1
-      bound = self.low_pulse_ns if name == LOW_SPEED else self.repeat_bound_ns
-      self.consumed[name] = WarningIntent(name, self.episode, self.serial, sound, 'M70', now_ns + bound,
+      bound = self.low_pulse_ns if rule.pulse else (self.repeat_interval_ns if rule.repeat and self.repeat_interval_ns is not None
+                                                  else self.repeat_bound_ns)
+      self.consumed[name] = WarningIntent(name, self.episode, self.serial, sound, rule.display, now_ns + bound,
                                           now_ns + bound)
     intent = self.consumed[name]
-    if intent is None or (name == LOW_SPEED and now_ns >= intent.deadline_ns):
+    if intent is None or (rule.pulse and now_ns >= intent.deadline_ns):
       self.reason = 'CONSUMED_UNTIL_CLEAR'
       return None
+    if (rule.repeat and self.repeat_interval_ns is not None
+        and now_ns >= intent.sound_deadline_ns):
+      # One current attempt; never replay missed intervals after a delayed tick.
+      self.serial += 1
+      intent = WarningIntent(name, intent.episode, self.serial, rule.sound, rule.display,
+                             valid_until_ns, now_ns + self.repeat_interval_ns)
+      self.consumed[name] = intent
+      self.attempted.intersection_update(v.sound_event for v in self.consumed.values() if v is not None)
     self.reason = 'PROPOSAL_ONLY'
     # DM display follows current valid evidence, independently of bounded sound.
     # The low-speed pulse alone ends both additional display and sound.

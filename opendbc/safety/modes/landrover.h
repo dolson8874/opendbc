@@ -484,9 +484,10 @@ static void landrover_adas_observe(const CANPacket_t *msg) {
         }
         if (index == 6) {
           safety.landrover.adas_build13 = (msg->data[1] == 2U) && (msg->data[2] == 0U) &&
-            (msg->data[3] == 0U) && ((msg->data[4] == 13U) || (msg->data[4] == 14U)) && (msg->data[5] == 0U) &&
+            (msg->data[3] == 0U) && ((msg->data[4] == 13U) || (msg->data[4] == 14U) || (msg->data[4] == 15U)) && (msg->data[5] == 0U) &&
             (msg->data[6] == 0U) && (msg->data[7] == 0U);
-          const bool byte_build14 = safety.landrover.adas_build13 && (msg->data[4] == 14U);
+          safety.landrover.warning_build15 = safety.landrover.adas_build13 && (msg->data[4] == 15U);
+          const bool byte_build14 = safety.landrover.adas_build13 && ((msg->data[4] == 14U) || (msg->data[4] == 15U));
           if (byte_build14 != safety.landrover.byte_build14) { landrover_byte_withdraw(); }
           safety.landrover.byte_build14 = byte_build14;
         }
@@ -503,6 +504,7 @@ static void landrover_adas_observe(const CANPacket_t *msg) {
         }
       } else {
         safety.landrover.adas_input_mask &= (uint8_t)~mask;
+        if (index == 6) { safety.landrover.warning_build15 = false; }
         landrover_adas_withdraw();
       }
     }
@@ -515,7 +517,7 @@ static void landrover_adas_observe(const CANPacket_t *msg) {
 
 static bool landrover_warning_runtime_tx(const CANPacket_t *msg) {
   const uint8_t kind = msg->data[2];
-  if ((kind == 0x21U) || (kind == 0x22U) || (kind == 0x30U) || (kind == 0x40U)) { landrover_byte_withdraw(); }
+  if ((kind == 0x21U) || (kind == 0x22U) || (kind == 0x30U) || (kind == 0x31U) || (kind == 0x40U)) { landrover_byte_withdraw(); }
   uint8_t crc = 0U;
   for (uint8_t i = 1U; i <= 4U; i++) {
     crc ^= msg->data[i];
@@ -524,7 +526,7 @@ static bool landrover_warning_runtime_tx(const CANPacket_t *msg) {
     }
   }
   const bool valid = (GET_LEN(msg) == 8U) && !msg->extended && ((crc ^ 0xCCU) == msg->data[0]);
-  if ((kind == 0U) || (kind == 0x10U) || (kind == 0x20U) || (kind == 0x30U) || (kind == 0x21U) || (kind == 0x22U)) {
+  if ((kind == 0U) || (kind == 0x10U) || (kind == 0x20U) || (kind == 0x30U) || (kind == 0x31U) || (kind == 0x21U) || (kind == 0x22U)) {
     if (safety.landrover.adas_active) { landrover_adas_withdraw(); }
     if (valid && ((kind == 0U) || (kind == 0x10U) || (kind == 0x20U))) {
       safety.landrover.adas_neutral = true;
@@ -544,6 +546,10 @@ static bool landrover_warning_runtime_tx(const CANPacket_t *msg) {
     if (valid && live) {
       if (kind == 0x30U) {
         allowed = ((flags & 0x68U) == 0x08U);  // ARM set; reserved bits5/6 clear.
+      } else if (kind == 0x31U) {
+        const bool build15_fresh = safety.landrover.warning_build15 && ((safety.landrover.adas_input_mask & 0x40U) != 0U) &&
+                                  (safety_get_ts_elapsed(safety_ts, safety.landrover.adas_input_ts[6]) < 3000000U);
+        allowed = build15_fresh && ((flags & 0x68U) == 0x08U);
       } else if ((kind == 0x21U) || (kind == 0x22U)) {
         allowed = (flags == 0x08U) && !safety.vehicle_moving && !safety.gas_pressed && !safety.brake_pressed &&
                   !safety.controls_allowed && !safety.controls_allowed_lateral;
@@ -572,7 +578,7 @@ static bool landrover_warning_runtime_tx(const CANPacket_t *msg) {
     }
   }
   if ((kind == 0x40U) && !allowed) { landrover_adas_withdraw(); }
-  if (allowed && valid && ((kind == 0x21U) || (kind == 0x22U) || (kind == 0x30U) || (kind == 0x40U))) {
+  if (allowed && valid && ((kind == 0x21U) || (kind == 0x22U) || (kind == 0x30U) || (kind == 0x31U) || (kind == 0x40U))) {
     const uint8_t step = (uint8_t)(msg->data[4] - safety.landrover.runtime_token);
     if (!safety.landrover.runtime_token_seen || ((step > 0U) && (step < 128U))) {
       safety.landrover.runtime_token_seen = true;
@@ -838,6 +844,7 @@ static safety_config landrover_init(uint16_t param) {
     safety.landrover.adas_input_mask = 0U;
     safety.landrover.adas_counter_seen = false;
     safety.landrover.byte_build14 = false;
+    safety.landrover.warning_build15 = false;
     safety.landrover.byte_park = false;
     safety.landrover.byte_gas = true;
     safety.landrover.byte_brake = true;

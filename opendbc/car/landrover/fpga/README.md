@@ -7,8 +7,8 @@ Source: `27b2d23e017c3d4d175a5578bd6331f9b8cf3dd0` (FPGA owner's local-only sour
 Identity: `2F 02 00 00 06 00 00 00`. This adds the bounded CAN1 HUD warning test
 while retaining steering, ACC, source4/5/6 logging and existing wire formats.
 
-The bundled choices are build6 default/restoration, the explicit build13 ADAS
-hold trial and the explicit build14 single-byte trial. Old saved build3/4/5/7/9/10/11 selections
+The bundled choices are build6 default/restoration and the explicit build15
+warning trial. Old saved build3/4/5/7/9/10/11/13/14 selections
 resolve read-only to build6; they never start a job. Retired job IDs are rejected.
 Historical image bytes remain in Git history and are no longer shipped here.
 Identity is a board report, not source/bitstream attestation.
@@ -33,43 +33,28 @@ separately from SPIx4 boot, and validates its configured target/erase region.
 All physical program/Verify/reboot/relay/vehicle validation remains outstanding.
 
 
-## Build13 warning and ADAS hold trial
+## Build15 warning / ADAS hold / single-byte trial
 
-`build13-warning-adas-hold/` contains 2.0.0/build13, source
-`f99ccab7acf53748765264efa22366eca084ecc4` (FPGA owner local-only).
-BIN1,490,908 bytes/SHA-256
-`f34ca0ca753477c064fb201e40e6cf7f9c7e9d2e97e17a40095b82470646c77f`.
-SPIx4/address0/erase end0x170000 and an independent programmer profile apply.
-Raw sources4/5/6 and diagnostics remain. C1 and automatic warning requests
-retain their bounded2s policy and fresh LEVEL behavior. Logical30ms/20ms
-pulse/quiet/cap3 windows are not proven physical beep counts.
+`build15-resident-warning/` contains 2.0.0/build15 from FPGA source
+`dc027bd8b1aa234c64ee3efc258f5523e95d48b0` (local-only).
+BIN1,539,752 bytes/SHA-256
+`e76090ba3b27973436067b4eb32382c7d856a3b92608f1d5bda0e4d0e41e153a`.
+SPIx4/address0/exclusive erase end **0x180000**,24 sectors of64KiB.
+Do not reuse the build6/13/14 erase end0x170000 for this larger image.
+Build6 files remain unchanged. Build13/14 packages are removed, while their
+installed identities and wire meanings remain supported by the host runtime.
+Selecting a firmware never starts programming automatically.
 
-The ADAS trial uses same-token40/09 with forward transport counters and200ms
-source/destination leases; it ORs the candidate M63 in each qualified forward
-ID0D/class1 frame. This is not a verified launch-permission signal. Prepare
-explicitly in Vehicle -> Land Rover, then observe a new ADAS release/press.
-Host and Panda check current ACC/gear/wheel/pedal/identity and withdrawal.
-Movement, cancellation, stale inputs and warning priority end the trial.
-No independent original-M63-zero guard or ECU acknowledgement is claimed.
-Power-cycle stale neutral+active queue replay is not completely solved by the
-8-bit token/counter. No automatic flashing or fallback is performed.
+Build15 retains C1, ADAS hold, byte trials and source4/5/6 logging. A/B warning
+patterns are supported with bounded tokens/leases. ADAS M63 is a trial hypothesis,
+not a proven launch permission. Byte requests retain the two-second absolute
+limit,200ms lease and neutral rearm. A predicted counter/cached C2 body is not
+the current source body, and identity reports are not image attestation.
 
-## Build14 single-byte trial
-
-`build14-fr31-byte-trial/` contains 2.0.0/build14 from the FPGA owner's
-local-only image source `b600cd80ef3d9f4ee6b0621f038de04c80eb1343`.
-BIN1,505,132 bytes/SHA-256
-`3a6c6eaf5d70d311bc7d3f632035c1de4ed756edda56e1225acca6f567338497`.
-SPIx4/address0/erase end0x170000 use an independent host-pinned profile.
-Build6 and build13 bytes remain unchanged. Selecting this file never starts
-programming, and neither installation nor a vehicle trial runs automatically.
-
-The new CAN1 byte command is a separate DLC8/CRC channel. Each masked request
-has a two-second absolute limit, a 200ms heartbeat lease and an explicit neutral
-rearm. The host's optional per-byte sweep holds each permitted value for two
-seconds and returns to OEM pass-through for one second before a new value.
-Existing C1/automatic warning and ADAS hold behavior, raw sources4/5/6 and
-logging diagnostics remain. A projected counter and cached protected C2 body
-are distinct from the current source frame. Identity reports do not prove the
-image hash; requests and header selection do not prove ECU acceptance.
-The original cold-boot stale-queue and physical timing limitations remain.
+The image includes a resident JTAG-SPI bridge. Its Apache-2.0 license and upstream
+provenance are shipped beside the manifest and BIN. The host's fresh-identity
+resident-first-probe adapter remains pending; selecting build15 alone is not
+permission to skip bridge loading or fall back to helper/JPROGRAM. Existing
+helper support for the larger erase region has been checked offline.
+Package hash checks and simulated update pipelines do not establish actual
+board programming, boot, vehicle effects, physical sound or I/O timing.

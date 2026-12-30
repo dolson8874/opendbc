@@ -72,7 +72,7 @@ def test_invalid_context_and_priority_retire_active(s,change):
   assert not tx(s,c+1,TRIAL,1)
 
 
-@pytest.mark.parametrize('build',[6,11,12,13,15])
+@pytest.mark.parametrize('build',[6,11,12,13,16])
 def test_other_images_cannot_even_prime_byte_channel(s,build):
   context(s,100,build=build);assert not tx(s,1)
 

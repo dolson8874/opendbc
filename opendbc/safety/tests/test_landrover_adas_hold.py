@@ -51,7 +51,7 @@ def test_fresh_release_press_and_same_token_forward_heartbeat(safety):
   assert safety.safety_tx_hook(frame(0x40, 9, token=2, counter=15))
 
 
-@pytest.mark.parametrize('build', [6, 10, 11, 12, 15])
+@pytest.mark.parametrize('build', [6, 10, 11, 12, 16])
 def test_other_images_never_admit_hold(safety, build):
   prepared(safety, build)
   assert not safety.safety_tx_hook(frame(0x40, 9))

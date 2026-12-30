@@ -42,6 +42,7 @@ typedef struct {
   bool adas_drive;
   bool adas_wheels_stopped[2];
   bool adas_build13;
+  bool warning_build15;
   bool adas_neutral;
   bool adas_released;
   bool adas_pressed;
