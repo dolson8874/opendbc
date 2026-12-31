@@ -20,6 +20,9 @@ class HoldInputs:
     self.arm_after = None
     self.released = False
     self.edge = None
+    # Read-only button history is separate from executable arming/edge state.
+    self.button_press_ns = None
+    self.button_press_count = 0
 
   def cancel(self):
     self.arm_after = None
@@ -50,8 +53,13 @@ class HoldInputs:
       self.cancel()
       return
     self.samples[msg.name] = stamp, data
-    if msg.name == 'ADAS' and self.arm_after is not None and stamp >= self.arm_after:
+    if msg.name == 'ADAS':
       down = bool(msg.sigs['ADAS_BTN'].get_raw_value(data))
+      if (old is not None and stamp - old[0] < LEASE_NS and down
+          and not msg.sigs['ADAS_BTN'].get_raw_value(old[1])):
+        self.button_press_ns = stamp
+        self.button_press_count += 1
+    if msg.name == 'ADAS' and self.arm_after is not None and stamp >= self.arm_after:
       if not down:
         self.released = True
       elif self.released and self.edge is None:
