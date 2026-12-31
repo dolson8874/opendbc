@@ -149,7 +149,7 @@ def test_active_override_and_gray_hold_require_exact_known_combinations(flags, m
   state = CruiseHud(DBC)
   state.receive(report(flags=flags, mode=mode), START)
   assert state.transport_valid
-  assert state.lateral_hold == ((flags, mode) == (0x50, 6))
+  assert state.lateral_hold == ((flags, mode) in ((0x50, 6), (0x00, 6), (0x00, 0), (0xD0, 6)))
   expected_active = (True if (flags, mode) in ((0x30, 3), (0xB0, 6)) else
                      False if (flags, mode) in ((0x80, 0), (0xC0, 0), (0xC0, 6)) else None)
   assert state.active is expected_active

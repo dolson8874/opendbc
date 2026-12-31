@@ -98,7 +98,7 @@ def test_inconsistent_alternative_experience_never_opens_lateral(linked, setting
   assert not safety.safety_tx_hook(libsafety_py.make_CANPacket(addr, bus, data))
 
 
-@pytest.mark.parametrize(('flags', 'mode'), [(0x00, 6), (0x50, 5), (0xB0, 5), (0xD0, 6), (0xC0, 1)])
+@pytest.mark.parametrize(('flags', 'mode'), [(0x00, 0), (0x00, 6), (0x50, 5), (0xB0, 5), (0xD0, 6), (0xC0, 1)])
 def test_unknown_acc_semantics_only_preserve_an_existing_lateral_session(linked, flags, mode):
   arm(linked)
   interface, safety = linked
@@ -106,7 +106,7 @@ def test_unknown_acc_semantics_only_preserve_an_existing_lateral_session(linked,
   assert interface.CS.out.cruiseState.available
   assert not interface.CS.out.cruiseState.enabled
   assert not safety.get_controls_allowed()
-  assert bool(safety.get_controls_allowed_lateral()) == (flags == 0x00 and mode == 6)
+  assert bool(safety.get_controls_allowed_lateral()) == ((flags, mode) in ((0x00, 0), (0x00, 6), (0xD0, 6)))
   # Unknown ACC is not a new ACC enable, but a fresh button action still
   # switches the established LKAS session off. Another action cannot rearm it.
   feed(linked, 65_001, 0x24, 0, bytes(8))
@@ -126,7 +126,7 @@ def test_unknown_acc_semantics_only_preserve_an_existing_lateral_session(linked,
 
 def test_counter_wrap_after_unknown_can_supply_a_new_acc_request(linked):
   arm(linked)
-  feed(linked, 60_001, 0x1FB, 1, hud(2, 0xD0, 6))
+  feed(linked, 60_001, 0x1FB, 1, hud(2, 0xD0, 5))
   for count, us in ((8, 70_001), (14, 80_001), (15, 90_001)):
     feed(linked, us, 0x1FB, 1, hud(count, 0xC0, 6))
   feed(linked, 100_001, 0x1FB, 1, hud(0, 0x30, 3))
@@ -135,7 +135,7 @@ def test_counter_wrap_after_unknown_can_supply_a_new_acc_request(linked):
 
 def test_lkas_request_during_unknown_cannot_survive_recovery_on(linked):
   arm(linked)
-  feed(linked, 60_001, 0x1FB, 1, hud(2, 0xD0, 6))
+  feed(linked, 60_001, 0x1FB, 1, hud(2, 0xD0, 5))
   feed(linked, 65_001, 0x24, 0, bytes(8))
   feed(linked, 66_001, 0x24, 0, ON)
   feed(linked, 70_001, 0x1FB, 1, hud(3, 0x30, 3))
@@ -150,7 +150,7 @@ def test_lkas_request_during_unknown_cannot_survive_recovery_on(linked):
 
 def test_new_acc_after_unknown_works_with_the_oem_lkas_bit_off(linked):
   arm(linked)
-  feed(linked, 60_001, 0x1FB, 1, hud(2, 0xD0, 6))
+  feed(linked, 60_001, 0x1FB, 1, hud(2, 0xD0, 5))
   feed(linked, 65_001, 0x24, 0, bytes(8))
   feed(linked, 70_001, 0x1FB, 1, hud(3, 0xC0, 6))
   feed(linked, 80_001, 0x1FB, 1, hud(4, 0x30, 3))
@@ -160,7 +160,7 @@ def test_new_acc_after_unknown_works_with_the_oem_lkas_bit_off(linked):
 @pytest.mark.parametrize('fault', ['crc', 'hud_timeout', 'button_timeout'])
 def test_transport_fault_still_revokes_lkas_authorization_after_unknown(linked, fault):
   arm(linked)
-  feed(linked, 60_001, 0x1FB, 1, hud(2, 0xD0, 6))
+  feed(linked, 60_001, 0x1FB, 1, hud(2, 0xD0, 5))
   if fault == 'crc':
     feed(linked, 70_001, 0x1FB, 1, bytes(8))
     now = 80_001
@@ -169,7 +169,7 @@ def test_transport_fault_still_revokes_lkas_authorization_after_unknown(linked, 
     now = 270_001
   else:
     for counter, us in ((3, 200_001), (4, 300_001), (5, 310_001)):
-      feed(linked, us, 0x1FB, 1, hud(counter, 0xD0, 6))
+      feed(linked, us, 0x1FB, 1, hud(counter, 0xD0, 5))
     now = 320_001
   assert not linked[0].CS.out.cruiseState.available
   assert not linked[1].get_controls_allowed_lateral()

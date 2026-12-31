@@ -402,9 +402,11 @@ static void landrover_cruise_hud_rx(const CANPacket_t *msg) {
         // Known inactive cruise leaves the independent LKAS button state intact.
         safety.landrover.landrover_hud_state = LANDROVER_HUD_OFF;
         pcm_cruise_check(false);
-      } else if (safety.landrover.landrover_defender_acc_linked && ((flags == 0x50U) || (flags == 0x00U)) && (mode == 6U)) {
-        // Gray transition and observed 00/mode6 (ASL-related) reports retain
-        // only an existing lateral session; ACC meaning remains unconfirmed.
+      } else if (safety.landrover.landrover_defender_acc_linked &&
+                 (((flags == 0x00U) && ((mode == 0U) || (mode == 6U))) ||
+                  (((flags == 0x50U) || (flags == 0xD0U)) && (mode == 6U)))) {
+        // Observed 00/mode0 or mode6 (ASL-related) and gray mode6 transitions
+        // retain only an existing lateral session; ACC meaning is unconfirmed.
         // They do not establish ACC activation or a new driver request.
         // CRC/counter/freshness, brake mode and explicit button OFF still gate it.
         safety.landrover.landrover_hud_state = LANDROVER_HUD_LATERAL_HOLD;

@@ -7,10 +7,10 @@ from opendbc.safety.tests.test_landrover_acc_linked import linked as linked, arm
 from opendbc.safety.tests.test_landrover_cruise_hud import feed, hud
 
 
-@pytest.mark.parametrize('flags', (0x00, 0x50, 0xB0))
+@pytest.mark.parametrize('flags,hud_mode', ((0x00, 0), (0x00, 6), (0x50, 6), (0xD0, 6), (0xB0, 6)))
 @pytest.mark.parametrize('mode', (0, 1, 2))
 @pytest.mark.parametrize('uem', (False, True))
-def test_override_and_gray_hold_honor_brake_and_explicit_button_off(linked, flags, mode, uem):
+def test_override_and_gray_hold_honor_brake_and_explicit_button_off(linked, flags, hud_mode, mode, uem):
   interface, safety = linked
   alt = AE.ENABLE_MADS | (AE.MADS_PAUSE_LATERAL_ON_BRAKE if mode == 1 else
                          AE.MADS_DISENGAGE_LATERAL_ON_BRAKE if mode == 2 else 0)
@@ -29,7 +29,7 @@ def test_override_and_gray_hold_honor_brake_and_explicit_button_off(linked, flag
     feed(linked, 5_001, 0x24, 0, bytes(8))
     feed(linked, 10_001, 0x24, 0, ON)
     feed(linked, 50_001, 0x1FB, 1, hud(1, 0x30, 3))
-  feed(linked, 60_001, 0x1FB, 1, hud(2, flags, 6))
+  feed(linked, 60_001, 0x1FB, 1, hud(2, flags, hud_mode))
   assert interface.CS.cruise_hud.lateral_hold == (flags != 0xB0)
   assert interface.CS.out.cruiseState.enabled == (flags == 0xB0)
   assert safety.get_controls_allowed_lateral()
@@ -51,9 +51,9 @@ def test_override_and_gray_hold_honor_brake_and_explicit_button_off(linked, flag
   assert not safety.get_controls_allowed_lateral()  # Normal return cannot undo explicit OFF.
 
 
-@pytest.mark.parametrize('flags', (0x00, 0x50, 0xB0))
-def test_startup_hold_or_override_and_recovery_on_do_not_create_a_request(linked, flags):
-  feed(linked, 1, 0x1FB, 1, hud(0, flags, 6))
+@pytest.mark.parametrize('flags,hud_mode', ((0x00, 0), (0x00, 6), (0x50, 6), (0xD0, 6), (0xB0, 6)))
+def test_startup_hold_or_override_and_recovery_on_do_not_create_a_request(linked, flags, hud_mode):
+  feed(linked, 1, 0x1FB, 1, hud(0, flags, hud_mode))
   # The first button observation is initialization, not an explicit toggle.
   feed(linked, 5_001, 0x24, 0, ON)
   feed(linked, 10_001, 0x24, 0, ON)
@@ -73,7 +73,7 @@ def test_hold_never_masks_invalid_input_or_extends_freshness(linked, fault):
   elif fault == 'hud_timeout':
     feed(linked, 260_001, 0x24, 0, ON)
   elif fault == 'unknown':
-    feed(linked, 70_001, 0x1FB, 1, hud(3, 0xD0, 6))
+    feed(linked, 70_001, 0x1FB, 1, hud(3, 0xD0, 5))
   else:
     for counter, us in ((3, 200_001), (4, 300_001), (5, 310_001)):
       feed(linked, us, 0x1FB, 1, hud(counter, 0xB0, 6))
@@ -85,5 +85,5 @@ def test_hold_never_masks_invalid_input_or_extends_freshness(linked, fault):
 def test_only_known_exact_combinations_retain_an_authorized_session(linked, flags, mode):
   arm(linked)
   feed(linked, 60_001, 0x1FB, 1, hud(2, flags, mode))
-  known = (flags, mode) in ((0x00, 6), (0x30, 3), (0x80, 0), (0xC0, 0), (0xC0, 6), (0x50, 6), (0xB0, 6))
+  known = (flags, mode) in ((0x00, 0), (0x00, 6), (0x30, 3), (0x80, 0), (0xC0, 0), (0xC0, 6), (0x50, 6), (0xB0, 6), (0xD0, 6))
   assert bool(linked[1].get_controls_allowed_lateral()) == known
