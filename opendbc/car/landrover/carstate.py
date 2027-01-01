@@ -205,6 +205,12 @@ class CarState(CarStateBase, MadsCarState):
     ret.stockAeb = False
 
     if self.CP.flags & LandroverFlags.CRUISE_HUD_BENCH:
+      ret_sp.defenderHud.receivedMonoTime = self.cruise_hud.received_ns
+      ret_sp.defenderHud.transportValid = self.cruise_hud.transport_valid
+      hud_state = structs.CarStateSP.DefenderHud.State
+      ret_sp.defenderHud.state = (hud_state.lateralHold if self.cruise_hud.lateral_hold else
+                                 hud_state.on if self.cruise_hud.active is True else
+                                 hud_state.off if self.cruise_hud.active is False else hud_state.unknown)
       ret.cruiseState.enabled = self.cruise_hud.active is True
       # Zero is the existing shared PCM helper's unavailable sentinel, not a
       # guessed target. It becomes V_CRUISE_UNSET and a dash in the normal HUD.

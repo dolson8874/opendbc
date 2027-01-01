@@ -169,3 +169,16 @@ class CarStateSP:
   stockCruiseGap: int = auto_field()
   stockCruiseSetSpeedKph: float = auto_field()
   stockCruiseStandby: bool = auto_field()
+  defenderHud: 'CarStateSP.DefenderHud' = field(default_factory=lambda: CarStateSP.DefenderHud())
+
+  @auto_dataclass
+  class DefenderHud:
+    state: 'CarStateSP.DefenderHud.State' = field(default_factory=lambda: CarStateSP.DefenderHud.State.unknown)
+    receivedMonoTime: int = auto_field()
+    transportValid: bool = auto_field()
+
+    class State(StrEnum):
+      unknown = auto()
+      off = auto()
+      on = auto()
+      lateralHold = auto()
